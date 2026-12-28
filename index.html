@@ -844,4 +844,189 @@ function hitungLimit() {
         soalPln = `lim(x->∞) (${fNum(a)}x^2+...)/(${fNum(pv)}x^2+...)`;
         hasilTex = `= \\frac{${fNum(a)}}{${fNum(pv)}} = ${fNum(val)}`; hasilPln = `${fNum(val)}`;
         steps = [{ judul: "Bagi pembilang & penyebut dengan pangkat tertinggi (x²)", tex: `\\lim_{x \\to \\infty} \\frac{${fNum(a)} + \\frac{${fNum(b)}}{x} + \\frac{${fNum(c)}}{x^2}}{${fNum(pv)} + \\frac{${fNum(qv)}}{x} + \\frac{${fNum(rv)}}{x^2}} = \\frac{${fNum(a)}}{${fNum(pv)}} = ${fNum(val)}`, ket: "Suku dengan 1/x menuju 0 saat x → ∞." }];
-        fnF = x => (a*x*x + b*x + c)/(pv*x*x + qv*x + rv); range
+        fnF = x => (a*x*x + b*x + c)/(pv*x*x + qv*x + rv); range = [1, 30];
+    } else if (p === 'trig_sin' || p === 'trig_tan') {
+        if (b === 0) { errEl.textContent = "Penyebut b tidak boleh 0."; errEl.style.display = 'block'; return; }
+        const fnName = p === 'trig_sin' ? 'sin' : 'tan';
+        const val = a / b;
+        soalTex = `\\lim_{x \\to 0} \\frac{\\${fnName}(${fNum(a)}x)}{${fNum(b)}x}`;
+        soalPln = `lim(x->0) ${fnName}(${fNum(a)}x)/(${fNum(b)}x)`;
+        hasilTex = `= \\frac{${fNum(a)}}{${fNum(b)}} = ${fNum(val)}`; hasilPln = `${fNum(val)}`;
+        steps = [{ judul: "Gunakan sifat limit trigonometri dasar", tex: `\\lim_{x \\to 0} \\frac{\\${fnName}(ax)}{bx} = \\frac{a}{b} = \\frac{${fNum(a)}}{${fNum(b)}} = ${fNum(val)}`, ket: "Sifat khusus limit trigonometri saat x → 0." }];
+        fnF = x => Math.abs(x) < 1e-4 ? val : (fnName === 'sin' ? Math.sin(a*x) : Math.tan(a*x)) / (b*x); range = [-3, 3];
+    }
+
+    document.getElementById('lim-result').style.display = 'block';
+    renderTex(document.getElementById('lim-soal'), soalTex, true);
+    renderSteps('lim-langkah', steps);
+    renderTex(document.getElementById('lim-akhir'), hasilTex, false);
+    gambarGrafik('chart-limit', [{ label: 'f(x)', fn: fnF, color: '#ea580c' }], range[0], range[1]);
+    simpanRiwayat('Limit', soalPln, hasilPln, 'Valid');
+}
+
+// ==================== 4. KUIS INTERAKTIF ====================
+const soalKuis = [
+    { q: "Turunan pertama dari $f(x) = 4x^3 - 2x + 7$ adalah ...", opts: ["12x² - 2", "12x² + 2", "4x² - 2", "12x - 2"], ans: 0, bahas: "d/dx(4x³) = 12x², d/dx(-2x) = -2, d/dx(7) = 0." },
+    { q: "Turunan pertama dari $f(x) = \\sin(3x)$ adalah ...", opts: ["cos(3x)", "3 cos(3x)", "-3 cos(3x)", "3 sin(3x)"], ans: 1, bahas: "Aturan rantai: cos(3x) · 3 = 3 cos(3x)." },
+    { q: "Hasil dari $\\int 6x^2\\,dx$ adalah ...", opts: ["12x + C", "3x³ + C", "2x³ + C", "6x³ + C"], ans: 2, bahas: "(6 / (2+1)) x³ + C = 2x³ + C." },
+    { q: "Nilai integral tentu $\\int_0^2 2x\\,dx$ adalah ...", opts: ["2", "4", "6", "8"], ans: 1, bahas: "[x²] dari 0 ke 2 = 2² - 0² = 4." },
+    { q: "Nilai dari $\\lim_{x \\to 0} \\frac{\\sin(5x)}{2x}$ adalah ...", opts: ["0", "1", "5/2", "2/5"], ans: 2, bahas: "Menggunakan sifat lim(x→0) sin(ax)/(bx) = a/b = 5/2." },
+    { q: "Nilai dari $\\lim_{x \\to 3} \\frac{x^2 - 9}{x - 3}$ adalah ...", opts: ["0", "3", "6", "9"], ans: 2, bahas: "Faktorkan (x-3)(x+3)/(x-3) = x + 3 → 3 + 3 = 6." }
+];
+let quizIdx = 0, quizScore = 0, quizAnswered = false;
+function mulaiKuis() { quizIdx = 0; quizScore = 0; quizAnswered = false; renderKuis(); }
+function renderKuis() {
+    const box = document.getElementById('quiz-box');
+    if (quizIdx >= soalKuis.length) {
+        const persen = Math.round((quizScore / soalKuis.length) * 100);
+        const best = Math.max(persen, parseInt(localStorage.getItem('k4_best_score') || '0'));
+        localStorage.setItem('k4_best_score', best);
+        box.innerHTML = `<div class="final-answer">Kuis Selesai! Skor kamu: ${quizScore}/${soalKuis.length} (${persen}%) · Skor Terbaik: ${best}%</div>`;
+        updateDashboard();
+        return;
+    }
+    const item = soalKuis[quizIdx];
+    quizAnswered = false;
+    box.innerHTML = `
+        <div style="font-size:0.85rem;color:var(--text-muted);margin-bottom:6px;">Soal ${quizIdx+1} dari ${soalKuis.length}</div>
+        <div id="quiz-q" style="font-size:1.05rem;font-weight:700;margin-bottom:14px;">${item.q}</div>
+        <div id="quiz-opts"></div>
+        <div id="quiz-feedback" style="margin-top:10px;font-size:0.9rem;"></div>
+    `;
+    const optsEl = document.getElementById('quiz-opts');
+    item.opts.forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-option';
+        btn.textContent = `${String.fromCharCode(65+i)}. ${opt}`;
+        btn.onclick = () => jawabKuis(i, btn);
+        optsEl.appendChild(btn);
+    });
+    if (window.renderMathInElement) renderMathInElement(box, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});
+}
+function jawabKuis(pilihan, btnEl) {
+    if (quizAnswered) return;
+    quizAnswered = true;
+    const item = soalKuis[quizIdx];
+    const buttons = document.querySelectorAll('#quiz-opts .quiz-option');
+    if (pilihan === item.ans) {
+        quizScore++; btnEl.classList.add('correct');
+    } else {
+        btnEl.classList.add('wrong');
+        buttons[item.ans].classList.add('correct');
+    }
+    document.getElementById('quiz-feedback').innerHTML = `
+        <div class="step"><div class="step-title">Pembahasan</div><div>${item.bahas}</div></div>
+        <button class="btn-primary" onclick="quizIdx++; renderKuis();">Soal Berikutnya →</button>
+    `;
+}
+
+// ==================== 5. RIWAYAT & DASHBOARD ====================
+const KEY_RIWAYAT = 'k4_riwayat_kalkulus';
+function simpanRiwayat(kategori, soal, hasil, status) {
+    const list = JSON.parse(localStorage.getItem(KEY_RIWAYAT) || '[]');
+    const waktu = new Date().toLocaleString('id-ID', { dateStyle: 'short', timeStyle: 'short' });
+    list.unshift({ waktu, kategori, soal, hasil, status });
+    localStorage.setItem(KEY_RIWAYAT, JSON.stringify(list.slice(0, 50)));
+    updateDashboard();
+}
+function muatRiwayat() {
+    const filter = document.getElementById('filter-riwayat').value;
+    const list = JSON.parse(localStorage.getItem(KEY_RIWAYAT) || '[]');
+    const filtered = filter === 'semua' ? list : list.filter(r => r.kategori === filter);
+    const tbody = document.getElementById('tbody-riwayat');
+    tbody.innerHTML = '';
+    if (!filtered.length) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--text-muted);">Belum ada data riwayat.</td></tr>';
+        return;
+    }
+    filtered.forEach(r => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${r.waktu}</td><td><span class="badge badge-info">${r.kategori}</span></td><td><code>${r.soal}</code></td><td><strong>${r.hasil}</strong></td><td><span class="badge badge-ok">${r.status}</span></td>`;
+        tbody.appendChild(tr);
+    });
+}
+function hapusSemuaRiwayat() { localStorage.removeItem(KEY_RIWAYAT); muatRiwayat(); updateDashboard(); }
+function updateDashboard() {
+    const list = JSON.parse(localStorage.getItem(KEY_RIWAYAT) || '[]');
+    const user = JSON.parse(localStorage.getItem('k4_current_user') || 'null');
+    document.getElementById('dash-user').textContent = user ? user.nama : 'Mode Tamu';
+    document.getElementById('dash-total-hitung').textContent = list.length;
+    document.getElementById('dash-best-score').textContent = (localStorage.getItem('k4_best_score') || '0') + '%';
+    const tbody = document.getElementById('dash-recent');
+    tbody.innerHTML = '';
+    if (!list.length) {
+        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--text-muted);">Belum ada aktivitas perhitungan.</td></tr>';
+        return;
+    }
+    list.slice(0, 5).forEach(r => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${r.waktu}</td><td><span class="badge badge-info">${r.kategori}</span></td><td><code>${r.soal}</code></td><td><strong>${r.hasil}</strong></td>`;
+        tbody.appendChild(tr);
+    });
+}
+
+// ==================== 6. LOGIN, REGISTRASI, & PROFIL ====================
+function daftarAkun() {
+    const nama = document.getElementById('reg-nama').value.trim();
+    const nim = document.getElementById('reg-nim').value.trim();
+    const email = document.getElementById('reg-email').value.trim().toLowerCase();
+    const pass = document.getElementById('reg-pass').value;
+    const msg = document.getElementById('reg-msg');
+    if (!nama || !email || pass.length < 4) { msg.style.color = '#dc2626'; msg.textContent = 'Lengkapi nama, email, dan password (min. 4 karakter).'; return; }
+    const users = JSON.parse(localStorage.getItem('k4_users') || '[]');
+    if (users.some(u => u.email === email)) { msg.style.color = '#dc2626'; msg.textContent = 'Email sudah terdaftar.'; return; }
+    const newUser = { nama, nim, email, pass };
+    users.push(newUser);
+    localStorage.setItem('k4_users', JSON.stringify(users));
+    localStorage.setItem('k4_current_user', JSON.stringify(newUser));
+    msg.style.color = '#16a34a'; msg.textContent = 'Registrasi berhasil! Otomatis masuk...';
+    renderAuthUI();
+}
+function loginAkun() {
+    const email = document.getElementById('login-email').value.trim().toLowerCase();
+    const pass = document.getElementById('login-pass').value;
+    const msg = document.getElementById('login-msg');
+    const users = JSON.parse(localStorage.getItem('k4_users') || '[]');
+    const found = users.find(u => u.email === email && u.pass === pass);
+    if (!found) { msg.style.color = '#dc2626'; msg.textContent = 'Email atau password salah.'; return; }
+    localStorage.setItem('k4_current_user', JSON.stringify(found));
+    msg.textContent = '';
+    renderAuthUI();
+}
+function logoutAkun() {
+    localStorage.removeItem('k4_current_user');
+    renderAuthUI();
+}
+function simpanProfil() {
+    const user = JSON.parse(localStorage.getItem('k4_current_user') || 'null');
+    if (!user) return;
+    user.nama = document.getElementById('prof-nama').value.trim() || user.nama;
+    user.nim = document.getElementById('prof-nim').value.trim();
+    const users = JSON.parse(localStorage.getItem('k4_users') || '[]').map(u => u.email === user.email ? user : u);
+    localStorage.setItem('k4_users', JSON.stringify(users));
+    localStorage.setItem('k4_current_user', JSON.stringify(user));
+    document.getElementById('prof-msg').textContent = '✓ Profil diperbarui!';
+    renderAuthUI();
+}
+function renderAuthUI() {
+    const user = JSON.parse(localStorage.getItem('k4_current_user') || 'null');
+    document.getElementById('header-user-badge').textContent = user ? `👤 ${user.nama}` : '👤 Mode Tamu';
+    document.getElementById('auth-guest-view').classList.toggle('hidden', !!user);
+    document.getElementById('auth-user-view').classList.toggle('hidden', !user);
+    if (user) {
+        document.getElementById('prof-nama').value = user.nama;
+        document.getElementById('prof-nim').value = user.nim || '';
+        document.getElementById('prof-email').value = user.email;
+    }
+    updateDashboard();
+}
+
+// Inisialisasi awal
+ubahFormTurunan();
+ubahFormIntegral();
+ubahFormLimit();
+mulaiKuis();
+renderAuthUI();
+</script>
+</body>
+</html>
