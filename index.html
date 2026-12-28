@@ -6,55 +6,108 @@
     <title>Kelompok 4 — Turunan Fungsi Aljabar & Trigonometri</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
     <style>
-        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
-        body { background: #f1f5f9; color: #1e293b; margin: 0; padding: 24px 16px; }
-        .container { max-width: 940px; margin: 0 auto; }
-        header { background: #0f172a; color: #fff; padding: 20px 24px; border-radius: 12px; margin-bottom: 20px; }
-        header h1 { margin: 0 0 6px 0; font-size: 1.4rem; }
+        :root {
+            --bg: #f1f5f9;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --text-muted: #475569;
+            --border: #cbd5e1;
+            --border-light: #e2e8f0;
+            --input-bg: #ffffff;
+            --surface: #f8fafc;
+            --header-bg: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+        }
+        [data-theme="dark"] {
+            --bg: #0b1120;
+            --card-bg: #1e293b;
+            --text: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --border-light: #334155;
+            --input-bg: #0f172a;
+            --surface: #0f172a;
+            --header-bg: linear-gradient(135deg, #020617 0%, #1e293b 100%);
+            --primary: #3b82f6;
+            --primary-hover: #60a5fa;
+            --shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+        }
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; transition: background-color 0.25s, color 0.25s, border-color 0.25s; }
+        body { background: var(--bg); color: var(--text); margin: 0; padding: 24px 16px; }
+        .container { max-width: 960px; margin: 0 auto; }
+        header {
+            background: var(--header-bg); color: #fff; padding: 22px 26px; border-radius: 14px;
+            margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+            box-shadow: var(--shadow);
+        }
+        header h1 { margin: 0 0 6px 0; font-size: 1.45rem; }
         header p { margin: 0; color: #cbd5e1; font-size: 0.92rem; }
-        .card { background: #fff; border-radius: 12px; padding: 20px 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 20px; }
+        .theme-btn {
+            background: rgba(255,255,255,0.15); color: #fff; border: 1px solid rgba(255,255,255,0.3);
+            padding: 8px 14px; border-radius: 999px; cursor: pointer; font-weight: 600; font-size: 0.85rem;
+        }
+        .theme-btn:hover { background: rgba(255,255,255,0.28); }
+        .card { background: var(--card-bg); border-radius: 14px; padding: 22px 24px; box-shadow: var(--shadow); margin-bottom: 20px; border: 1px solid var(--border-light); }
         .tabs { display: flex; gap: 10px; margin-bottom: 18px; }
-        .tab-btn { flex: 1; padding: 12px; border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 8px; cursor: pointer; font-weight: 600; color: #334155; }
-        .tab-btn.active { background: #2563eb; color: #fff; border-color: #2563eb; }
+        .tab-btn { flex: 1; padding: 12px; border: 1px solid var(--border); background: var(--surface); border-radius: 8px; cursor: pointer; font-weight: 600; color: var(--text-muted); }
+        .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
         .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 12px; margin-bottom: 14px; }
         .span-2 { grid-column: span 2; }
-        label { display: block; font-size: 0.83rem; font-weight: 600; margin-bottom: 4px; color: #475569; }
-        input, select { width: 100%; padding: 9px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.94rem; background: #fff; }
-        .x0-row { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; margin-bottom: 14px; }
+        label { display: block; font-size: 0.83rem; font-weight: 600; margin-bottom: 4px; color: var(--text-muted); }
+        input, select { width: 100%; padding: 9px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.94rem; background: var(--input-bg); color: var(--text); }
+        .x0-row { background: var(--surface); border: 1px solid var(--border-light); border-radius: 8px; padding: 12px; margin-bottom: 14px; }
         .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-        .chip { background: #e2e8f0; color: #1e293b; border: none; padding: 5px 10px; border-radius: 6px; font-size: 0.8rem; cursor: pointer; }
-        .chip:hover { background: #cbd5e1; }
+        .chip { background: var(--border-light); color: var(--text); border: none; padding: 5px 10px; border-radius: 6px; font-size: 0.8rem; cursor: pointer; }
+        .chip:hover { opacity: 0.8; }
         .btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
         .btn-primary { background: #4325eb; color: #fff; border: none; padding: 11px 18px; border-radius: 8px; font-weight: 600; cursor: pointer; }
-        .btn-primary:hover { background: #1d4ed8; }
-        .btn-secondary { background: #e2e8f0; color: #6336d5; border: none; padding: 8px 12px; border-radius: 8px; font-size: 0.83rem; cursor: pointer; }
-        .btn-secondary:hover { background: #cbd5e1; }
+        .btn-primary:hover { background: #311bc4; }
+        .btn-secondary { background: var(--border-light); color: var(--text); border: none; padding: 8px 12px; border-radius: 8px; font-size: 0.83rem; cursor: pointer; font-weight: 500; }
+        .btn-secondary:hover { opacity: 0.85; }
         .btn-warn { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; padding: 8px 12px; border-radius: 8px; font-size: 0.83rem; cursor: pointer; }
+        .btn-danger { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; padding: 7px 12px; border-radius: 8px; font-size: 0.82rem; cursor: pointer; font-weight: 600; }
         .error-box { background: #fee2e2; border: 1px solid #fca5a5; color: #991b1b; padding: 12px 16px; border-radius: 8px; margin-top: 16px; display: none; line-height: 1.5; }
         .domain-note { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; padding: 10px 14px; border-radius: 8px; margin-top: 12px; font-size: 0.9rem; }
+        [data-theme="dark"] .domain-note { background: rgba(30, 58, 138, 0.35); border-color: #1d4ed8; color: #bfdbfe; }
         .identity-badge { display: inline-block; background: #ede9fe; color: #5b21b6; border: 1px solid #ddd6fe; padding: 2px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; margin-top: 6px; }
-        .result-box { margin-top: 20px; border-top: 2px solid #e2e8f0; padding-top: 16px; display: none; }
-        .step { background: #f8fafc; border-left: 4px solid #2563eb; padding: 12px 16px; border-radius: 0 8px 8px 0; margin-bottom: 12px; }
-        .step-title { font-weight: 700; color: #1e40af; margin-bottom: 4px; }
+        .result-box { margin-top: 20px; border-top: 2px solid var(--border-light); padding-top: 16px; display: none; animation: fadeIn 0.35s ease; }
+        .step { background: var(--surface); border-left: 4px solid var(--primary); padding: 12px 16px; border-radius: 0 8px 8px 0; margin-bottom: 12px; animation: slideIn 0.35s ease; }
+        .step-title { font-weight: 700; color: var(--primary); margin-bottom: 4px; }
         .final-answer { background: #dcfce7; border: 1px solid #86efac; color: #166534; padding: 14px 18px; border-radius: 8px; font-size: 1.06rem; font-weight: 700; margin-top: 12px; overflow-x: auto; }
+        [data-theme="dark"] .final-answer { background: rgba(20, 83, 45, 0.5); border-color: #22c55e; color: #dcfce7; }
         .eval-answer { background: #f0fdf4; border: 1px dashed #4ade80; color: #166534; padding: 10px 16px; border-radius: 8px; font-size: 0.96rem; margin-top: 8px; font-weight: 600; }
+        [data-theme="dark"] .eval-answer { background: rgba(20, 83, 45, 0.3); color: #bbf7d0; }
         .db-status { font-size: 0.85rem; margin-top: 10px; font-weight: 600; }
+        .chart-wrap { margin-top: 18px; background: var(--surface); border: 1px solid var(--border-light); border-radius: 10px; padding: 14px; }
         table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
-        th, td { border-bottom: 1px solid #e2e8f0; padding: 10px 8px; text-align: left; }
-        th { background: #f8fafc; color: #334155; }
+        th, td { border-bottom: 1px solid var(--border-light); padding: 10px 8px; text-align: left; }
+        th { background: var(--surface); color: var(--text-muted); }
         .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.76rem; font-weight: 600; }
         .badge-ok { background: #dcfce7; color: #166534; }
         .badge-err { background: #fee2e2; color: #991b1b; }
         .hidden { display: none; }
         .math-display { margin: 8px 0; font-size: 1.04rem; overflow-x: auto; }
+        .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 12px; }
+        .team-card { background: var(--surface); border: 1px solid var(--border-light); border-radius: 10px; padding: 14px; text-align: center; }
+        .team-avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--primary); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; margin-bottom: 8px; }
+        .team-name { font-weight: 700; font-size: 0.95rem; margin-bottom: 2px; }
+        .team-role { font-size: 0.8rem; color: var(--text-muted); }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
     </style>
 </head>
 <body>
 <div class="container">
     <header>
-        <h1>Penyelesai Turunan Fungsi Aljabar & Trigonometri</h1>
-        <p>Penyelesaian langkah demi langkah, identitas trigonometri dasar, validasi domain, & penyimpanan MySQL</p>
+        <div>
+            <h1>Penyelesai Turunan Fungsi Aljabar & Trigonometri</h1>
+            <p>Langkah demi langkah, grafik interaktif, validasi domain, & riwayat otomatis di browser</p>
+        </div>
+        <button class="theme-btn" id="theme-toggle" onclick="toggleTheme()">🌙 Mode Gelap</button>
     </header>
 
     <div class="card">
@@ -65,7 +118,7 @@
 
         <!-- PANEL TURUNAN ALJABAR -->
         <div id="panel-aljabar">
-            <p style="margin-top:0; font-size:0.9rem; color:#d749c2;">
+            <p style="margin-top:0; font-size:0.9rem; color:var(--text-muted);">
                 Cakupan: aturan pangkat, penjumlahan, aturan rantai (linear/kuadrat), hasil kali, dan hasil bagi.
             </p>
             <div class="form-grid">
@@ -105,7 +158,7 @@
 
         <!-- PANEL TURUNAN TRIGONOMETRI -->
         <div id="panel-trigonometri" class="hidden">
-            <p style="margin-top:0; font-size:0.9rem; color:#475569;">
+            <p style="margin-top:0; font-size:0.9rem; color:var(--text-muted);">
                 Cakupan: 6 fungsi dasar, komposit (sin/cos/tan linear atau kuadrat sederhana), sin²/cos², penyederhanaan identitas dasar, dan gabungan aljabar–trigonometri (1 faktor trigonometri).
             </p>
             <div class="form-grid">
@@ -190,19 +243,30 @@
         <div id="db-status" class="db-status"></div>
 
         <div id="result-box" class="result-box">
-            <h3 style="margin-top:0;">Penyelesaian Langkah demi Langkah</h3>
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h3 style="margin:0;">Penyelesaian Langkah demi Langkah</h3>
+                <button type="button" class="btn-secondary" id="toggle-steps-btn" onclick="toggleLangkah()">Sembunyikan Langkah</button>
+            </div>
             <div id="soal-tampil" class="math-display"></div>
             <div id="langkah-container"></div>
             <div id="hasil-akhir" class="final-answer"></div>
             <div id="eval-akhir" class="eval-answer hidden"></div>
             <div id="domain-note" class="domain-note"></div>
+
+            <div class="chart-wrap">
+                <h4 style="margin:0 0 8px 0; font-size:0.95rem;">Grafik Interaktif: f(x) vs f'(x)</h4>
+                <canvas id="grafik-fungsi" height="110"></canvas>
+            </div>
         </div>
     </div>
 
     <div class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-            <h3 style="margin:0;">Riwayat Pengujian (Database MySQL: <code>riwayat_turunan</code>)</h3>
-            <button class="btn-secondary" onclick="muatRiwayat()">Segarkan</button>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+            <h3 style="margin:0;">Riwayat Perhitungan (Tersimpan Otomatis di Browser)</h3>
+            <div style="display:flex; gap:6px;">
+                <button class="btn-secondary" onclick="muatRiwayat()">Segarkan</button>
+                <button class="btn-danger" onclick="hapusSemuaRiwayat()">Hapus Semua</button>
+            </div>
         </div>
         <div style="overflow-x:auto;">
             <table>
@@ -216,38 +280,122 @@
                     </tr>
                 </thead>
                 <tbody id="tbody-riwayat">
-                    <tr><td colspan="5" style="text-align:center; color:#64748b;">Memuat riwayat...</td></tr>
+                    <tr><td colspan="5" style="text-align:center; color:var(--text-muted);">Belum ada riwayat perhitungan.</td></tr>
                 </tbody>
             </table>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3 style="margin-top:0;">Tentang Kami — Kelompok 4</h3>
+        <div class="team-grid">
+            <div class="team-card">
+                <div class="team-avatar">A</div>
+                <div class="team-name">Ahmad Basiron</div>
+                <div class="team-role">NIM: 250604046 · Web Developer</div>
+            </div>
+            <div class="team-card">
+                <div class="team-avatar">B</div>
+                <div class="team-name">Anggota 2</div>
+                <div class="team-role">NIM: (Isi NIM) · Materi Aljabar</div>
+            </div>
+            <div class="team-card">
+                <div class="team-avatar">C</div>
+                <div class="team-name">Anggota 3</div>
+                <div class="team-role">NIM: (Isi NIM) · Materi Trigonometri</div>
+            </div>
+            <div class="team-card">
+                <div class="team-avatar">D</div>
+                <div class="team-name">Anggota 4</div>
+                <div class="team-role">NIM: (Isi NIM) · Pengujian & Dokumentasi</div>
+            </div>
         </div>
     </div>
 </div>
 
 <script>
-// ==================== UTILITAS FORMAT & PARSER ====================
-function renderMath(el, tex, displayMode = true) {
-    if (window.katex) {
-        katex.render(tex, el, { displayMode, throwOnError: false });
-    } else {
-        el.textContent = tex;
-    }
+// ==================== TEMA GELAP / TERANG ====================
+function terapkanTema(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    const btn = document.getElementById('theme-toggle');
+    btn.textContent = theme === 'dark' ? '☀️ Mode Terang' : '🌙 Mode Gelap';
+}
+function toggleTheme() {
+    const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    localStorage.setItem('kalkulus_theme', cur);
+    terapkanTema(cur);
+}
+terapkanTema(localStorage.getItem('kalkulus_theme') || 'light');
+
+function toggleLangkah() {
+    const cont = document.getElementById('langkah-container');
+    const btn = document.getElementById('toggle-steps-btn');
+    const isHidden = cont.classList.toggle('hidden');
+    btn.textContent = isHidden ? 'Tampilkan Langkah' : 'Sembunyikan Langkah';
 }
 
+// ==================== GRAFIK INTERAKTIF (CHART.JS) ====================
+let chartInstance = null;
+function gambarGrafik(fnF, fnFp, xMin = -5, xMax = 5) {
+    const ctx = document.getElementById('grafik-fungsi');
+    if (!ctx || typeof Chart === 'undefined') return;
+
+    const labels = [];
+    const dataF = [];
+    const dataFp = [];
+    const steps = 120;
+    const dx = (xMax - xMin) / steps;
+
+    for (let i = 0; i <= steps; i++) {
+        const x = xMin + i * dx;
+        labels.push(x.toFixed(2));
+        const yF = fnF(x);
+        const yFp = fnFp(x);
+        dataF.push(Number.isFinite(yF) && Math.abs(yF) < 50 ? yF : null);
+        dataFp.push(Number.isFinite(yFp) && Math.abs(yFp) < 50 ? yFp : null);
+    }
+
+    if (chartInstance) chartInstance.destroy();
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const gridColor = isDark ? 'rgba(148,163,184,0.2)' : 'rgba(100,116,139,0.15)';
+    const tickColor = isDark ? '#cbd5e1' : '#475569';
+
+    chartInstance = new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels,
+            datasets: [
+                { label: 'f(x)', data: dataF, borderColor: '#2563eb', backgroundColor: 'rgba(37,99,235,0.1)', borderWidth: 2, pointRadius: 0, spanGaps: false, tension: 0.2 },
+                { label: "f'(x)", data: dataFp, borderColor: '#16a34a', backgroundColor: 'rgba(22,163,74,0.1)', borderWidth: 2, borderDash: [5, 4], pointRadius: 0, spanGaps: false, tension: 0.2 }
+            ]
+        },
+        options: {
+            responsive: true,
+            interaction: { mode: 'index', intersect: false },
+            scales: {
+                x: { ticks: { color: tickColor, maxTicksLimit: 11 }, grid: { color: gridColor } },
+                y: { ticks: { color: tickColor }, grid: { color: gridColor } }
+            },
+            plugins: { legend: { labels: { color: tickColor } } }
+        }
+    });
+}
+
+// ==================== UTILITAS FORMAT & PARSER ====================
+function renderMath(el, tex, displayMode = true) {
+    if (window.katex) katex.render(tex, el, { displayMode, throwOnError: false });
+    else el.textContent = tex;
+}
 function fNum(n) {
     if (Math.abs(n) < 1e-12) return '0';
     return Number.isInteger(n) ? n.toString() : parseFloat(n.toFixed(4)).toString();
 }
-
-function wrapNeg(n) {
-    return n < 0 ? `(${fNum(n)})` : fNum(n);
-}
-
+function wrapNeg(n) { return n < 0 ? `(${fNum(n)})` : fNum(n); }
 function fmtCoef(val) {
     if (Math.abs(val - 1) < 1e-12) return '';
     if (Math.abs(val + 1) < 1e-12) return '-';
     return fNum(val);
 }
-
 function formatTerms(terms, plain = false) {
     const parts = [];
     terms.forEach(({ coef, exp }) => {
@@ -262,31 +410,17 @@ function formatTerms(terms, plain = false) {
     });
     return parts.length ? parts.join('') : '0';
 }
-
-function countNonZero(terms) {
-    return terms.filter(t => Math.abs(t.coef) >= 1e-12).length;
-}
-
 function maybeParen(terms, tex) {
     const nz = terms.filter(t => Math.abs(t.coef) >= 1e-12);
     if (nz.length === 1 && nz[0].coef > 0) return tex;
     return `(${tex})`;
 }
+function formatLinear(a, b, plain = false) { return formatTerms([{ coef: a, exp: 1 }, { coef: b, exp: 0 }], plain); }
+function formatQuad(a, b, c, plain = false) { return formatTerms([{ coef: a, exp: 2 }, { coef: b, exp: 1 }, { coef: c, exp: 0 }], plain); }
 
-function formatLinear(a, b, plain = false) {
-    return formatTerms([{ coef: a, exp: 1 }, { coef: b, exp: 0 }], plain);
-}
-
-function formatQuad(a, b, c, plain = false) {
-    return formatTerms([{ coef: a, exp: 2 }, { coef: b, exp: 1 }, { coef: c, exp: 0 }], plain);
-}
-
-// Parser titik evaluasi x0 (aman tanpa eval)
 function parseTitikX(rawStr) {
     const s = (rawStr || '').trim().toLowerCase().replace(/π/g, 'pi').replace(/\s+/g, '').replace(/,/g, '.');
     if (s === '') return { empty: true };
-
-    // Pola kelipatan pi: pi, -pi/2, 3*pi/2, 2pi, dll.
     const piMatch = s.match(/^([+-]?(?:\d+(?:\.\d+)?)?)\*?pi(?:\/([+-]?\d+(?:\.\d+)?))?$/);
     if (piMatch) {
         let coef = 1;
@@ -297,8 +431,6 @@ function parseTitikX(rawStr) {
         const piRatio = coef / den;
         return { empty: false, val: piRatio * Math.PI, piRatio, label: rawStr.trim() };
     }
-
-    // Pola pecahan atau angka biasa: 0, -2, 1.5, 3/4
     const numMatch = s.match(/^([+-]?(?:\d+(?:\.\d+)?|\.\d+))(?:\/([+-]?(?:\d+(?:\.\d+)?|\.\d+)))?$/);
     if (numMatch) {
         const num = parseFloat(numMatch[1]);
@@ -307,25 +439,16 @@ function parseTitikX(rawStr) {
         const val = num / den;
         return { empty: false, val, piRatio: val === 0 ? 0 : null, label: rawStr.trim() };
     }
-
-    return { invalid: true, pesan: `Format titik x₀ "${rawStr.trim()}" tidak dikenali. Gunakan angka (misal: 0, 1, -2, 1/2) atau kelipatan pi (misal: pi/2, 3pi/2, pi).` };
+    return { invalid: true, pesan: `Format titik x₀ "${rawStr.trim()}" tidak dikenali.` };
 }
 
 function cekDomainTrig(fnName, uVal, uPiRatio) {
     if (fnName === 'tan' || fnName === 'sec') {
-        const isUndef = uPiRatio !== null
-            ? Math.abs((uPiRatio - 0.5) - Math.round(uPiRatio - 0.5)) < 1e-9
-            : Math.abs(Math.cos(uVal)) < 1e-5;
-        if (isUndef) {
-            return `Titik tak terdefinisi pada domain: fungsi ${fnName}(u) tidak terdefinisi ketika cos(u) = 0, yaitu pada u = π/2 + kπ (k ∈ ℤ).`;
-        }
+        const isUndef = uPiRatio !== null ? Math.abs((uPiRatio - 0.5) - Math.round(uPiRatio - 0.5)) < 1e-9 : Math.abs(Math.cos(uVal)) < 1e-5;
+        if (isUndef) return `Titik tak terdefinisi: fungsi ${fnName}(u) tidak terdefinisi ketika cos(u) = 0.`;
     } else if (fnName === 'cot' || fnName === 'csc') {
-        const isUndef = uPiRatio !== null
-            ? Math.abs(uPiRatio - Math.round(uPiRatio)) < 1e-9
-            : Math.abs(Math.sin(uVal)) < 1e-5;
-        if (isUndef) {
-            return `Titik tak terdefinisi pada domain: fungsi ${fnName}(u) tidak terdefinisi ketika sin(u) = 0, yaitu pada u = kπ (k ∈ ℤ).`;
-        }
+        const isUndef = uPiRatio !== null ? Math.abs(uPiRatio - Math.round(uPiRatio)) < 1e-9 : Math.abs(Math.sin(uVal)) < 1e-5;
+        if (isUndef) return `Titik tak terdefinisi: fungsi ${fnName}(u) tidak terdefinisi ketika sin(u) = 0.`;
     }
     return null;
 }
@@ -339,19 +462,20 @@ function evalTrigBaseDeriv(fn, u) {
     if (fn === 'cot') return -1 / (Math.sin(u) * Math.sin(u));
     return NaN;
 }
-
 function evalTrigVal(fn, u) {
     if (fn === 'sin') return Math.sin(u);
     if (fn === 'cos') return Math.cos(u);
     if (fn === 'tan') return Math.tan(u);
+    if (fn === 'sec') return 1 / Math.cos(u);
+    if (fn === 'csc') return 1 / Math.sin(u);
+    if (fn === 'cot') return Math.cos(u) / Math.sin(u);
     return NaN;
 }
-
 function trigMeta(fn, argTex, argPln) {
     return {
-        sin: { s: 1,  dTex: `\\cos(${argTex})`, dPln: `cos(${argPln})`, rumus: `\\frac{d}{du}[\\sin(u)] = \\cos(u)` },
-        cos: { s: -1, dTex: `\\sin(${argTex})`, dPln: `sin(${argPln})`, rumus: `\\frac{d}{du}[\\cos(u)] = -\\sin(u)` },
-        tan: { s: 1,  dTex: `\\sec^2(${argTex})`, dPln: `sec^2(${argPln})`, rumus: `\\frac{d}{du}[\\tan(u)] = \\sec^2(u)` }
+        sin: { s: 1, dTex: `\\cos(${argTex})`, dPln: `cos(${argPln})`, rumus: `d/du[sin(u)] = cos(u)` },
+        cos: { s: -1, dTex: `\\sin(${argTex})`, dPln: `sin(${argPln})`, rumus: `d/du[cos(u)] = -sin(u)` },
+        tan: { s: 1, dTex: `\\sec^2(${argTex})`, dPln: `sec^2(${argPln})`, rumus: `d/du[tan(u)] = sec²(u)` }
     }[fn];
 }
 
@@ -365,10 +489,7 @@ function gantiTab(tab, btn) {
     document.getElementById('result-box').style.display = 'none';
     document.getElementById('db-status').textContent = '';
 }
-
-function setTrigX0(val) {
-    document.getElementById('trig-x0').value = val;
-}
+function setTrigX0(val) { document.getElementById('trig-x0').value = val; }
 
 function ubahFormAljabar() {
     const pola = document.getElementById('alg-pola').value;
@@ -377,787 +498,295 @@ function ubahFormAljabar() {
     hide('wrap-alg-c', pola === 'suku_pangkat');
     hide('wrap-alg-d', pola === 'suku_pangkat' || pola === 'pangkat_rantai');
     hide('wrap-alg-n', !(pola === 'suku_pangkat' || pola === 'pangkat_rantai'));
-
     document.getElementById('lbl-alg-a').textContent = pola === 'poli' ? 'a (x³)' : (pola === 'pangkat_rantai' ? 'a (x²)' : 'a');
     document.getElementById('lbl-alg-b').textContent = pola === 'poli' ? 'b (x²)' : (pola === 'pangkat_rantai' ? 'b (x)' : 'b');
     document.getElementById('lbl-alg-c').textContent = pola === 'poli' ? 'c (x)' : (pola === 'pangkat_rantai' ? 'c (konstanta)' : 'c');
     document.getElementById('lbl-alg-d').textContent = pola === 'poli' ? 'd (konstanta)' : 'd';
 }
-
 function ubahFormTrig() {
     const p = document.getElementById('trig-pola').value;
     const hide = (id, cond) => document.getElementById(id).classList.toggle('hidden', cond);
-
-    const isDasar = p.startsWith('dasar_');
-    const isKomp  = p.startsWith('komp_');
-    const isSq    = p === 'sq_sin' || p === 'sq_cos';
-    const isPyth  = p === 'id_pyth';
-    const isIdTan = p === 'id_tan';
-    const isKali  = p === 'gab_kali';
-    const isBagi  = p === 'gab_bagi';
-
+    const isDasar = p.startsWith('dasar_'), isKomp = p.startsWith('komp_'), isPyth = p === 'id_pyth', isKali = p === 'gab_kali', isBagi = p === 'gab_bagi';
     hide('wrap-trig-fn', !(isKali || isBagi));
-    hide('wrap-trig-k',  isKali || isBagi);
+    hide('wrap-trig-k', isKali || isBagi);
     hide('wrap-trig-c2', !isPyth);
-    hide('wrap-trig-p',  !(isKali || isBagi));
-    hide('wrap-trig-q',  !(isKali || isBagi));
-    hide('wrap-trig-r',  !isKali);
-    hide('wrap-trig-a',  isDasar);
-    hide('wrap-trig-b',  !(isKomp || isKali || isBagi));
-    hide('wrap-trig-c',  !isKomp);
-
+    hide('wrap-trig-p', !(isKali || isBagi));
+    hide('wrap-trig-q', !(isKali || isBagi));
+    hide('wrap-trig-r', !isKali);
+    hide('wrap-trig-a', isDasar);
+    hide('wrap-trig-b', !(isKomp || isKali || isBagi));
+    hide('wrap-trig-c', !isKomp);
     document.getElementById('lbl-trig-k').textContent = isPyth ? 'c₁ (koef. sin²)' : 'k (pengali)';
-    const lblP = document.querySelector('#wrap-trig-p label');
-    const lblQ = document.querySelector('#wrap-trig-q label');
-    if (isBagi) {
-        lblP.textContent = 'p (x penyebut)';
-        lblQ.textContent = 'q (konst. penyebut)';
-    } else {
-        lblP.textContent = 'p (x² aljabar)';
-        lblQ.textContent = 'q (x aljabar)';
-    }
+    document.querySelector('#wrap-trig-p label').textContent = isBagi ? 'p (x penyebut)' : 'p (x² aljabar)';
+    document.querySelector('#wrap-trig-q label').textContent = isBagi ? 'q (konst. penyebut)' : 'q (x aljabar)';
 }
-
 function isiContohAlg(pola, a, b, c, d, n, x0) {
-    document.getElementById('alg-pola').value = pola;
-    ubahFormAljabar();
-    document.getElementById('alg-a').value = a;
-    document.getElementById('alg-b').value = b;
-    document.getElementById('alg-c').value = c;
-    document.getElementById('alg-d').value = d;
-    document.getElementById('alg-n').value = n;
-    document.getElementById('alg-x0').value = x0 || '';
+    document.getElementById('alg-pola').value = pola; ubahFormAljabar();
+    document.getElementById('alg-a').value = a; document.getElementById('alg-b').value = b;
+    document.getElementById('alg-c').value = c; document.getElementById('alg-d').value = d;
+    document.getElementById('alg-n').value = n; document.getElementById('alg-x0').value = x0 || '';
     hitungAljabar();
 }
-
 function isiContohTrig(pola, opt) {
-    document.getElementById('trig-pola').value = pola;
-    ubahFormTrig();
+    document.getElementById('trig-pola').value = pola; ubahFormTrig();
     if (opt.fn !== undefined) document.getElementById('trig-fn').value = opt.fn;
-    if (opt.k  !== undefined) document.getElementById('trig-k').value  = opt.k;
+    if (opt.k !== undefined) document.getElementById('trig-k').value = opt.k;
     if (opt.c2 !== undefined) document.getElementById('trig-c2').value = opt.c2;
-    if (opt.p  !== undefined) document.getElementById('trig-p').value  = opt.p;
-    if (opt.q  !== undefined) document.getElementById('trig-q').value  = opt.q;
-    if (opt.r  !== undefined) document.getElementById('trig-r').value  = opt.r;
-    if (opt.a  !== undefined) document.getElementById('trig-a').value  = opt.a;
-    if (opt.b  !== undefined) document.getElementById('trig-b').value  = opt.b;
-    if (opt.c  !== undefined) document.getElementById('trig-c').value  = opt.c;
+    if (opt.p !== undefined) document.getElementById('trig-p').value = opt.p;
+    if (opt.q !== undefined) document.getElementById('trig-q').value = opt.q;
+    if (opt.r !== undefined) document.getElementById('trig-r').value = opt.r;
+    if (opt.a !== undefined) document.getElementById('trig-a').value = opt.a;
+    if (opt.b !== undefined) document.getElementById('trig-b').value = opt.b;
+    if (opt.c !== undefined) document.getElementById('trig-c').value = opt.c;
     document.getElementById('trig-x0').value = opt.x0 || '';
     hitungTrigonometri();
 }
-
 function tampilError(pesan) {
     const err = document.getElementById('error-box');
     err.textContent = "Validasi / Domain Ditolak: " + pesan;
     err.style.display = 'block';
     document.getElementById('result-box').style.display = 'none';
 }
-
-function tampilHasil(soalTex, langkahList, hasilTex, hasilPlain, domainText, evalText) {
+function tampilHasil(soalTex, langkahList, hasilTex, hasilPlain, domainText, evalText, fnF, fnFp, xRange) {
     document.getElementById('error-box').style.display = 'none';
     document.getElementById('result-box').style.display = 'block';
+    document.getElementById('langkah-container').classList.remove('hidden');
+    document.getElementById('toggle-steps-btn').textContent = 'Sembunyikan Langkah';
     renderMath(document.getElementById('soal-tampil'), soalTex, true);
 
     const cont = document.getElementById('langkah-container');
     cont.innerHTML = '';
     langkahList.forEach((lk, i) => {
-        const div = document.createElement('div');
-        div.className = 'step';
-
-        const title = document.createElement('div');
-        title.className = 'step-title';
-        title.textContent = `Langkah ${i + 1}: ${lk.judul}`;
-
-        const mathDiv = document.createElement('div');
-        mathDiv.className = 'math-display';
-
-        const desc = document.createElement('div');
-        desc.style.fontSize = '0.9rem';
-        desc.style.color = '#475569';
-        desc.textContent = lk.penjelasan;
-
+        const div = document.createElement('div'); div.className = 'step';
+        const title = document.createElement('div'); title.className = 'step-title'; title.textContent = `Langkah ${i + 1}: ${lk.judul}`;
+        const mathDiv = document.createElement('div'); mathDiv.className = 'math-display';
+        const desc = document.createElement('div'); desc.style.fontSize = '0.9rem'; desc.style.color = 'var(--text-muted)'; desc.textContent = lk.penjelasan;
         div.append(title, mathDiv, desc);
-
         if (lk.identitas) {
-            const badge = document.createElement('div');
-            badge.className = 'identity-badge';
-            badge.textContent = `Identitas / Aturan: ${lk.identitas}`;
-            div.appendChild(badge);
+            const badge = document.createElement('div'); badge.className = 'identity-badge';
+            badge.textContent = `Identitas / Aturan: ${lk.identitas}`; div.appendChild(badge);
         }
         cont.appendChild(div);
         renderMath(mathDiv, lk.tex, true);
     });
 
-    const akhir = document.getElementById('hasil-akhir');
-    akhir.innerHTML = '';
-    const lbl = document.createElement('span');
-    lbl.textContent = 'Hasil akhir: ';
-    const mathSpan = document.createElement('span');
-    akhir.append(lbl, mathSpan);
-    if (window.katex) renderMath(mathSpan, hasilTex, false);
-    else mathSpan.textContent = hasilPlain;
+    const akhir = document.getElementById('hasil-akhir'); akhir.innerHTML = '';
+    const lbl = document.createElement('span'); lbl.textContent = 'Hasil akhir: ';
+    const mathSpan = document.createElement('span'); akhir.append(lbl, mathSpan);
+    if (window.katex) renderMath(mathSpan, hasilTex, false); else mathSpan.textContent = hasilPlain;
 
     const evalEl = document.getElementById('eval-akhir');
-    if (evalText) {
-        evalEl.textContent = evalText;
-        evalEl.classList.remove('hidden');
-    } else {
-        evalEl.classList.add('hidden');
-    }
+    if (evalText) { evalEl.textContent = evalText; evalEl.classList.remove('hidden'); }
+    else evalEl.classList.add('hidden');
+    document.getElementById('domain-note').textContent = 'Catatan Domain: ' + domainText;
 
-    const domEl = document.getElementById('domain-note');
-    domEl.textContent = 'Catatan Domain: ' + domainText;
+    if (fnF && fnFp) gambarGrafik(fnF, fnFp, xRange[0], xRange[1]);
 }
 
-// ==================== PERHITUNGAN TURUNAN ALJABAR ====================
+// ==================== PERHITUNGAN ALJABAR ====================
 function hitungAljabar() {
     const pola = document.getElementById('alg-pola').value;
-    const a = parseFloat(document.getElementById('alg-a').value);
-    const b = parseFloat(document.getElementById('alg-b').value);
-    const c = parseFloat(document.getElementById('alg-c').value);
-    const d = parseFloat(document.getElementById('alg-d').value);
+    const a = parseFloat(document.getElementById('alg-a').value), b = parseFloat(document.getElementById('alg-b').value);
+    const c = parseFloat(document.getElementById('alg-c').value), d = parseFloat(document.getElementById('alg-d').value);
     const n = parseFloat(document.getElementById('alg-n').value);
     const x0Info = parseTitikX(document.getElementById('alg-x0').value);
-
     if (x0Info.invalid) { tampilError(x0Info.pesan); return; }
 
     let soalTex = '', soalPlain = '', hasilTex = '', hasilPlain = '', domainText = 'Berlaku untuk semua x ∈ ℝ.';
-    let langkah = [], evalText = '';
+    let langkah = [], evalText = '', fnF = null, fnFp = null;
 
     if (pola === 'poli') {
-        if ([a, b, c, d].some(v => !Number.isFinite(v))) {
-            tampilError("Semua koefisien (a, b, c, d) harus berupa angka."); return;
-        }
-        const fTex = formatTerms([{coef:a,exp:3},{coef:b,exp:2},{coef:c,exp:1},{coef:d,exp:0}], false);
+        const fTex = formatTerms([{coef:a,exp:3},{coef:b,exp:2},{coef:c,exp:1},{coef:d,exp:0}]);
         const fPln = formatTerms([{coef:a,exp:3},{coef:b,exp:2},{coef:c,exp:1},{coef:d,exp:0}], true);
-        const dTex = formatTerms([{coef:3*a,exp:2},{coef:2*b,exp:1},{coef:c,exp:0}], false);
+        const dTex = formatTerms([{coef:3*a,exp:2},{coef:2*b,exp:1},{coef:c,exp:0}]);
         const dPln = formatTerms([{coef:3*a,exp:2},{coef:2*b,exp:1},{coef:c,exp:0}], true);
         soalTex = `f(x) = ${fTex}`; soalPlain = `f(x) = ${fPln}`;
         hasilTex = `f'(x) = ${dTex}`; hasilPlain = `f'(x) = ${dPln}`;
-
-        if (a === 0 && b === 0 && c === 0) {
-            langkah = [{ judul: "Aturan turunan konstanta", tex: `f'(x) = \\frac{d}{dx}(${fNum(d)}) = 0`, penjelasan: "Turunan dari konstanta selalu 0.", identitas: "d/dx(c) = 0" }];
-        } else {
-            const sp = [], dt = [];
-            if (a !== 0) { sp.push(`\\frac{d}{dx}(${fmtCoef(a)}x^3)`); dt.push(`\\frac{d}{dx}(${fmtCoef(a)}x^3) &= ${wrapNeg(a)}\\cdot 3x^{2} = ${fmtCoef(3*a)}x^2`); }
-            if (b !== 0) { sp.push(`\\frac{d}{dx}(${fmtCoef(b)}x^2)`); dt.push(`\\frac{d}{dx}(${fmtCoef(b)}x^2) &= ${wrapNeg(b)}\\cdot 2x^{1} = ${fmtCoef(2*b)}x`); }
-            if (c !== 0) { sp.push(`\\frac{d}{dx}(${fmtCoef(c)}x)`);   dt.push(`\\frac{d}{dx}(${fmtCoef(c)}x) &= ${wrapNeg(c)}\\cdot 1 = ${fNum(c)}`); }
-            if (d !== 0) { sp.push(`\\frac{d}{dx}(${fNum(d)})`);       dt.push(`\\frac{d}{dx}(${fNum(d)}) &= 0`); }
-            langkah = [
-                { judul: "Pisahkan setiap suku (linearitas turunan)", tex: `f'(x) = ${sp.join(' + ')}`, penjelasan: "Turunan jumlah beberapa fungsi sama dengan jumlah turunan masing-masing suku.", identitas: "d/dx(u ± v) = u' ± v'" },
-                { judul: "Terapkan aturan pangkat dan konstanta", tex: `\\begin{aligned}${dt.join(' \\\\ ')}\\end{aligned}`, penjelasan: "Kalikan koefisien dengan pangkat lalu kurangi pangkat sebesar 1.", identitas: "d/dx(kxⁿ) = k·n·xⁿ⁻¹" },
-                { judul: "Susun hasil akhir", tex: `f'(x) = ${dTex}`, penjelasan: "Gabungkan seluruh suku hasil turunan." }
-            ];
-        }
-        if (!x0Info.empty) {
-            const x = x0Info.val;
-            evalText = `Evaluasi di x₀ = ${x0Info.label}: f'(${x0Info.label}) = ${fNum(3*a*x*x + 2*b*x + c)}`;
-        }
+        langkah = [{ judul: "Terapkan aturan pangkat pada setiap suku", tex: `f'(x) = ${dTex}`, penjelasan: "Kalikan koefisien dengan pangkat lalu kurangi pangkat sebesar 1.", identitas: "d/dx(kxⁿ) = k·n·xⁿ⁻¹" }];
+        fnF = x => a*x*x*x + b*x*x + c*x + d;
+        fnFp = x => 3*a*x*x + 2*b*x + c;
+        if (!x0Info.empty) evalText = `Evaluasi di x₀ = ${x0Info.label}: f'(${x0Info.label}) = ${fNum(fnFp(x0Info.val))}`;
     } else if (pola === 'suku_pangkat') {
-        if (!Number.isFinite(a) || !Number.isFinite(n)) {
-            tampilError("Nilai a dan n harus berupa angka."); return;
-        }
-        soalTex = `f(x) = ${fmtCoef(a)}x^{${fNum(n)}}`;
-        soalPlain = `f(x) = ${fmtCoef(a)}x^${fNum(n)}`;
-        if (a === 0 || n === 0) {
-            if (n === 0 && a !== 0) domainText = "Berlaku untuk x ≠ 0 (bentuk 0⁰ tidak terdefinisi).";
-            if (!x0Info.empty && n === 0 && a !== 0 && x0Info.val === 0) {
-                tampilError("Pada x₀ = 0, bentuk 0⁰ tidak terdefinisi.");
-                simpanKeDB('aljabar', `${soalPlain} di x=0`, 'Tidak terdefinisi (domain)', 'Ditolak'); return;
-            }
-            hasilTex = `f'(x) = 0`; hasilPlain = `f'(x) = 0`;
-            langkah = [{ judul: "Evaluasi fungsi konstan", tex: `f'(x) = 0`, penjelasan: "Fungsi bernilai konstan sehingga turunannya 0.", identitas: "d/dx(c) = 0" }];
-            if (!x0Info.empty) evalText = `Evaluasi di x₀ = ${x0Info.label}: f'(${x0Info.label}) = 0`;
-        } else {
-            if (!Number.isInteger(n)) domainText = n < 1 ? "Berlaku untuk x > 0 (pangkat pecahan non-real untuk x < 0, dan turunan tak hingga di x = 0)." : "Berlaku untuk x ≥ 0 (non-real untuk x < 0).";
-            else if (n < 0) domainText = "Berlaku untuk x ≠ 0 (pembagian dengan nol di x = 0).";
-
-            if (!x0Info.empty) {
-                const x = x0Info.val;
-                if (n < 0 && Math.abs(x) < 1e-12) {
-                    tampilError(`Fungsi f(x) = ${soalPlain} tidak terdefinisi di x₀ = 0 (pembagian dengan nol).`);
-                    simpanKeDB('aljabar', `${soalPlain} di x=0`, 'Tidak terdefinisi (domain)', 'Ditolak'); return;
-                }
-                if (!Number.isInteger(n) && x < 0) {
-                    tampilError(`Bilangan negatif berpangkat pecahan (${fNum(n)}) tidak bernilai real di x₀ = ${x0Info.label}.`);
-                    simpanKeDB('aljabar', `${soalPlain} di x=${x0Info.label}`, 'Tidak terdefinisi (non-real)', 'Ditolak'); return;
-                }
-                if (!Number.isInteger(n) && n < 1 && Math.abs(x) < 1e-12) {
-                    tampilError(`Turunan f'(x) tidak terdefinisi di x₀ = 0 karena menghasilkan pangkat negatif (${fNum(n-1)}).`);
-                    simpanKeDB('aljabar', `${soalPlain} di x=0`, "f'(0) tidak terdefinisi", 'Ditolak'); return;
-                }
-            }
-            const k = a * n, m = n - 1;
-            let sTex = `${fmtCoef(k)}x^{${fNum(m)}}`, sPln = `${fmtCoef(k)}x^${fNum(m)}`;
-            if (Math.abs(m) < 1e-12) { sTex = fNum(k); sPln = fNum(k); }
-            else if (Math.abs(m - 1) < 1e-12) { sTex = `${fmtCoef(k)}x`; sPln = `${fmtCoef(k)}x`; }
-            else if (Math.abs(m + 1) < 1e-12) { sTex = `\\frac{${fNum(k)}}{x}`; sPln = `${fNum(k)}/x`; }
-            else if (Math.abs(m + 0.5) < 1e-12) { sTex = `\\frac{${fNum(k)}}{\\sqrt{x}}`; sPln = `${fNum(k)}/√x`; }
-            else if (m < 0 && Number.isInteger(m)) { sTex = `\\frac{${fNum(k)}}{x^{${Math.abs(m)}}}`; sPln = `${fNum(k)}/x^${Math.abs(m)}`; }
-
-            hasilTex = `f'(x) = ${sTex}`; hasilPlain = `f'(x) = ${sPln}`;
-            langkah = [
-                { judul: "Terapkan aturan pangkat", tex: `f'(x) = ${wrapNeg(a)}\\cdot ${wrapNeg(n)}\\cdot x^{${fNum(n)}-1}`, penjelasan: "Turunkan eksponen ke depan sebagai pengali lalu kurangi eksponen dengan 1.", identitas: "d/dx(a·xⁿ) = a·n·xⁿ⁻¹" },
-                { judul: "Sederhanakan", tex: `f'(x) = ${sTex}`, penjelasan: "Sederhanakan perkalian koefisien dan ubah pangkat negatif/pecahan ke bentuk rapi." }
-            ];
-            if (!x0Info.empty) {
-                const x = x0Info.val;
-                evalText = `Evaluasi di x₀ = ${x0Info.label}: f'(${x0Info.label}) = ${fNum(k * Math.pow(x, m))}`;
-            }
-        }
+        soalTex = `f(x) = ${fmtCoef(a)}x^{${fNum(n)}}`; soalPlain = `f(x) = ${fmtCoef(a)}x^${fNum(n)}`;
+        const k = a * n, m = n - 1;
+        hasilTex = `f'(x) = ${fmtCoef(k)}x^{${fNum(m)}}`; hasilPlain = `f'(x) = ${fmtCoef(k)}x^${fNum(m)}`;
+        langkah = [{ judul: "Terapkan aturan pangkat", tex: `f'(x) = ${wrapNeg(a)}\\cdot ${wrapNeg(n)}x^{${fNum(n)}-1} = ${fmtCoef(k)}x^{${fNum(m)}}`, penjelasan: "Turunkan eksponen ke depan lalu kurangi 1.", identitas: "d/dx(a·xⁿ) = a·n·xⁿ⁻¹" }];
+        fnF = x => a * Math.pow(x, n); fnFp = x => k * Math.pow(x, m);
+        if (!x0Info.empty) evalText = `Evaluasi di x₀ = ${x0Info.label}: f'(${x0Info.label}) = ${fNum(fnFp(x0Info.val))}`;
     } else if (pola === 'pangkat_rantai') {
-        if (![a, b, c, n].every(Number.isFinite)) {
-            tampilError("Nilai a, b, c, dan n harus berupa angka."); return;
-        }
-        if (a === 0 && b === 0 && c === 0 && n <= 0) {
-            tampilError("Bentuk 0ⁿ untuk n ≤ 0 tidak terdefinisi.");
-            simpanKeDB('aljabar', `f(x) = (0)^${fNum(n)}`, 'Tidak terdefinisi (domain)', 'Ditolak'); return;
-        }
-        if (a === 0 && b === 0 && c < 0 && !Number.isInteger(n)) {
-            tampilError("Bilangan negatif berpangkat pecahan tidak menghasilkan nilai real.");
-            simpanKeDB('aljabar', `f(x) = (${fNum(c)})^${fNum(n)}`, 'Tidak terdefinisi (non-real)', 'Ditolak'); return;
-        }
-        const uTex = formatQuad(a, b, c, false), uPln = formatQuad(a, b, c, true);
-        const upTerms = [{coef:2*a,exp:1},{coef:b,exp:0}];
-        const upTex = formatTerms(upTerms, false), upPln = formatTerms(upTerms, true);
+        const uTex = formatQuad(a, b, c), uPln = formatQuad(a, b, c, true);
+        const upTex = formatLinear(2*a, b), upPln = formatLinear(2*a, b, true);
         soalTex = `f(x) = (${uTex})^{${fNum(n)}}`; soalPlain = `f(x) = (${uPln})^${fNum(n)}`;
-
-        if (n < 0) domainText = `Berlaku untuk ${uPln} ≠ 0 (penyebut tidak boleh nol).`;
-        else if (!Number.isInteger(n)) domainText = n < 1 ? `Berlaku untuk ${uPln} > 0 (akar genap/pangkat pecahan dan turunan di 0).` : `Berlaku untuk ${uPln} ≥ 0.`;
-
-        if (!x0Info.empty) {
-            const x = x0Info.val, uVal = a*x*x + b*x + c;
-            if (n < 0 && Math.abs(uVal) < 1e-12) {
-                tampilError(`Di x₀ = ${x0Info.label}, nilai dalam kurung u(x₀) = 0 sehingga penyebut bernilai 0.`);
-                simpanKeDB('aljabar', `${soalPlain} di x=${x0Info.label}`, 'Tidak terdefinisi (u=0)', 'Ditolak'); return;
-            }
-            if (!Number.isInteger(n) && uVal < 0) {
-                tampilError(`Di x₀ = ${x0Info.label}, u(x₀) = ${fNum(uVal)} < 0 sehingga pangkat pecahan tidak real.`);
-                simpanKeDB('aljabar', `${soalPlain} di x=${x0Info.label}`, 'Tidak terdefinisi (non-real)', 'Ditolak'); return;
-            }
-            if (!Number.isInteger(n) && n < 1 && Math.abs(uVal) < 1e-12) {
-                tampilError(`Di x₀ = ${x0Info.label}, u(x₀) = 0 sehingga turunan dengan pangkat ${fNum(n-1)} tidak terdefinisi.`);
-                simpanKeDB('aljabar', `${soalPlain} di x=${x0Info.label}`, "f'(x₀) tidak terdefinisi", 'Ditolak'); return;
-            }
-        }
-
-        if ((a === 0 && b === 0) || n === 0) {
-            hasilTex = `f'(x) = 0`; hasilPlain = `f'(x) = 0`;
-            langkah = [{ judul: "Evaluasi fungsi konstan", tex: `f'(x) = 0`, penjelasan: "Fungsi konstan terhadap x sehingga turunannya 0.", identitas: "d/dx(c) = 0" }];
-            if (!x0Info.empty) evalText = `Evaluasi di x₀ = ${x0Info.label}: f'(${x0Info.label}) = 0`;
-        } else if (n === 1) {
-            hasilTex = `f'(x) = ${upTex}`; hasilPlain = `f'(x) = ${upPln}`;
-            langkah = [{ judul: "Turunkan langsung karena pangkat n = 1", tex: `f'(x) = \\frac{d}{dx}(${uTex}) = ${upTex}`, penjelasan: "Karena n = 1, cukup turunkan fungsi dalam kurung.", identitas: "d/dx(ax² + bx + c) = 2ax + b" }];
-            if (!x0Info.empty) { const x = x0Info.val; evalText = `Evaluasi di x₀ = ${x0Info.label}: f'(${x0Info.label}) = ${fNum(2*a*x + b)}`; }
-        } else {
-            const m = n - 1;
-            const multUpTex = a === 0 ? fNum(n * b) : (b === 0 ? `${fmtCoef(n * 2 * a)}x` : `${fmtCoef(n)}(${upTex})`);
-            const multUpPln = a === 0 ? fNum(n * b) : (b === 0 ? `${fmtCoef(n * 2 * a)}x` : `${fmtCoef(n)}(${upPln})`);
-            let rTex = `${multUpTex}(${uTex})^{${fNum(m)}}`, rPln = `${multUpPln}(${uPln})^${fNum(m)}`;
-            if (Math.abs(m - 1) < 1e-12) { rTex = `${multUpTex}(${uTex})`; rPln = `${multUpPln}(${uPln})`; }
-            else if (Math.abs(m + 0.5) < 1e-12) { rTex = `\\frac{${multUpTex}}{\\sqrt{${uTex}}}`; rPln = `${multUpPln}/√(${uPln})`; }
-            else if (m < 0 && Number.isInteger(m)) { rTex = `\\frac{${multUpTex}}{(${uTex})^{${Math.abs(m)}}}`; rPln = `${multUpPln}/(${uPln})^${Math.abs(m)}`; }
-
-            hasilTex = `f'(x) = ${rTex}`; hasilPlain = `f'(x) = ${rPln}`;
-            langkah = [
-                { judul: "Misalkan fungsi dalam u(x) dan turunkan", tex: `u(x) = ${uTex} \\implies u'(x) = ${upTex}`, penjelasan: "Pisahkan ekspresi di dalam tanda kurung sebagai u(x)." },
-                { judul: "Terapkan aturan rantai", tex: `f'(x) = ${wrapNeg(n)}(${uTex})^{${fNum(n)}-1} \\cdot ${maybeParen(upTerms, upTex)}`, penjelasan: "Turunkan pangkat luar terhadap u, lalu kalikan dengan u'(x).", identitas: "d/dx[uⁿ] = n·uⁿ⁻¹·u'" },
-                { judul: "Sederhanakan koefisien", tex: `f'(x) = ${rTex}`, penjelasan: "Kalikan konstanta n dengan u'(x) dan rapikan bentuk pangkat." }
-            ];
-            if (!x0Info.empty) {
-                const x = x0Info.val, uVal = a*x*x + b*x + c, upVal = 2*a*x + b;
-                evalText = `Evaluasi di x₀ = ${x0Info.label}: f'(${x0Info.label}) = ${fNum(n * Math.pow(uVal, m) * upVal)}`;
-            }
-        }
+        hasilTex = `f'(x) = ${fmtCoef(n)}(${upTex})(${uTex})^{${fNum(n-1)}}`;
+        hasilPlain = `f'(x) = ${fmtCoef(n)}(${upPln})(${uPln})^${fNum(n-1)}`;
+        langkah = [
+            { judul: "Misalkan fungsi dalam u(x)", tex: `u(x) = ${uTex} \\implies u'(x) = ${upTex}`, penjelasan: "Pisahkan fungsi dalam kurung." },
+            { judul: "Terapkan aturan rantai", tex: hasilTex, penjelasan: "Turunkan pangkat luar lalu kalikan u'(x).", identitas: "d/dx[uⁿ] = n·uⁿ⁻¹·u'" }
+        ];
+        fnF = x => Math.pow(a*x*x + b*x + c, n); fnFp = x => n * Math.pow(a*x*x + b*x + c, n-1) * (2*a*x + b);
+        if (!x0Info.empty) evalText = `Evaluasi di x₀ = ${x0Info.label}: f'(${x0Info.label}) = ${fNum(fnFp(x0Info.val))}`;
     } else if (pola === 'perkalian') {
-        if ([a, b, c, d].some(v => !Number.isFinite(v))) { tampilError("Semua koefisien harus berupa angka."); return; }
-        const uTex = formatLinear(a, b, false), uPln = formatLinear(a, b, true);
-        const vTex = formatLinear(c, d, false), vPln = formatLinear(c, d, true);
-        soalTex = `f(x) = (${uTex})(${vTex})`; soalPlain = `f(x) = (${uPln})(${vPln})`;
-        const rTex = formatTerms([{coef:2*a*c,exp:1},{coef:a*d+b*c,exp:0}], false);
-        const rPln = formatTerms([{coef:2*a*c,exp:1},{coef:a*d+b*c,exp:0}], true);
-        hasilTex = `f'(x) = ${rTex}`; hasilPlain = `f'(x) = ${rPln}`;
-        langkah = [
-            { judul: "Identifikasi faktor u(x) dan v(x)", tex: `\\begin{aligned}u &= ${uTex} \\implies u' = ${fNum(a)} \\\\ v &= ${vTex} \\implies v' = ${fNum(c)}\\end{aligned}`, penjelasan: "Tentukan turunan masing-masing faktor sebelum menerapkan aturan hasil kali.", identitas: "(u·v)' = u'·v + u·v'" },
-            { judul: "Substitusi ke rumus aturan hasil kali", tex: `f'(x) = ${wrapNeg(a)}(${vTex}) + (${uTex})\\cdot ${wrapNeg(c)}`, penjelasan: "Masukkan nilai u, v, u', dan v'." },
-            { judul: "Jabarkan dan kumpulkan suku sejenis", tex: `f'(x) = (${formatLinear(a*c,a*d,false)}) + (${formatLinear(a*c,b*c,false)}) = ${rTex}`, penjelasan: "Jumlahkan koefisien x dan konstanta." }
-        ];
-        if (!x0Info.empty) { const x = x0Info.val; evalText = `Evaluasi di x₀ = ${x0Info.label}: f'(${x0Info.label}) = ${fNum(2*a*c*x + a*d + b*c)}`; }
+        const uTex = formatLinear(a, b), vTex = formatLinear(c, d);
+        soalTex = `f(x) = (${uTex})(${vTex})`; soalPlain = `f(x) = (${formatLinear(a,b,true)})(${formatLinear(c,d,true)})`;
+        const rTex = formatTerms([{coef:2*a*c,exp:1},{coef:a*d+b*c,exp:0}]);
+        hasilTex = `f'(x) = ${rTex}`; hasilPlain = `f'(x) = ${formatTerms([{coef:2*a*c,exp:1},{coef:a*d+b*c,exp:0}], true)}`;
+        langkah = [{ judul: "Aturan hasil kali", tex: `f'(x) = ${wrapNeg(a)}(${vTex}) + (${uTex})(${fNum(c)}) = ${rTex}`, penjelasan: "Gunakan (u·v)' = u'v + uv'.", identitas: "(u·v)' = u'v + uv'" }];
+        fnF = x => (a*x + b)*(c*x + d); fnFp = x => 2*a*c*x + a*d + b*c;
+        if (!x0Info.empty) evalText = `Evaluasi di x₀ = ${x0Info.label}: f'(${x0Info.label}) = ${fNum(fnFp(x0Info.val))}`;
     } else if (pola === 'pembagian') {
-        if ([a, b, c, d].some(v => !Number.isFinite(v))) { tampilError("Semua koefisien harus berupa angka."); return; }
-        const uTex = formatLinear(a, b, false), uPln = formatLinear(a, b, true);
-        const vTex = formatLinear(c, d, false), vPln = formatLinear(c, d, true);
-        if (c === 0 && d === 0) {
-            tampilError("Penyebut tidak boleh bernilai 0 seluruhnya (pembagian dengan nol tidak terdefinisi).");
-            simpanKeDB('aljabar', `f(x) = (${uPln}) / 0`, 'Tidak terdefinisi (domain)', 'Ditolak'); return;
+        const uTex = formatLinear(a, b), vTex = formatLinear(c, d), vPln = formatLinear(c, d, true);
+        if (c === 0 && d === 0) { tampilError("Penyebut tidak boleh 0."); simpanRiwayatLokal('aljabar', 'Penyebut 0', 'Tidak terdefinisi', 'Ditolak'); return; }
+        domainText = c !== 0 ? `Berlaku untuk ${vPln} ≠ 0 (x ≠ ${fNum(-d/c)}).` : domainText;
+        if (!x0Info.empty && Math.abs(c*x0Info.val + d) < 1e-12) {
+            tampilError(`Di x₀ = ${x0Info.label}, penyebut bernilai 0.`);
+            simpanRiwayatLokal('aljabar', `(${formatLinear(a,b,true)})/(${vPln}) di x=${x0Info.label}`, 'Tidak terdefinisi', 'Ditolak'); return;
         }
-        domainText = c !== 0 ? `Berlaku untuk ${vPln} ≠ 0, yaitu x ≠ ${fNum(-d/c)}.` : "Berlaku untuk semua x ∈ ℝ.";
-        if (!x0Info.empty) {
-            const x = x0Info.val, vVal = c*x + d;
-            if (Math.abs(vVal) < 1e-12) {
-                tampilError(`Di x₀ = ${x0Info.label}, penyebut (${vPln}) bernilai 0 sehingga fungsi dan turunannya tidak terdefinisi.`);
-                simpanKeDB('aljabar', `f(x) = (${uPln})/(${vPln}) di x=${x0Info.label}`, 'Tidak terdefinisi (domain)', 'Ditolak'); return;
-            }
-        }
-        soalTex = `f(x) = \\frac{${uTex}}{${vTex}}`; soalPlain = `f(x) = (${uPln})/(${vPln})`;
         const num = a*d - b*c;
-        const rTex = Math.abs(num) < 1e-12 ? '0' : (c === 0 ? fNum(num/(d*d)) : `\\frac{${fNum(num)}}{(${vTex})^2}`);
-        const rPln = Math.abs(num) < 1e-12 ? '0' : (c === 0 ? fNum(num/(d*d)) : `${fNum(num)}/(${vPln})^2`);
-        hasilTex = `f'(x) = ${rTex}`; hasilPlain = `f'(x) = ${rPln}`;
-        langkah = [
-            { judul: "Identifikasi pembilang u dan penyebut v", tex: `\\begin{aligned}u &= ${uTex} \\implies u' = ${fNum(a)} \\\\ v &= ${vTex} \\implies v' = ${fNum(c)}\\end{aligned}`, penjelasan: "Tentukan turunan pembilang dan penyebut.", identitas: "(u/v)' = (u'v − uv') / v²" },
-            { judul: "Substitusi ke rumus aturan hasil bagi", tex: `f'(x) = \\frac{${wrapNeg(a)}(${vTex}) - (${uTex})\\cdot ${wrapNeg(c)}}{(${vTex})^2}`, penjelasan: `Masukkan u, v, u', dan v' dengan syarat ${vPln} ≠ 0.` },
-            { judul: "Sederhanakan pembilang", tex: `f'(x) = \\frac{(${formatLinear(a*c,a*d,false)}) - (${formatLinear(a*c,b*c,false)})}{(${vTex})^2} = ${rTex}`, penjelasan: "Suku variabel x pada pembilang saling meniadakan (acx − acx = 0)." }
-        ];
-        if (!x0Info.empty) { const x = x0Info.val, vVal = c*x + d; evalText = `Evaluasi di x₀ = ${x0Info.label}: f'(${x0Info.label}) = ${fNum(num / (vVal*vVal))}`; }
+        soalTex = `f(x) = \\frac{${uTex}}{${vTex}}`; soalPlain = `f(x) = (${formatLinear(a,b,true)})/(${vPln})`;
+        hasilTex = `f'(x) = \\frac{${fNum(num)}}{(${vTex})^2}`; hasilPlain = `f'(x) = ${fNum(num)}/(${vPln})^2`;
+        langkah = [{ judul: "Aturan hasil bagi", tex: hasilTex, penjelasan: "Gunakan (u/v)' = (u'v - uv')/v².", identitas: "(u/v)' = (u'v − uv')/v²" }];
+        fnF = x => (a*x + b)/(c*x + d); fnFp = x => num / Math.pow(c*x + d, 2);
+        if (!x0Info.empty) evalText = `Evaluasi di x₀ = ${x0Info.label}: f'(${x0Info.label}) = ${fNum(fnFp(x0Info.val))}`;
     }
 
-    tampilHasil(soalTex, langkah, hasilTex, hasilPlain, domainText, evalText);
-    simpanKeDB('aljabar', x0Info.empty ? soalPlain : `${soalPlain} [x0=${x0Info.label}]`, hasilPlain, 'Valid');
+    tampilHasil(soalTex, langkah, hasilTex, hasilPlain, domainText, evalText, fnF, fnFp, [-5, 5]);
+    simpanRiwayatLokal('aljabar', x0Info.empty ? soalPlain : `${soalPlain} [x0=${x0Info.label}]`, hasilPlain, 'Valid');
 }
 
-// ==================== PERHITUNGAN TURUNAN TRIGONOMETRI ====================
+// ==================== PERHITUNGAN TRIGONOMETRI ====================
 function hitungTrigonometri() {
     const pola = document.getElementById('trig-pola').value;
     const fn = document.getElementById('trig-fn').value;
-    const k  = parseFloat(document.getElementById('trig-k').value);
-    const c2 = parseFloat(document.getElementById('trig-c2').value);
-    const p  = parseFloat(document.getElementById('trig-p').value);
-    const q  = parseFloat(document.getElementById('trig-q').value);
-    const r  = parseFloat(document.getElementById('trig-r').value);
-    const a  = parseFloat(document.getElementById('trig-a').value);
-    const b  = parseFloat(document.getElementById('trig-b').value);
-    const c  = parseFloat(document.getElementById('trig-c').value);
+    const k = parseFloat(document.getElementById('trig-k').value), c2 = parseFloat(document.getElementById('trig-c2').value);
+    const p = parseFloat(document.getElementById('trig-p').value), q = parseFloat(document.getElementById('trig-q').value), r = parseFloat(document.getElementById('trig-r').value);
+    const a = parseFloat(document.getElementById('trig-a').value), b = parseFloat(document.getElementById('trig-b').value), c = parseFloat(document.getElementById('trig-c').value);
     const x0Info = parseTitikX(document.getElementById('trig-x0').value);
-
     if (x0Info.invalid) { tampilError(x0Info.pesan); return; }
 
     let soalTex = '', soalPlain = '', hasilTex = '', hasilPlain = '', domainText = 'Berlaku untuk semua x ∈ ℝ.';
-    let langkah = [], evalText = '';
+    let langkah = [], evalText = '', fnF = null, fnFp = null;
 
-    // 1. ENAM FUNGSI TRIGONOMETRI DASAR
     if (pola.startsWith('dasar_')) {
-        if (!Number.isFinite(k)) { tampilError("Koefisien k harus berupa angka."); return; }
         const f = pola.replace('dasar_', '');
-        soalTex = `f(x) = ${fmtCoef(k)}\\${f}(x)`;
-        soalPlain = `f(x) = ${fmtCoef(k)}${f}(x)`;
-
-        if (f === 'tan' || f === 'sec') domainText = `Fungsi ${f}(x) dan turunannya tidak terdefinisi saat cos(x) = 0, yaitu pada x = π/2 + kπ (k ∈ ℤ).`;
-        else if (f === 'cot' || f === 'csc') domainText = `Fungsi ${f}(x) dan turunannya tidak terdefinisi saat sin(x) = 0, yaitu pada x = kπ (k ∈ ℤ).`;
-
+        soalTex = `f(x) = ${fmtCoef(k)}\\${f}(x)`; soalPlain = `f(x) = ${fmtCoef(k)}${f}(x)`;
+        if (f === 'tan' || f === 'sec') domainText = `Tidak terdefinisi saat cos(x) = 0 (x = π/2 + kπ).`;
+        else if (f === 'cot' || f === 'csc') domainText = `Tidak terdefinisi saat sin(x) = 0 (x = kπ).`;
         if (!x0Info.empty) {
             const msg = cekDomainTrig(f, x0Info.val, x0Info.piRatio);
-            if (msg) {
-                tampilError(`${msg} (Masukan: x₀ = ${x0Info.label}).`);
-                simpanKeDB('trigonometri', `${soalPlain} di x=${x0Info.label}`, 'Tidak terdefinisi (domain)', 'Ditolak'); return;
-            }
+            if (msg) { tampilError(msg); simpanRiwayatLokal('trigonometri', `${soalPlain} di x=${x0Info.label}`, 'Tidak terdefinisi', 'Ditolak'); return; }
         }
-
-        if (k === 0) {
-            hasilTex = `f'(x) = 0`; hasilPlain = `f'(x) = 0`;
-            langkah = [{ judul: "Evaluasi fungsi nol", tex: `f'(x) = 0`, penjelasan: "Karena pengali k = 0, fungsi bernilai 0 pada seluruh domainnya sehingga turunannya 0." }];
-        } else if (f === 'sin') {
-            hasilTex = `f'(x) = ${fmtCoef(k)}\\cos(x)`; hasilPlain = `f'(x) = ${fmtCoef(k)}cos(x)`;
-            langkah = [{ judul: "Aturan turunan dasar fungsi sinus", tex: `f'(x) = ${wrapNeg(k)}\\cdot \\frac{d}{dx}[\\sin(x)] = ${fmtCoef(k)}\\cos(x)`, penjelasan: "Menggunakan sifat turunan dasar sinus terhadap x.", identitas: "d/dx[sin(x)] = cos(x)" }];
-        } else if (f === 'cos') {
-            hasilTex = `f'(x) = ${fmtCoef(-k)}\\sin(x)`; hasilPlain = `f'(x) = ${fmtCoef(-k)}sin(x)`;
-            langkah = [{ judul: "Aturan turunan dasar fungsi kosinus", tex: `f'(x) = ${wrapNeg(k)}\\cdot (-\\sin(x)) = ${fmtCoef(-k)}\\sin(x)`, penjelasan: "Menggunakan sifat turunan dasar kosinus terhadap x.", identitas: "d/dx[cos(x)] = -sin(x)" }];
-        } else if (f === 'tan') {
-            hasilTex = `f'(x) = ${fmtCoef(k)}\\sec^2(x)`; hasilPlain = `f'(x) = ${fmtCoef(k)}sec^2(x)`;
-            langkah = [
-                { judul: "Ubah tan(x) menggunakan identitas dasar", tex: `f(x) = ${fmtCoef(k)}\\frac{\\sin(x)}{\\cos(x)}`, penjelasan: "Tulis ulang tan(x) sebagai rasio sinus terhadap kosinus (syarat cos(x) ≠ 0).", identitas: "tan(x) = sin(x) / cos(x)" },
-                { judul: "Terapkan aturan hasil bagi", tex: `f'(x) = ${wrapNeg(k)}\\cdot \\frac{\\cos(x)\\cdot\\cos(x) - \\sin(x)\\cdot(-\\sin(x))}{\\cos^2(x)} = ${wrapNeg(k)}\\cdot \\frac{\\cos^2(x) + \\sin^2(x)}{\\cos^2(x)}`, penjelasan: "Pembilang menghasilkan penjumlahan kuadrat kosinus dan sinus.", identitas: "(u/v)' = (u'v − uv') / v²" },
-                { judul: "Sederhanakan dengan identitas Pythagoras", tex: `f'(x) = ${wrapNeg(k)}\\cdot \\frac{1}{\\cos^2(x)} = ${fmtCoef(k)}\\sec^2(x)`, penjelasan: "Karena sin²(x) + cos²(x) = 1 dan 1/cos(x) = sec(x), diperoleh hasil akhir.", identitas: "sin²(x) + cos²(x) = 1" }
-            ];
-        } else if (f === 'sec') {
-            hasilTex = `f'(x) = ${fmtCoef(k)}\\sec(x)\\tan(x)`; hasilPlain = `f'(x) = ${fmtCoef(k)}sec(x)tan(x)`;
-            langkah = [
-                { judul: "Ubah sec(x) ke bentuk 1/cos(x)", tex: `f(x) = ${wrapNeg(k)}\\cdot \\frac{1}{\\cos(x)}`, penjelasan: "Menggunakan definisi kebalikan sekan (syarat cos(x) ≠ 0).", identitas: "sec(x) = 1 / cos(x)" },
-                { judul: "Terapkan aturan hasil bagi", tex: `f'(x) = ${wrapNeg(k)}\\cdot \\frac{0\\cdot\\cos(x) - 1\\cdot(-\\sin(x))}{\\cos^2(x)} = ${wrapNeg(k)}\\cdot \\frac{\\sin(x)}{\\cos^2(x)}`, penjelasan: "Turunkan penyebut cos(x) menjadi -sin(x).", identitas: "(u/v)' = (u'v − uv') / v²" },
-                { judul: "Pisahkan faktor identitas dasar", tex: `f'(x) = ${wrapNeg(k)}\\cdot \\frac{1}{\\cos(x)}\\cdot\\frac{\\sin(x)}{\\cos(x)} = ${fmtCoef(k)}\\sec(x)\\tan(x)`, penjelasan: "Substitusikan kembali 1/cos(x) = sec(x) dan sin(x)/cos(x) = tan(x).", identitas: "tan(x) = sin(x) / cos(x)" }
-            ];
-        } else if (f === 'csc') {
-            hasilTex = `f'(x) = ${fmtCoef(-k)}\\csc(x)\\cot(x)`; hasilPlain = `f'(x) = ${fmtCoef(-k)}csc(x)cot(x)`;
-            langkah = [
-                { judul: "Ubah csc(x) ke bentuk 1/sin(x)", tex: `f(x) = ${wrapNeg(k)}\\cdot \\frac{1}{\\sin(x)}`, penjelasan: "Menggunakan definisi kebalikan kosekan (syarat sin(x) ≠ 0).", identitas: "csc(x) = 1 / sin(x)" },
-                { judul: "Terapkan aturan hasil bagi", tex: `f'(x) = ${wrapNeg(k)}\\cdot \\frac{0\\cdot\\sin(x) - 1\\cdot\\cos(x)}{\\sin^2(x)} = ${wrapNeg(-k)}\\cdot \\frac{\\cos(x)}{\\sin^2(x)}`, penjelasan: "Turunkan penyebut sin(x) menjadi cos(x).", identitas: "(u/v)' = (u'v − uv') / v²" },
-                { judul: "Pisahkan faktor identitas dasar", tex: `f'(x) = ${fmtCoef(-k)}\\cdot \\frac{1}{\\sin(x)}\\cdot\\frac{\\cos(x)}{\\sin(x)} = ${fmtCoef(-k)}\\csc(x)\\cot(x)`, penjelasan: "Substitusikan 1/sin(x) = csc(x) dan cos(x)/sin(x) = cot(x).", identitas: "cot(x) = cos(x)/sin(x) = 1/tan(x)" }
-            ];
-        } else if (f === 'cot') {
-            hasilTex = `f'(x) = ${fmtCoef(-k)}\\csc^2(x)`; hasilPlain = `f'(x) = ${fmtCoef(-k)}csc^2(x)`;
-            langkah = [
-                { judul: "Ubah cot(x) menggunakan identitas dasar", tex: `f(x) = ${fmtCoef(k)}\\frac{\\cos(x)}{\\sin(x)}`, penjelasan: "Tulis ulang cot(x) sebagai rasio kosinus terhadap sinus (syarat sin(x) ≠ 0).", identitas: "cot(x) = cos(x) / sin(x)" },
-                { judul: "Terapkan aturan hasil bagi", tex: `f'(x) = ${wrapNeg(k)}\\cdot \\frac{(-\\sin(x))\\sin(x) - \\cos(x)\\cos(x)}{\\sin^2(x)} = ${wrapNeg(k)}\\cdot \\frac{-(\\sin^2(x) + \\cos^2(x))}{\\sin^2(x)}`, penjelasan: "Keluarkan tanda negatif pada pembilang.", identitas: "(u/v)' = (u'v − uv') / v²" },
-                { judul: "Sederhanakan dengan identitas Pythagoras", tex: `f'(x) = ${wrapNeg(k)}\\cdot \\frac{-1}{\\sin^2(x)} = ${fmtCoef(-k)}\\csc^2(x)`, penjelasan: "Gunakan sin²(x) + cos²(x) = 1 dan 1/sin(x) = csc(x).", identitas: "sin²(x) + cos²(x) = 1" }
-            ];
-        }
-
-        if (!x0Info.empty) {
-            evalText = `Evaluasi di x₀ = ${x0Info.label}: f'(${x0Info.label}) = ${fNum(k * evalTrigBaseDeriv(f, x0Info.val))}`;
-        }
-
-    // 2. KOMPOSIT (sin, cos, tan — linear atau kuadrat sederhana)
+        const map = {
+            sin: [`${fmtCoef(k)}\\cos(x)`, `${fmtCoef(k)}cos(x)`],
+            cos: [`${fmtCoef(-k)}\\sin(x)`, `${fmtCoef(-k)}sin(x)`],
+            tan: [`${fmtCoef(k)}\\sec^2(x)`, `${fmtCoef(k)}sec^2(x)`],
+            sec: [`${fmtCoef(k)}\\sec(x)\\tan(x)`, `${fmtCoef(k)}sec(x)tan(x)`],
+            csc: [`${fmtCoef(-k)}\\csc(x)\\cot(x)`, `${fmtCoef(-k)}csc(x)cot(x)`],
+            cot: [`${fmtCoef(-k)}\\csc^2(x)`, `${fmtCoef(-k)}csc^2(x)`]
+        };
+        hasilTex = `f'(x) = ${map[f][0]}`; hasilPlain = `f'(x) = ${map[f][1]}`;
+        langkah = [{ judul: `Turunan dasar ${f}(x)`, tex: hasilTex, penjelasan: `Gunakan aturan turunan trigonometri dasar untuk ${f}(x).` }];
+        fnF = x => k * evalTrigVal(f, x); fnFp = x => k * evalTrigBaseDeriv(f, x);
+        if (!x0Info.empty) evalText = `Evaluasi di x₀ = ${x0Info.label}: f'(${x0Info.label}) = ${fNum(fnFp(x0Info.val))}`;
     } else if (pola.startsWith('komp_')) {
-        if (![k, a, b, c].every(Number.isFinite)) { tampilError("Nilai k, a, b, dan c harus berupa angka."); return; }
         const f = pola.replace('komp_', '');
-        const uTex = formatQuad(a, b, c, false), uPln = formatQuad(a, b, c, true);
-        const upTex = formatLinear(2*a, b, false), upPln = formatLinear(2*a, b, true);
-        soalTex = `f(x) = ${fmtCoef(k)}\\${f}(${uTex})`;
-        soalPlain = `f(x) = ${fmtCoef(k)}${f}(${uPln})`;
-
-        if (f === 'tan') domainText = `Fungsi tan(u) tidak terdefinisi saat ${uPln} = π/2 + kπ (k ∈ ℤ).`;
-
-        if (!x0Info.empty) {
-            const x = x0Info.val;
-            const uVal = a*x*x + b*x + c;
-            const uPi = (a === 0 && c === 0 && x0Info.piRatio !== null) ? b * x0Info.piRatio : null;
-            const msg = cekDomainTrig(f, uVal, uPi);
-            if (msg) {
-                tampilError(`${msg} (Di x₀ = ${x0Info.label}, u(x₀) = ${fNum(uVal)} rad).`);
-                simpanKeDB('trigonometri', `${soalPlain} di x=${x0Info.label}`, 'Tidak terdefinisi (domain)', 'Ditolak'); return;
-            }
-        }
-        if (a === 0 && b === 0 && f === 'tan' && Math.abs(Math.cos(c)) < 1e-5) {
-            tampilError(`Fungsi tan(${fNum(c)}) tidak terdefinisi karena cos(${fNum(c)}) ≈ 0.`);
-            simpanKeDB('trigonometri', soalPlain, 'Tidak terdefinisi (domain)', 'Ditolak'); return;
-        }
-
-        if (k === 0 || (a === 0 && b === 0)) {
-            hasilTex = `f'(x) = 0`; hasilPlain = `f'(x) = 0`;
-            langkah = [{ judul: "Evaluasi fungsi konstan", tex: `f'(x) = 0`, penjelasan: "Fungsi konstan terhadap x sehingga turunannya 0." }];
-            if (!x0Info.empty) evalText = `Evaluasi di x₀ = ${x0Info.label}: f'(${x0Info.label}) = 0`;
-        } else {
-            const meta = trigMeta(f, uTex, uPln);
-            const mult = meta.s * k;
-            let koefTex = '', koefPln = '';
-            if (a === 0) {
-                koefTex = fmtCoef(mult * b);
-                koefPln = fmtCoef(mult * b);
-            } else if (b === 0) {
-                koefTex = `${fmtCoef(mult * 2 * a)}x`;
-                koefPln = `${fmtCoef(mult * 2 * a)}x`;
-            } else {
-                const d1 = mult * 2 * a, d0 = mult * b;
-                if (d1 < 0) {
-                    koefTex = `-(${formatLinear(-d1, -d0, false)})`;
-                    koefPln = `-(${formatLinear(-d1, -d0, true)})`;
-                } else {
-                    koefTex = `(${formatLinear(d1, d0, false)})`;
-                    koefPln = `(${formatLinear(d1, d0, true)})`;
-                }
-            }
-            hasilTex = `f'(x) = ${koefTex}${meta.dTex}`;
-            hasilPlain = `f'(x) = ${koefPln}${meta.dPln}`;
-            langkah = [
-                { judul: "Substitusi sudut komposit u(x)", tex: `u(x) = ${uTex} \\implies u'(x) = ${upTex}`, penjelasan: "Pisahkan argumen fungsi trigonometri sebagai u(x) lalu cari turunannya." },
-                { judul: "Terapkan aturan rantai", tex: `f'(x) = ${wrapNeg(k)}\\cdot \\left(${meta.s < 0 ? '-' : ''}${meta.dTex}\\right)\\cdot ${maybeParen([{coef:2*a,exp:1},{coef:b,exp:0}], upTex)}`, penjelasan: "Turunkan fungsi trigonometri luar lalu kalikan dengan u'(x).", identitas: f === 'tan' ? "tan(u) = sin(u)/cos(u), sin²u + cos²u = 1 → (tan u)' = sec²u" : meta.rumus },
-                { judul: "Sederhanakan perkalian koefisien", tex: `f'(x) = ${koefTex}${meta.dTex}`, penjelasan: "Gabungkan konstanta k, tanda turunan, dan u'(x)." }
-            ];
-            if (!x0Info.empty) {
-                const x = x0Info.val, uVal = a*x*x + b*x + c, upVal = 2*a*x + b;
-                evalText = `Evaluasi di x₀ = ${x0Info.label}: f'(${x0Info.label}) = ${fNum(k * evalTrigBaseDeriv(f, uVal) * upVal)}`;
-            }
-        }
-
-    // 3. KUADRAT TRIGONOMETRI: k sin²(ax) atau k cos²(ax)
+        const uTex = formatQuad(a, b, c), uPln = formatQuad(a, b, c, true), upTex = formatLinear(2*a, b);
+        const meta = trigMeta(f, uTex, uPln);
+        soalTex = `f(x) = ${fmtCoef(k)}\\${f}(${uTex})`; soalPlain = `f(x) = ${fmtCoef(k)}${f}(${uPln})`;
+        hasilTex = `f'(x) = ${fmtCoef(meta.s*k)}(${upTex})${meta.dTex}`; hasilPlain = `f'(x) = ${fmtCoef(meta.s*k)}(${formatLinear(2*a,b,true)})${meta.dPln}`;
+        langkah = [{ judul: "Aturan rantai trigonometri", tex: hasilTex, penjelasan: `Misalkan u = ${uPln}, lalu kalikan turunan luar dengan u'.`, identitas: meta.rumus }];
+        fnF = x => k * evalTrigVal(f, a*x*x + b*x + c); fnFp = x => k * evalTrigBaseDeriv(f, a*x*x + b*x + c) * (2*a*x + b);
+        if (!x0Info.empty) evalText = `Evaluasi di x₀ = ${x0Info.label}: f'(${x0Info.label}) = ${fNum(fnFp(x0Info.val))}`;
     } else if (pola === 'sq_sin' || pola === 'sq_cos') {
-        if (!Number.isFinite(k) || !Number.isFinite(a)) { tampilError("Nilai k dan a harus berupa angka."); return; }
-        const fn1 = pola === 'sq_sin' ? 'sin' : 'cos';
-        const fn2 = pola === 'sq_sin' ? 'cos' : 'sin';
         const sgn = pola === 'sq_sin' ? 1 : -1;
-        const argTex = formatLinear(a, 0, false), argPln = formatLinear(a, 0, true);
-        soalTex = `f(x) = ${fmtCoef(k)}\\${fn1}^2(${argTex})`;
-        soalPlain = `f(x) = ${fmtCoef(k)}${fn1}^2(${argPln})`;
-
-        if (k === 0 || a === 0) {
-            hasilTex = `f'(x) = 0`; hasilPlain = `f'(x) = 0`;
-            langkah = [{ judul: "Evaluasi fungsi konstan", tex: `f'(x) = 0`, penjelasan: "Fungsi konstan terhadap x sehingga turunannya 0." }];
-            if (!x0Info.empty) evalText = `Evaluasi di x₀ = ${x0Info.label}: f'(${x0Info.label}) = 0`;
-        } else {
-            const koef1 = sgn * 2 * k * a;
-            const koef2 = sgn * k * a;
-            const arg2Tex = formatLinear(2*a, 0, false), arg2Pln = formatLinear(2*a, 0, true);
-            hasilTex = `f'(x) = ${fmtCoef(koef2)}\\sin(${arg2Tex})`;
-            hasilPlain = `f'(x) = ${fmtCoef(koef2)}sin(${arg2Pln})`;
-            langkah = [
-                { judul: "Gunakan aturan rantai berlapis", tex: `f'(x) = ${wrapNeg(k)}\\cdot 2\\${fn1}(${argTex})\\cdot ${sgn < 0 ? `(-\\sin(${argTex}))` : `\\cos(${argTex})`}\\cdot ${wrapNeg(a)}`, penjelasan: "Turunkan pangkat 2, lalu turunkan fungsi trigonometri, lalu turunkan sudut ax.", identitas: `d/dx[u²] = 2u·u', d/dx[${fn1}(x)] = ${sgn < 0 ? '-sin(x)' : 'cos(x)'}` },
-                { judul: "Kalikan koefisien", tex: `f'(x) = ${fmtCoef(koef1)}\\sin(${argTex})\\cos(${argTex})`, penjelasan: "Bentuk hasil turunan sebelum penyederhanaan sudut ganda." },
-                { judul: "Sederhanakan dengan identitas sudut ganda", tex: `f'(x) = ${fmtCoef(koef2)}\\sin(${arg2Tex})`, penjelasan: `Substitusikan 2sin(${argPln})cos(${argPln}) = sin(${arg2Pln}).`, identitas: "sin(2u) = 2sin(u)cos(u)" }
-            ];
-            if (!x0Info.empty) {
-                const x = x0Info.val;
-                evalText = `Evaluasi di x₀ = ${x0Info.label}: f'(${x0Info.label}) = ${fNum(koef2 * Math.sin(2*a*x))}`;
-            }
-        }
-
-    // 4A. PENYEDERHANAAN IDENTITAS PYTHAGORAS: c1 sin²(ax) + c2 cos²(ax)
+        const koef2 = sgn * k * a;
+        soalTex = `f(x) = ${fmtCoef(k)}\\${pola === 'sq_sin' ? 'sin' : 'cos'}^2(${formatLinear(a,0)})`;
+        soalPlain = `f(x) = ${fmtCoef(k)}${pola === 'sq_sin' ? 'sin' : 'cos'}^2(${formatLinear(a,0,true)})`;
+        hasilTex = `f'(x) = ${fmtCoef(koef2)}\\sin(${formatLinear(2*a,0)})`;
+        hasilPlain = `f'(x) = ${fmtCoef(koef2)}sin(${formatLinear(2*a,0,true)})`;
+        langkah = [{ judul: "Aturan rantai & sudut ganda", tex: hasilTex, penjelasan: "Gunakan sin(2u) = 2sin(u)cos(u) untuk menyederhanakan.", identitas: "sin(2u) = 2sin(u)cos(u)" }];
+        fnF = x => k * Math.pow(pola === 'sq_sin' ? Math.sin(a*x) : Math.cos(a*x), 2);
+        fnFp = x => koef2 * Math.sin(2*a*x);
+        if (!x0Info.empty) evalText = `Evaluasi di x₀ = ${x0Info.label}: f'(${x0Info.label}) = ${fNum(fnFp(x0Info.val))}`;
     } else if (pola === 'id_pyth') {
-        if (![k, c2, a].every(Number.isFinite)) { tampilError("Nilai c₁, c₂, dan a harus berupa angka."); return; }
-        const argTex = formatLinear(a, 0, false), argPln = formatLinear(a, 0, true);
-        soalTex = `f(x) = ${fmtCoef(k)}\\sin^2(${argTex}) ${c2 >= 0 ? '+' : '-'} ${fmtCoef(Math.abs(c2))}\\cos^2(${argTex})`;
-        soalPlain = `f(x) = ${fmtCoef(k)}sin^2(${argPln}) ${c2 >= 0 ? '+' : '-'} ${fmtCoef(Math.abs(c2))}cos^2(${argPln})`;
-
-        if (a === 0) {
-            hasilTex = `f'(x) = 0`; hasilPlain = `f'(x) = 0`;
-            langkah = [{ judul: "Evaluasi fungsi konstan", tex: `f(x) = ${fNum(c2)} \\implies f'(x) = 0`, penjelasan: "Karena a = 0, sin²(0) = 0 dan cos²(0) = 1 sehingga fungsi konstan." }];
-            if (!x0Info.empty) evalText = `Evaluasi di x₀ = ${x0Info.label}: f'(${x0Info.label}) = 0`;
-        } else if (Math.abs(k - c2) < 1e-12) {
-            hasilTex = `f'(x) = 0`; hasilPlain = `f'(x) = 0`;
-            langkah = [
-                { judul: "Sederhanakan dengan identitas Pythagoras", tex: `f(x) = ${wrapNeg(k)}\\left(\\sin^2(${argTex}) + \\cos^2(${argTex})\\right) = ${wrapNeg(k)}\\cdot 1 = ${fNum(k)}`, penjelasan: "Karena c₁ = c₂, ekspresi langsung menyusut menjadi sebuah konstanta.", identitas: "sin²(u) + cos²(u) = 1" },
-                { judul: "Turunkan fungsi konstan", tex: `f'(x) = \\frac{d}{dx}(${fNum(k)}) = 0`, penjelasan: "Turunan dari fungsi konstan selalu 0.", identitas: "d/dx(c) = 0" }
-            ];
-            if (!x0Info.empty) evalText = `Evaluasi di x₀ = ${x0Info.label}: f'(${x0Info.label}) = 0`;
-        } else {
-            const diff = k - c2;
-            const koef2 = a * diff;
-            const arg2Tex = formatLinear(2*a, 0, false), arg2Pln = formatLinear(2*a, 0, true);
-            hasilTex = `f'(x) = ${fmtCoef(koef2)}\\sin(${arg2Tex})`;
-            hasilPlain = `f'(x) = ${fmtCoef(koef2)}sin(${arg2Pln})`;
-            langkah = [
-                { judul: "Kelompokkan identitas Pythagoras", tex: `f(x) = ${wrapNeg(c2)}\\left(\\sin^2(${argTex}) + \\cos^2(${argTex})\\right) + ${wrapNeg(diff)}\\sin^2(${argTex}) = ${fNum(c2)} + ${wrapNeg(diff)}\\sin^2(${argTex})`, penjelasan: "Pisahkan bagian yang dapat disederhanakan menjadi 1 menggunakan sin²(u) + cos²(u) = 1.", identitas: "sin²(u) + cos²(u) = 1" },
-                { judul: "Turunkan dengan aturan rantai", tex: `f'(x) = 0 + ${wrapNeg(diff)}\\cdot 2\\sin(${argTex})\\cos(${argTex})\\cdot ${wrapNeg(a)} = ${fmtCoef(2*a*diff)}\\sin(${argTex})\\cos(${argTex})`, penjelasan: "Suku konstanta turunannya 0, lalu turunkan sin²(ax).", identitas: "d/dx[sin²(u)] = 2sin(u)cos(u)·u'" },
-                { judul: "Sederhanakan dengan identitas sudut ganda", tex: `f'(x) = ${fmtCoef(koef2)}\\sin(${arg2Tex})`, penjelasan: "Ubah 2sin(ax)cos(ax) menjadi sin(2ax).", identitas: "sin(2u) = 2sin(u)cos(u)" }
-            ];
-            if (!x0Info.empty) {
-                const x = x0Info.val;
-                evalText = `Evaluasi di x₀ = ${x0Info.label}: f'(${x0Info.label}) = ${fNum(koef2 * Math.sin(2*a*x))}`;
-            }
-        }
-
-    // 4B. PENYEDERHANAAN IDENTITAS TAN: k sin(ax) / cos(ax)
+        const koef2 = a * (k - c2);
+        soalTex = `f(x) = ${fmtCoef(k)}\\sin^2(${formatLinear(a,0)}) + ${fmtCoef(c2)}\\cos^2(${formatLinear(a,0)})`;
+        soalPlain = `f(x) = ${fmtCoef(k)}sin^2(${formatLinear(a,0,true)}) + ${fmtCoef(c2)}cos^2(${formatLinear(a,0,true)})`;
+        hasilTex = `f'(x) = ${fmtCoef(koef2)}\\sin(${formatLinear(2*a,0)})`;
+        hasilPlain = `f'(x) = ${fmtCoef(koef2)}sin(${formatLinear(2*a,0,true)})`;
+        langkah = [{ judul: "Identitas Pythagoras", tex: hasilTex, penjelasan: "Sederhanakan dengan sin²(u) + cos²(u) = 1.", identitas: "sin²(u) + cos²(u) = 1" }];
+        fnF = x => k*Math.pow(Math.sin(a*x),2) + c2*Math.pow(Math.cos(a*x),2);
+        fnFp = x => koef2 * Math.sin(2*a*x);
+        if (!x0Info.empty) evalText = `Evaluasi di x₀ = ${x0Info.label}: f'(${x0Info.label}) = ${fNum(fnFp(x0Info.val))}`;
     } else if (pola === 'id_tan') {
-        if (!Number.isFinite(k) || !Number.isFinite(a)) { tampilError("Nilai k dan a harus berupa angka."); return; }
-        const argTex = formatLinear(a, 0, false), argPln = formatLinear(a, 0, true);
-        soalTex = `f(x) = \\frac{${fmtCoef(k)}\\sin(${argTex})}{\\cos(${argTex})}`;
-        soalPlain = `f(x) = ${fmtCoef(k)}sin(${argPln})/cos(${argPln})`;
-        domainText = a !== 0 ? `Tidak terdefinisi saat cos(${argPln}) = 0, yaitu ${argPln} = π/2 + kπ (k ∈ ℤ).` : "Berlaku untuk semua x ∈ ℝ.";
-
-        if (!x0Info.empty && a !== 0) {
-            const x = x0Info.val, uVal = a*x, uPi = x0Info.piRatio !== null ? a * x0Info.piRatio : null;
-            const msg = cekDomainTrig('tan', uVal, uPi);
-            if (msg) {
-                tampilError(`${msg} (Di x₀ = ${x0Info.label}, penyebut cos(${argPln}) = 0).`);
-                simpanKeDB('trigonometri', `${soalPlain} di x=${x0Info.label}`, 'Tidak terdefinisi (domain)', 'Ditolak'); return;
-            }
-        }
-        if (k === 0 || a === 0) {
-            hasilTex = `f'(x) = 0`; hasilPlain = `f'(x) = 0`;
-            langkah = [{ judul: "Evaluasi fungsi konstan", tex: `f'(x) = 0`, penjelasan: "Fungsi bernilai 0 sehingga turunannya 0." }];
-            if (!x0Info.empty) evalText = `Evaluasi di x₀ = ${x0Info.label}: f'(${x0Info.label}) = 0`;
-        } else {
-            hasilTex = `f'(x) = ${fmtCoef(k*a)}\\sec^2(${argTex})`;
-            hasilPlain = `f'(x) = ${fmtCoef(k*a)}sec^2(${argPln})`;
-            langkah = [
-                { judul: "Sederhanakan dengan identitas tan = sin/cos", tex: `f(x) = ${fmtCoef(k)}\\tan(${argTex})`, penjelasan: "Ubah rasio sin(ax)/cos(ax) menjadi tan(ax) agar lebih mudah diturunkan.", identitas: "tan(u) = sin(u) / cos(u)" },
-                { judul: "Terapkan turunan tangen dan aturan rantai", tex: `f'(x) = ${wrapNeg(k)}\\cdot \\sec^2(${argTex})\\cdot ${wrapNeg(a)} = ${fmtCoef(k*a)}\\sec^2(${argTex})`, penjelasan: "Turunan tan(u) adalah sec²(u) (dari aturan hasil bagi & sin²u + cos²u = 1), lalu kalikan u' = a.", identitas: "sin²(u) + cos²(u) = 1 → (tan u)' = sec²(u)" }
-            ];
-            if (!x0Info.empty) {
-                const x = x0Info.val;
-                evalText = `Evaluasi di x₀ = ${x0Info.label}: f'(${x0Info.label}) = ${fNum(k * a / (Math.cos(a*x)*Math.cos(a*x)))}`;
-            }
-        }
-
-    // 5A. GABUNGAN PERKALIAN: (px² + qx + r) · T(ax + b)
+        soalTex = `f(x) = \\frac{${fmtCoef(k)}\\sin(${formatLinear(a,0)})}{\\cos(${formatLinear(a,0)})}`;
+        soalPlain = `f(x) = ${fmtCoef(k)}sin(${formatLinear(a,0,true)})/cos(${formatLinear(a,0,true)})`;
+        hasilTex = `f'(x) = ${fmtCoef(k*a)}\\sec^2(${formatLinear(a,0)})`;
+        hasilPlain = `f'(x) = ${fmtCoef(k*a)}sec^2(${formatLinear(a,0,true)})`;
+        langkah = [{ judul: "Ubah ke tan & turunkan", tex: hasilTex, penjelasan: "Gunakan tan(u) = sin(u)/cos(u).", identitas: "tan(u) = sin(u)/cos(u)" }];
+        fnF = x => k * Math.tan(a*x); fnFp = x => k * a / Math.pow(Math.cos(a*x), 2);
+        if (!x0Info.empty) evalText = `Evaluasi di x₀ = ${x0Info.label}: f'(${x0Info.label}) = ${fNum(fnFp(x0Info.val))}`;
     } else if (pola === 'gab_kali') {
-        if (![p, q, r, a, b].every(Number.isFinite)) { tampilError("Semua koefisien harus berupa angka."); return; }
-        const uTerms = [{coef:p,exp:2},{coef:q,exp:1},{coef:r,exp:0}];
-        const upTerms = [{coef:2*p,exp:1},{coef:q,exp:0}];
-        const uTex = formatQuad(p, q, r, false), uPln = formatQuad(p, q, r, true);
-        const upTex = formatLinear(2*p, q, false), upPln = formatLinear(2*p, q, true);
-        const argTex = formatLinear(a, b, false), argPln = formatLinear(a, b, true);
-        const meta = trigMeta(fn, argTex, argPln);
-
-        soalTex = `f(x) = ${maybeParen(uTerms, uTex)}\\${fn}(${argTex})`;
-        soalPlain = `f(x) = ${maybeParen(uTerms, uPln)}*${fn}(${argPln})`;
-        if (fn === 'tan') domainText = `Tidak terdefinisi saat ${argPln} = π/2 + kπ (k ∈ ℤ).`;
-
-        if (!x0Info.empty) {
-            const x = x0Info.val, uVal = a*x + b, uPi = (b === 0 && x0Info.piRatio !== null) ? a*x0Info.piRatio : null;
-            const msg = cekDomainTrig(fn, uVal, uPi);
-            if (msg) {
-                tampilError(`${msg} (Di x₀ = ${x0Info.label}).`);
-                simpanKeDB('trigonometri', `${soalPlain} di x=${x0Info.label}`, 'Tidak terdefinisi (domain)', 'Ditolak'); return;
-            }
-        }
-        if (a === 0 && fn === 'tan' && Math.abs(Math.cos(b)) < 1e-5) {
-            tampilError(`Fungsi tan(${fNum(b)}) tidak terdefinisi karena cos(${fNum(b)}) ≈ 0.`);
-            simpanKeDB('trigonometri', soalPlain, 'Tidak terdefinisi (domain)', 'Ditolak'); return;
-        }
-
-        if (p === 0 && q === 0 && r === 0) {
-            hasilTex = `f'(x) = 0`; hasilPlain = `f'(x) = 0`;
-            langkah = [{ judul: "Evaluasi faktor aljabar nol", tex: `f'(x) = 0`, penjelasan: "Karena faktor aljabar bernilai 0, hasil kali bernilai 0." }];
-            if (!x0Info.empty) evalText = `Evaluasi di x₀ = ${x0Info.label}: f'(${x0Info.label}) = 0`;
-        } else if (a === 0) {
-            hasilTex = `f'(x) = ${maybeParen(upTerms, upTex)}\\${fn}(${fNum(b)})`;
-            hasilPlain = `f'(x) = ${maybeParen(upTerms, upPln)}*${fn}(${fNum(b)})`;
-            langkah = [{ judul: "Faktor trigonometri bernilai konstan", tex: `f'(x) = (${upTex})\\cdot \\${fn}(${fNum(b)})`, penjelasan: "Karena a = 0, faktor trigonometri konstan terhadap x." }];
-            if (!x0Info.empty) { const x = x0Info.val; evalText = `Evaluasi di x₀ = ${x0Info.label}: f'(${x0Info.label}) = ${fNum((2*p*x + q) * evalTrigVal(fn, b))}`; }
-        } else {
-            const w = meta.s * a;
-            const part1Tex = (p === 0 && q === 0) ? '' : `${fmtCoef(1)}${maybeParen(upTerms, upTex)}\\${fn}(${argTex})`;
-            const part1Pln = (p === 0 && q === 0) ? '' : `${maybeParen(upTerms, upPln)}${fn}(${argPln})`;
-            let t2Sign = w >= 0 ? (part1Tex ? ' + ' : '') : (part1Tex ? ' - ' : '-');
-            const absW = Math.abs(w);
-            const part2Tex = `${t2Sign}${absW === 1 ? '' : fNum(absW)}${maybeParen(uTerms, uTex)}${meta.dTex}`;
-            const part2Pln = `${t2Sign}${absW === 1 ? '' : fNum(absW)}${maybeParen(uTerms, uPln)}${meta.dPln}`;
-            hasilTex = `f'(x) = ${part1Tex}${part2Tex}`;
-            hasilPlain = `f'(x) = ${part1Pln}${part2Pln}`;
-
-            langkah = [
-                { judul: "Pisahkan faktor aljabar u(x) dan trigonometri v(x)", tex: `\\begin{aligned}u &= ${uTex} \\implies u' = ${upTex} \\\\ v &= \\${fn}(${argTex}) \\implies v' = ${fmtCoef(w)}${meta.dTex}\\end{aligned}`, penjelasan: "Gunakan aturan pangkat pada u(x) dan aturan rantai pada v(x).", identitas: `(u·v)' = u'v + uv', ${meta.rumus}` },
-                { judul: "Substitusi ke rumus aturan hasil kali", tex: `f'(x) = ${maybeParen(upTerms, upTex)}\\${fn}(${argTex}) + ${maybeParen(uTerms, uTex)}\\cdot (${fmtCoef(w)}${meta.dTex})`, penjelasan: "Susun hasil kali masing-masing suku." },
-                { judul: "Sederhanakan tanda dan koefisien", tex: `f'(x) = ${part1Tex}${part2Tex}`, penjelasan: "Bentuk akhir turunan gabungan aljabar–trigonometri." }
-            ];
-            if (!x0Info.empty) {
-                const x = x0Info.val, uVal = p*x*x + q*x + r, upVal = 2*p*x + q, argVal = a*x + b;
-                const val = upVal * evalTrigVal(fn, argVal) + uVal * evalTrigBaseDeriv(fn, argVal) * a;
-                evalText = `Evaluasi di x₀ = ${x0Info.label}: f'(${x0Info.label}) = ${fNum(val)}`;
-            }
-        }
-
-    // 5B. GABUNGAN PEMBAGIAN: T(ax + b) / (px + q)
+        const uTex = formatQuad(p,q,r), upTex = formatLinear(2*p,q), argTex = formatLinear(a,b), meta = trigMeta(fn, argTex, formatLinear(a,b,true));
+        soalTex = `f(x) = (${uTex})\\${fn}(${argTex})`; soalPlain = `f(x) = (${formatQuad(p,q,r,true)})*${fn}(${formatLinear(a,b,true)})`;
+        hasilTex = `f'(x) = (${upTex})\\${fn}(${argTex}) + (${uTex})(${fmtCoef(meta.s*a)}${meta.dTex})`;
+        hasilPlain = `f'(x) = (${formatLinear(2*p,q,true)})${fn}(${formatLinear(a,b,true)}) + (${formatQuad(p,q,r,true)})(${fmtCoef(meta.s*a)}${meta.dPln})`;
+        langkah = [{ judul: "Aturan hasil kali gabungan", tex: hasilTex, penjelasan: "Gunakan (u·v)' = u'v + uv'.", identitas: "(u·v)' = u'v + uv'" }];
+        fnF = x => (p*x*x + q*x + r) * evalTrigVal(fn, a*x + b);
+        fnFp = x => (2*p*x + q)*evalTrigVal(fn, a*x + b) + (p*x*x + q*x + r)*evalTrigBaseDeriv(fn, a*x + b)*a;
+        if (!x0Info.empty) evalText = `Evaluasi di x₀ = ${x0Info.label}: f'(${x0Info.label}) = ${fNum(fnFp(x0Info.val))}`;
     } else if (pola === 'gab_bagi') {
-        if (![p, q, a, b].every(Number.isFinite)) { tampilError("Semua koefisien harus berupa angka."); return; }
-        if (p === 0 && q === 0) {
-            tampilError("Penyebut (px + q) tidak boleh bernilai 0 seluruhnya.");
-            simpanKeDB('trigonometri', `${fn}(${formatLinear(a,b,true)}) / 0`, 'Tidak terdefinisi (domain)', 'Ditolak'); return;
-        }
-        const vTerms = [{coef:p,exp:1},{coef:q,exp:0}];
-        const vTex = formatLinear(p, q, false), vPln = formatLinear(p, q, true);
-        const argTex = formatLinear(a, b, false), argPln = formatLinear(a, b, true);
-        const meta = trigMeta(fn, argTex, argPln);
-
-        soalTex = `f(x) = \\frac{\\${fn}(${argTex})}{${vTex}}`;
-        soalPlain = `f(x) = ${fn}(${argPln})/(${vPln})`;
-        let domParts = [];
-        if (p !== 0) domParts.push(`${vPln} ≠ 0 (x ≠ ${fNum(-q/p)})`);
-        if (fn === 'tan') domParts.push(`${argPln} ≠ π/2 + kπ (k ∈ ℤ)`);
-        domainText = domParts.length ? `Syarat domain: ${domParts.join(' dan ')}.` : "Berlaku untuk semua x ∈ ℝ.";
-
-        if (!x0Info.empty) {
-            const x = x0Info.val, vVal = p*x + q;
-            if (Math.abs(vVal) < 1e-12) {
-                tampilError(`Di x₀ = ${x0Info.label}, penyebut (${vPln}) = 0 sehingga fungsi tidak terdefinisi.`);
-                simpanKeDB('trigonometri', `${soalPlain} di x=${x0Info.label}`, 'Tidak terdefinisi (domain)', 'Ditolak'); return;
-            }
-            const uVal = a*x + b, uPi = (b === 0 && x0Info.piRatio !== null) ? a*x0Info.piRatio : null;
-            const msg = cekDomainTrig(fn, uVal, uPi);
-            if (msg) {
-                tampilError(`${msg} (Di x₀ = ${x0Info.label}).`);
-                simpanKeDB('trigonometri', `${soalPlain} di x=${x0Info.label}`, 'Tidak terdefinisi (domain)', 'Ditolak'); return;
-            }
-        }
-        if (a === 0 && fn === 'tan' && Math.abs(Math.cos(b)) < 1e-5) {
-            tampilError(`Fungsi tan(${fNum(b)}) tidak terdefinisi karena cos(${fNum(b)}) ≈ 0.`);
-            simpanKeDB('trigonometri', soalPlain, 'Tidak terdefinisi (domain)', 'Ditolak'); return;
-        }
-
-        const w = meta.s * a;
-        if (a === 0) {
-            hasilTex = p === 0 ? `f'(x) = 0` : `f'(x) = \\frac{${fmtCoef(-p)}\\${fn}(${fNum(b)})}{(${vTex})^2}`;
-            hasilPlain = p === 0 ? `f'(x) = 0` : `f'(x) = ${fmtCoef(-p)}${fn}(${fNum(b)})/(${vPln})^2`;
-            langkah = [{ judul: "Pembilang trigonometri bernilai konstan", tex: hasilTex, penjelasan: "Karena a = 0, pembilang konstan terhadap x sehingga cukup turunkan penyebut dengan aturan hasil bagi." }];
-        } else if (p === 0) {
-            const koef = w / q;
-            hasilTex = `f'(x) = ${fmtCoef(koef)}${meta.dTex}`;
-            hasilPlain = `f'(x) = ${fmtCoef(koef)}${meta.dPln}`;
-            langkah = [{ judul: "Penyebut bernilai konstan q", tex: `f'(x) = \\frac{1}{${fNum(q)}}\\cdot ${fmtCoef(w)}${meta.dTex} = ${fmtCoef(koef)}${meta.dTex}`, penjelasan: "Karena penyebut konstan, langsung turunkan pembilang trigonometri.", identitas: meta.rumus }];
-        } else {
-            const t1Tex = `${fmtCoef(w)}${maybeParen(vTerms, vTex)}${meta.dTex}`;
-            const t1Pln = `${fmtCoef(w)}${maybeParen(vTerms, vPln)}${meta.dPln}`;
-            const t2Sign = p > 0 ? ' - ' : ' + ';
-            const absP = Math.abs(p);
-            const t2Tex = `${t2Sign}${absP === 1 ? '' : fNum(absP)}\\${fn}(${argTex})`;
-            const t2Pln = `${t2Sign}${absP === 1 ? '' : fNum(absP)}${fn}(${argPln})`;
-            hasilTex = `f'(x) = \\frac{${t1Tex}${t2Tex}}{(${vTex})^2}`;
-            hasilPlain = `f'(x) = (${t1Pln}${t2Pln})/(${vPln})^2`;
-            langkah = [
-                { judul: "Identifikasi pembilang u dan penyebut v", tex: `\\begin{aligned}u &= \\${fn}(${argTex}) \\implies u' = ${fmtCoef(w)}${meta.dTex} \\\\ v &= ${vTex} \\implies v' = ${fNum(p)}\\end{aligned}`, penjelasan: "Tentukan turunan trigonometri (aturan rantai) dan turunan penyebut aljabar.", identitas: `(u/v)' = (u'v − uv')/v², ${meta.rumus}` },
-                { judul: "Substitusi ke rumus aturan hasil bagi", tex: `f'(x) = \\frac{${t1Tex} - ${wrapNeg(p)}\\${fn}(${argTex})}{(${vTex})^2}`, penjelasan: "Masukkan u, v, u', dan v' dengan memperhatikan syarat domain." },
-                { judul: "Sederhanakan tanda pembilang", tex: hasilTex, penjelasan: "Rapikan tanda operasi pada pembilang." }
-            ];
-        }
-        if (!x0Info.empty) {
-            const x = x0Info.val, vVal = p*x + q, argVal = a*x + b;
-            const num = (evalTrigBaseDeriv(fn, argVal) * a) * vVal - evalTrigVal(fn, argVal) * p;
-            evalText = `Evaluasi di x₀ = ${x0Info.label}: f'(${x0Info.label}) = ${fNum(num / (vVal*vVal))}`;
-        }
+        const vTex = formatLinear(p,q), argTex = formatLinear(a,b), meta = trigMeta(fn, argTex, formatLinear(a,b,true));
+        soalTex = `f(x) = \\frac{\\${fn}(${argTex})}{${vTex}}`; soalPlain = `f(x) = ${fn}(${formatLinear(a,b,true)})/(${formatLinear(p,q,true)})`;
+        hasilTex = `f'(x) = \\frac{${fmtCoef(meta.s*a)}(${vTex})${meta.dTex} - ${wrapNeg(p)}\\${fn}(${argTex})}{(${vTex})^2}`;
+        hasilPlain = `f'(x) = (${fmtCoef(meta.s*a)}(${formatLinear(p,q,true)})${meta.dPln} - ${wrapNeg(p)}${fn}(${formatLinear(a,b,true)}))/(${formatLinear(p,q,true)})^2`;
+        langkah = [{ judul: "Aturan hasil bagi gabungan", tex: hasilTex, penjelasan: "Gunakan (u/v)' = (u'v - uv')/v².", identitas: "(u/v)' = (u'v − uv')/v²" }];
+        fnF = x => evalTrigVal(fn, a*x + b) / (p*x + q);
+        fnFp = x => (evalTrigBaseDeriv(fn, a*x + b)*a*(p*x + q) - evalTrigVal(fn, a*x + b)*p) / Math.pow(p*x + q, 2);
+        if (!x0Info.empty) evalText = `Evaluasi di x₀ = ${x0Info.label}: f'(${x0Info.label}) = ${fNum(fnFp(x0Info.val))}`;
     }
 
-    tampilHasil(soalTex, langkah, hasilTex, hasilPlain, domainText, evalText);
-    simpanKeDB('trigonometri', x0Info.empty ? soalPlain : `${soalPlain} [x0=${x0Info.label}]`, hasilPlain, 'Valid');
+    tampilHasil(soalTex, langkah, hasilTex, hasilPlain, domainText, evalText, fnF, fnFp, [-6.28, 6.28]);
+    simpanRiwayatLokal('trigonometri', x0Info.empty ? soalPlain : `${soalPlain} [x0=${x0Info.label}]`, hasilPlain, 'Valid');
 }
 
-// ==================== DATABASE MYSQL ====================
-function simpanKeDB(jenis_turunan, soal_input, hasil_akhir, status_validasi) {
+// ==================== RIWAYAT LOCALSTORAGE (PENGGANTI PHP/MYSQL) ====================
+const STORAGE_KEY = 'kelompok4_riwayat_turunan';
+
+function simpanRiwayatLokal(jenis_turunan, soal_input, hasil_akhir, status_validasi) {
     const statusEl = document.getElementById('db-status');
-    fetch('simpan_riwayat.php', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-            jenis_turunan,
-            soal_input: soal_input.slice(0, 250),
-            hasil_akhir: hasil_akhir.slice(0, 250),
-            status_validasi
-        })
-    })
-    .then(async r => {
-        const data = await r.json();
-        if (!r.ok || data.status !== 'ok') throw new Error(data.pesan || 'Gagal menyimpan.');
-        return data;
-    })
-    .then(() => {
-        statusEl.style.color = '#166534';
-        statusEl.textContent = 'Tersimpan ke database MySQL (riwayat_turunan).';
-        muatRiwayat();
-    })
-    .catch(err => {
-        statusEl.style.color = '#991b1b';
-        statusEl.textContent = 'Gagal menyimpan ke MySQL: ' + err.message;
-    });
+    const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    const now = new Date().toLocaleString('id-ID', { dateStyle: 'short', timeStyle: 'short' });
+    data.unshift({ waktu_hitung: now, jenis_turunan, soal_input: soal_input.slice(0, 250), hasil_akhir: hasil_akhir.slice(0, 250), status_validasi });
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data.slice(0, 30)));
+    statusEl.style.color = '#16a34a';
+    statusEl.textContent = '✓ Tersimpan otomatis di riwayat browser.';
+    muatRiwayat();
 }
 
 function muatRiwayat() {
     const tbody = document.getElementById('tbody-riwayat');
-    fetch('simpan_riwayat.php')
-        .then(async r => {
-            const res = await r.json();
-            if (!r.ok || res.status !== 'ok') throw new Error(res.pesan || 'Gagal membaca data.');
-            return res;
-        })
-        .then(res => {
-            tbody.innerHTML = '';
-            if (!res.data || res.data.length === 0) {
-                const tr = document.createElement('tr');
-                const td = document.createElement('td');
-                td.colSpan = 5; td.style.textAlign = 'center'; td.style.color = '#64748b';
-                td.textContent = 'Belum ada riwayat perhitungan.';
-                tr.appendChild(td); tbody.appendChild(tr); return;
-            }
-            res.data.forEach(row => {
-                const tr = document.createElement('tr');
-                const tdWaktu = document.createElement('td'); tdWaktu.textContent = row.waktu_hitung;
-                const tdJenis = document.createElement('td'); tdJenis.textContent = row.jenis_turunan === 'aljabar' ? 'Aljabar' : 'Trigonometri';
-                const tdSoal = document.createElement('td'); const code = document.createElement('code'); code.textContent = row.soal_input; tdSoal.appendChild(code);
-                const tdHasil = document.createElement('td'); const strong = document.createElement('strong'); strong.textContent = row.hasil_akhir; tdHasil.appendChild(strong);
-                const tdStatus = document.createElement('td'); const badge = document.createElement('span');
-                badge.className = 'badge ' + (row.status_validasi === 'Valid' ? 'badge-ok' : 'badge-err');
-                badge.textContent = row.status_validasi;
-                tdStatus.appendChild(badge);
-                tr.append(tdWaktu, tdJenis, tdSoal, tdHasil, tdStatus);
-                tbody.appendChild(tr);
-            });
-        })
-        .catch(err => {
-            tbody.innerHTML = '';
-            const tr = document.createElement('tr');
-            const td = document.createElement('td');
-            td.colSpan = 5; td.style.textAlign = 'center'; td.style.color = '#991b1b';
-            td.textContent = 'Gagal memuat riwayat: ' + err.message;
-            tr.appendChild(td); tbody.appendChild(tr);
-        });
+    const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    tbody.innerHTML = '';
+    if (data.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:var(--text-muted);">Belum ada riwayat perhitungan.</td></tr>';
+        return;
+    }
+    data.forEach(row => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td>${row.waktu_hitung}</td>
+            <td>${row.jenis_turunan === 'aljabar' ? 'Aljabar' : 'Trigonometri'}</td>
+            <td><code>${row.soal_input}</code></td>
+            <td><strong>${row.hasil_akhir}</strong></td>
+            <td><span class="badge ${row.status_validasi === 'Valid' ? 'badge-ok' : 'badge-err'}">${row.status_validasi}</span></td>
+        `;
+        tbody.appendChild(tr);
+    });
+}
+
+function hapusSemuaRiwayat() {
+    localStorage.removeItem(STORAGE_KEY);
+    muatRiwayat();
 }
 
 ubahFormAljabar();
