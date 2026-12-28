@@ -123,15 +123,15 @@
         .btn-danger { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; padding: 7px 12px; border-radius: 8px; font-size: 0.82rem; cursor: pointer; font-weight: 600; }
 
         .result-box { margin-top: 18px; border-top: 2px solid var(--border-light); padding-top: 16px; display: none; }
-        .step { background: var(--surface); border-left: 4px solid var(--primary); padding: 12px 15px; border-radius: 0 8px 8px 0; margin-bottom: 10px; }
+        .step { background: var(--surface); border-left: 4px solid var(--primary); padding: 12px 15px; border-radius: 0 8px 8px 0; margin-bottom: 10px; font-size: 0.92rem; line-height: 1.5; }
         .step-title { font-weight: 700; color: var(--primary); font-size: 0.92rem; margin-bottom: 4px; }
         .final-answer { background: #dcfce7; border: 1px solid #86efac; color: #166534; padding: 13px 16px; border-radius: 8px; font-weight: 700; margin-top: 10px; overflow-x: auto; }
         [data-theme="dark"] .final-answer { background: rgba(20, 83, 45, 0.5); border-color: #22c55e; color: #dcfce7; }
         .error-box { background: #fee2e2; border: 1px solid #fca5a5; color: #991b1b; padding: 12px 15px; border-radius: 8px; margin-top: 12px; display: none; }
         .chart-wrap { margin-top: 16px; background: var(--surface); border: 1px solid var(--border-light); border-radius: 10px; padding: 14px; }
 
-        .materi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
-        .materi-item { background: var(--surface); border: 1px solid var(--border-light); border-radius: 10px; padding: 15px; }
+        .materi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+        .materi-item { background: var(--surface); border: 1px solid var(--border-light); border-radius: 10px; padding: 15px; overflow-x: auto; }
         .materi-item h4 { margin: 0 0 8px 0; color: var(--primary); }
 
         .quiz-option {
@@ -233,69 +233,115 @@
         </div>
     </section>
 
-    <!-- 2. MATERI ALJABAR -->
+    <!-- 2. MATERI ALJABAR + CONTOH -->
     <section id="page-materi-aljabar" class="page">
         <div class="card">
             <h2>Materi Fungsi Aljabar (Turunan, Integral, & Limit)</h2>
             <div class="materi-grid">
                 <div class="materi-item">
-                    <h4>1. Aturan Pangkat & Konstanta</h4>
+                    <h4>1. Turunan — Aturan Pangkat & Konstanta</h4>
                     <p>Untuk konstanta $c$ dan pangkat real $n$:</p>
                     $$\frac{d}{dx}(c) = 0, \quad \frac{d}{dx}(ax^n) = a \cdot n \cdot x^{n-1}$$
+                    <div class="step" style="margin-top:10px; margin-bottom:0;">
+                        <div class="step-title">Contoh:</div>
+                        Jika $f(x) = 3x^4 - 5x + 7$, maka:<br>
+                        $f'(x) = 3(4)x^{4-1} - 5(1) + 0 = 12x^3 - 5$
+                    </div>
                 </div>
                 <div class="materi-item">
-                    <h4>2. Aturan Rantai (Chain Rule)</h4>
+                    <h4>2. Turunan — Aturan Rantai (Chain Rule)</h4>
                     <p>Jika $f(x) = [u(x)]^n$, maka:</p>
                     $$f'(x) = n \cdot [u(x)]^{n-1} \cdot u'(x)$$
+                    <div class="step" style="margin-top:10px; margin-bottom:0;">
+                        <div class="step-title">Contoh:</div>
+                        Jika $f(x) = (2x + 3)^4$, misal $u = 2x + 3 \Rightarrow u' = 2$:<br>
+                        $f'(x) = 4(2x + 3)^3 \cdot 2 = 8(2x + 3)^3$
+                    </div>
                 </div>
                 <div class="materi-item">
-                    <h4>3. Aturan Hasil Kali & Hasil Bagi</h4>
+                    <h4>3. Turunan — Hasil Kali & Hasil Bagi</h4>
                     $$(u \cdot v)' = u'v + uv'$$
                     $$\left(\frac{u}{v}\right)' = \frac{u'v - uv'}{v^2}, \quad v \neq 0$$
+                    <div class="step" style="margin-top:10px; margin-bottom:0;">
+                        <div class="step-title">Contoh (Hasil Kali):</div>
+                        $f(x) = (2x)(x + 5) \Rightarrow u' = 2, v' = 1$<br>
+                        $f'(x) = 2(x + 5) + 2x(1) = 4x + 10$
+                    </div>
                 </div>
                 <div class="materi-item">
                     <h4>4. Integral Dasar Aljabar</h4>
                     $$\int ax^n\,dx = \frac{a}{n+1}x^{n+1} + C, \quad n \neq -1$$
                     $$\int_a^b f(x)\,dx = F(b) - F(a)$$
+                    <div class="step" style="margin-top:10px; margin-bottom:0;">
+                        <div class="step-title">Contoh:</div>
+                        $\int (3x^2 + 2x)\,dx = \frac{3}{3}x^3 + \frac{2}{2}x^2 + C = x^3 + x^2 + C$<br>
+                        Untuk batas $[0, 2]$: $(2^3 + 2^2) - 0 = 12$
+                    </div>
                 </div>
                 <div class="materi-item">
                     <h4>5. Limit Bentuk Tak Tentu ($0/0$)</h4>
                     <p>Gunakan pemfaktoran untuk menghilangkan faktor pembuat nol:</p>
                     $$\lim_{x \to a}\frac{x^2 - a^2}{x - a} = \lim_{x \to a}(x + a) = 2a$$
+                    <div class="step" style="margin-top:10px; margin-bottom:0;">
+                        <div class="step-title">Contoh:</div>
+                        $\lim_{x \to 4}\frac{x^2 - 16}{x - 4} = \lim_{x \to 4}\frac{(x-4)(x+4)}{x-4} = 4 + 4 = 8$
+                    </div>
                 </div>
                 <div class="materi-item">
                     <h4>6. Limit Menuju Tak Hingga ($\infty$)</h4>
                     <p>Untuk derajat pembilang dan penyebut yang sama:</p>
                     $$\lim_{x \to \infty}\frac{ax^2 + bx + c}{px^2 + qx + r} = \frac{a}{p}$$
+                    <div class="step" style="margin-top:10px; margin-bottom:0;">
+                        <div class="step-title">Contoh:</div>
+                        $\lim_{x \to \infty}\frac{6x^2 + 3x - 1}{2x^2 - 5x + 4} = \frac{6}{2} = 3$
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 3. MATERI TRIGONOMETRI -->
+    <!-- 3. MATERI TRIGONOMETRI + CONTOH -->
     <section id="page-materi-trig" class="page">
         <div class="card">
-            <h2>Materi Fungsi Trigonometri</h2>
+            <h2>Materi Fungsi Trigonometri (Turunan, Integral, & Limit)</h2>
             <div class="materi-grid">
                 <div class="materi-item">
                     <h4>1. Enam Turunan Trigonometri Dasar</h4>
                     $$\frac{d}{dx}(\sin x) = \cos x, \quad \frac{d}{dx}(\cos x) = -\sin x$$
                     $$\frac{d}{dx}(\tan x) = \sec^2 x, \quad \frac{d}{dx}(\cot x) = -\csc^2 x$$
                     $$\frac{d}{dx}(\sec x) = \sec x\tan x, \quad \frac{d}{dx}(\csc x) = -\csc x\cot x$$
+                    <div class="step" style="margin-top:10px; margin-bottom:0;">
+                        <div class="step-title">Contoh:</div>
+                        Jika $f(x) = 4\sin(3x)$, dengan aturan rantai:<br>
+                        $f'(x) = 4 \cdot \cos(3x) \cdot 3 = 12\cos(3x)$
+                    </div>
                 </div>
                 <div class="materi-item">
-                    <h4>2. Identitas Penting</h4>
+                    <h4>2. Identitas Penting Trigonometri</h4>
                     $$\sin^2 x + \cos^2 x = 1$$
                     $$\tan x = \frac{\sin x}{\cos x}, \quad \sin(2x) = 2\sin x\cos x$$
+                    <div class="step" style="margin-top:10px; margin-bottom:0;">
+                        <div class="step-title">Contoh:</div>
+                        Turunan $f(x) = \sin^2(x)$:<br>
+                        $f'(x) = 2\sin(x)\cos(x) = \sin(2x)$
+                    </div>
                 </div>
                 <div class="materi-item">
                     <h4>3. Integral Trigonometri Dasar</h4>
                     $$\int \sin(ax)\,dx = -\frac{1}{a}\cos(ax) + C$$
                     $$\int \cos(ax)\,dx = \frac{1}{a}\sin(ax) + C$$
+                    <div class="step" style="margin-top:10px; margin-bottom:0;">
+                        <div class="step-title">Contoh:</div>
+                        $\int 6\cos(2x)\,dx = \frac{6}{2}\sin(2x) + C = 3\sin(2x) + C$
+                    </div>
                 </div>
                 <div class="materi-item">
                     <h4>4. Limit Trigonometri Dasar</h4>
                     $$\lim_{x \to 0}\frac{\sin(ax)}{bx} = \frac{a}{b}, \quad \lim_{x \to 0}\frac{\tan(ax)}{bx} = \frac{a}{b}$$
+                    <div class="step" style="margin-top:10px; margin-bottom:0;">
+                        <div class="step-title">Contoh:</div>
+                        $\lim_{x \to 0}\frac{\sin(8x)}{2x} = \frac{8}{2} = 4$
+                    </div>
                 </div>
             </div>
         </div>
@@ -798,189 +844,4 @@ function hitungLimit() {
         soalPln = `lim(x->∞) (${fNum(a)}x^2+...)/(${fNum(pv)}x^2+...)`;
         hasilTex = `= \\frac{${fNum(a)}}{${fNum(pv)}} = ${fNum(val)}`; hasilPln = `${fNum(val)}`;
         steps = [{ judul: "Bagi pembilang & penyebut dengan pangkat tertinggi (x²)", tex: `\\lim_{x \\to \\infty} \\frac{${fNum(a)} + \\frac{${fNum(b)}}{x} + \\frac{${fNum(c)}}{x^2}}{${fNum(pv)} + \\frac{${fNum(qv)}}{x} + \\frac{${fNum(rv)}}{x^2}} = \\frac{${fNum(a)}}{${fNum(pv)}} = ${fNum(val)}`, ket: "Suku dengan 1/x menuju 0 saat x → ∞." }];
-        fnF = x => (a*x*x + b*x + c)/(pv*x*x + qv*x + rv); range = [1, 30];
-    } else if (p === 'trig_sin' || p === 'trig_tan') {
-        if (b === 0) { errEl.textContent = "Penyebut b tidak boleh 0."; errEl.style.display = 'block'; return; }
-        const fnName = p === 'trig_sin' ? 'sin' : 'tan';
-        const val = a / b;
-        soalTex = `\\lim_{x \\to 0} \\frac{\\${fnName}(${fNum(a)}x)}{${fNum(b)}x}`;
-        soalPln = `lim(x->0) ${fnName}(${fNum(a)}x)/(${fNum(b)}x)`;
-        hasilTex = `= \\frac{${fNum(a)}}{${fNum(b)}} = ${fNum(val)}`; hasilPln = `${fNum(val)}`;
-        steps = [{ judul: `Gunakan sifat limit trigonometri dasar`, tex: `\\lim_{x \\to 0} \\frac{\\${fnName}(ax)}{bx} = \\frac{a}{b} = \\frac{${fNum(a)}}{${fNum(b)}} = ${fNum(val)}`, ket: "Sifat khusus limit trigonometri saat x → 0." }];
-        fnF = x => Math.abs(x) < 1e-4 ? val : (fnName === 'sin' ? Math.sin(a*x) : Math.tan(a*x)) / (b*x); range = [-3, 3];
-    }
-
-    document.getElementById('lim-result').style.display = 'block';
-    renderTex(document.getElementById('lim-soal'), soalTex, true);
-    renderSteps('lim-langkah', steps);
-    renderTex(document.getElementById('lim-akhir'), hasilTex, false);
-    gambarGrafik('chart-limit', [{ label: 'f(x)', fn: fnF, color: '#ea580c' }], range[0], range[1]);
-    simpanRiwayat('Limit', soalPln, hasilPln, 'Valid');
-}
-
-// ==================== 4. KUIS INTERAKTIF ====================
-const soalKuis = [
-    { q: "Turunan pertama dari $f(x) = 4x^3 - 2x + 7$ adalah ...", opts: ["12x² - 2", "12x² + 2", "4x² - 2", "12x - 2"], ans: 0, bahas: "d/dx(4x³) = 12x², d/dx(-2x) = -2, d/dx(7) = 0." },
-    { q: "Turunan pertama dari $f(x) = \\sin(3x)$ adalah ...", opts: ["cos(3x)", "3 cos(3x)", "-3 cos(3x)", "3 sin(3x)"], ans: 1, bahas: "Aturan rantai: cos(3x) · 3 = 3 cos(3x)." },
-    { q: "Hasil dari $\\int 6x^2\\,dx$ adalah ...", opts: ["12x + C", "3x³ + C", "2x³ + C", "6x³ + C"], ans: 2, bahas: "(6 / (2+1)) x³ + C = 2x³ + C." },
-    { q: "Nilai integral tentu $\\int_0^2 2x\\,dx$ adalah ...", opts: ["2", "4", "6", "8"], ans: 1, bahas: "[x²] dari 0 ke 2 = 2² - 0² = 4." },
-    { q: "Nilai dari $\\lim_{x \\to 0} \\frac{\\sin(5x)}{2x}$ adalah ...", opts: ["0", "1", "5/2", "2/5"], ans: 2, bahas: "Menggunakan sifat lim(x→0) sin(ax)/(bx) = a/b = 5/2." },
-    { q: "Nilai dari $\\lim_{x \\to 3} \\frac{x^2 - 9}{x - 3}$ adalah ...", opts: ["0", "3", "6", "9"], ans: 2, bahas: "Faktorkan (x-3)(x+3)/(x-3) = x + 3 → 3 + 3 = 6." }
-];
-let quizIdx = 0, quizScore = 0, quizAnswered = false;
-function mulaiKuis() { quizIdx = 0; quizScore = 0; quizAnswered = false; renderKuis(); }
-function renderKuis() {
-    const box = document.getElementById('quiz-box');
-    if (quizIdx >= soalKuis.length) {
-        const persen = Math.round((quizScore / soalKuis.length) * 100);
-        const best = Math.max(persen, parseInt(localStorage.getItem('k4_best_score') || '0'));
-        localStorage.setItem('k4_best_score', best);
-        box.innerHTML = `<div class="final-answer">Kuis Selesai! Skor kamu: ${quizScore}/${soalKuis.length} (${persen}%) · Skor Terbaik: ${best}%</div>`;
-        updateDashboard();
-        return;
-    }
-    const item = soalKuis[quizIdx];
-    quizAnswered = false;
-    box.innerHTML = `
-        <div style="font-size:0.85rem;color:var(--text-muted);margin-bottom:6px;">Soal ${quizIdx+1} dari ${soalKuis.length}</div>
-        <div id="quiz-q" style="font-size:1.05rem;font-weight:700;margin-bottom:14px;">${item.q}</div>
-        <div id="quiz-opts"></div>
-        <div id="quiz-feedback" style="margin-top:10px;font-size:0.9rem;"></div>
-    `;
-    const optsEl = document.getElementById('quiz-opts');
-    item.opts.forEach((opt, i) => {
-        const btn = document.createElement('button');
-        btn.className = 'quiz-option';
-        btn.textContent = `${String.fromCharCode(65+i)}. ${opt}`;
-        btn.onclick = () => jawabKuis(i, btn);
-        optsEl.appendChild(btn);
-    });
-    if (window.renderMathInElement) renderMathInElement(box, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});
-}
-function jawabKuis(pilihan, btnEl) {
-    if (quizAnswered) return;
-    quizAnswered = true;
-    const item = soalKuis[quizIdx];
-    const buttons = document.querySelectorAll('#quiz-opts .quiz-option');
-    if (pilihan === item.ans) {
-        quizScore++; btnEl.classList.add('correct');
-    } else {
-        btnEl.classList.add('wrong');
-        buttons[item.ans].classList.add('correct');
-    }
-    document.getElementById('quiz-feedback').innerHTML = `
-        <div class="step"><div class="step-title">Pembahasan</div><div>${item.bahas}</div></div>
-        <button class="btn-primary" onclick="quizIdx++; renderKuis();">Soal Berikutnya →</button>
-    `;
-}
-
-// ==================== 5. RIWAYAT & DASHBOARD ====================
-const KEY_RIWAYAT = 'k4_riwayat_kalkulus';
-function simpanRiwayat(kategori, soal, hasil, status) {
-    const list = JSON.parse(localStorage.getItem(KEY_RIWAYAT) || '[]');
-    const waktu = new Date().toLocaleString('id-ID', { dateStyle: 'short', timeStyle: 'short' });
-    list.unshift({ waktu, kategori, soal, hasil, status });
-    localStorage.setItem(KEY_RIWAYAT, JSON.stringify(list.slice(0, 50)));
-    updateDashboard();
-}
-function muatRiwayat() {
-    const filter = document.getElementById('filter-riwayat').value;
-    const list = JSON.parse(localStorage.getItem(KEY_RIWAYAT) || '[]');
-    const filtered = filter === 'semua' ? list : list.filter(r => r.kategori === filter);
-    const tbody = document.getElementById('tbody-riwayat');
-    tbody.innerHTML = '';
-    if (!filtered.length) {
-        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--text-muted);">Belum ada data riwayat.</td></tr>';
-        return;
-    }
-    filtered.forEach(r => {
-        const tr = document.createElement('tr');
-        tr.innerHTML = `<td>${r.waktu}</td><td><span class="badge badge-info">${r.kategori}</span></td><td><code>${r.soal}</code></td><td><strong>${r.hasil}</strong></td><td><span class="badge badge-ok">${r.status}</span></td>`;
-        tbody.appendChild(tr);
-    });
-}
-function hapusSemuaRiwayat() { localStorage.removeItem(KEY_RIWAYAT); muatRiwayat(); updateDashboard(); }
-function updateDashboard() {
-    const list = JSON.parse(localStorage.getItem(KEY_RIWAYAT) || '[]');
-    const user = JSON.parse(localStorage.getItem('k4_current_user') || 'null');
-    document.getElementById('dash-user').textContent = user ? user.nama : 'Mode Tamu';
-    document.getElementById('dash-total-hitung').textContent = list.length;
-    document.getElementById('dash-best-score').textContent = (localStorage.getItem('k4_best_score') || '0') + '%';
-    const tbody = document.getElementById('dash-recent');
-    tbody.innerHTML = '';
-    if (!list.length) {
-        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--text-muted);">Belum ada aktivitas perhitungan.</td></tr>';
-        return;
-    }
-    list.slice(0, 5).forEach(r => {
-        const tr = document.createElement('tr');
-        tr.innerHTML = `<td>${r.waktu}</td><td><span class="badge badge-info">${r.kategori}</span></td><td><code>${r.soal}</code></td><td><strong>${r.hasil}</strong></td>`;
-        tbody.appendChild(tr);
-    });
-}
-
-// ==================== 6. LOGIN, REGISTRASI, & PROFIL ====================
-function daftarAkun() {
-    const nama = document.getElementById('reg-nama').value.trim();
-    const nim = document.getElementById('reg-nim').value.trim();
-    const email = document.getElementById('reg-email').value.trim().toLowerCase();
-    const pass = document.getElementById('reg-pass').value;
-    const msg = document.getElementById('reg-msg');
-    if (!nama || !email || pass.length < 4) { msg.style.color = '#dc2626'; msg.textContent = 'Lengkapi nama, email, dan password (min. 4 karakter).'; return; }
-    const users = JSON.parse(localStorage.getItem('k4_users') || '[]');
-    if (users.some(u => u.email === email)) { msg.style.color = '#dc2626'; msg.textContent = 'Email sudah terdaftar.'; return; }
-    const newUser = { nama, nim, email, pass };
-    users.push(newUser);
-    localStorage.setItem('k4_users', JSON.stringify(users));
-    localStorage.setItem('k4_current_user', JSON.stringify(newUser));
-    msg.style.color = '#16a34a'; msg.textContent = 'Registrasi berhasil! Otomatis masuk...';
-    renderAuthUI();
-}
-function loginAkun() {
-    const email = document.getElementById('login-email').value.trim().toLowerCase();
-    const pass = document.getElementById('login-pass').value;
-    const msg = document.getElementById('login-msg');
-    const users = JSON.parse(localStorage.getItem('k4_users') || '[]');
-    const found = users.find(u => u.email === email && u.pass === pass);
-    if (!found) { msg.style.color = '#dc2626'; msg.textContent = 'Email atau password salah.'; return; }
-    localStorage.setItem('k4_current_user', JSON.stringify(found));
-    msg.textContent = '';
-    renderAuthUI();
-}
-function logoutAkun() {
-    localStorage.removeItem('k4_current_user');
-    renderAuthUI();
-}
-function simpanProfil() {
-    const user = JSON.parse(localStorage.getItem('k4_current_user') || 'null');
-    if (!user) return;
-    user.nama = document.getElementById('prof-nama').value.trim() || user.nama;
-    user.nim = document.getElementById('prof-nim').value.trim();
-    const users = JSON.parse(localStorage.getItem('k4_users') || '[]').map(u => u.email === user.email ? user : u);
-    localStorage.setItem('k4_users', JSON.stringify(users));
-    localStorage.setItem('k4_current_user', JSON.stringify(user));
-    document.getElementById('prof-msg').textContent = '✓ Profil diperbarui!';
-    renderAuthUI();
-}
-function renderAuthUI() {
-    const user = JSON.parse(localStorage.getItem('k4_current_user') || 'null');
-    document.getElementById('header-user-badge').textContent = user ? `👤 ${user.nama}` : '👤 Mode Tamu';
-    document.getElementById('auth-guest-view').classList.toggle('hidden', !!user);
-    document.getElementById('auth-user-view').classList.toggle('hidden', !user);
-    if (user) {
-        document.getElementById('prof-nama').value = user.nama;
-        document.getElementById('prof-nim').value = user.nim || '';
-        document.getElementById('prof-email').value = user.email;
-    }
-    updateDashboard();
-}
-
-// Inisialisasi awal
-ubahFormTurunan();
-ubahFormIntegral();
-ubahFormLimit();
-mulaiKuis();
-renderAuthUI();
-</script>
-</body>
-</html>
+        fnF = x => (a*x*x + b*x + c)/(pv*x*x + qv*x + rv); range
