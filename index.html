@@ -3,9 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kelompok 4 — Turunan Fungsi Aljabar & Trigonometri</title>
+    <title>Kelompok 4 — Portal Kalkulus Interaktif</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
     <style>
         :root {
@@ -15,16 +17,17 @@
             --text-muted: #475569;
             --border: #cbd5e1;
             --border-light: #e2e8f0;
-            --input-bg: rgba(255, 255, 255, 0.95);
+            --input-bg: rgba(255, 255, 255, 0.96);
             --surface: rgba(248, 250, 252, 0.85);
             --header-bg: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
             --primary: #2563eb;
             --primary-hover: #1d4ed8;
+            --accent: #7c3aed;
             --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
         }
         [data-theme="dark"] {
             --bg: #0b1120;
-            --card-bg: rgba(30, 41, 59, 0.85);
+            --card-bg: rgba(30, 41, 59, 0.86);
             --text: #f1f5f9;
             --text-muted: #94a3b8;
             --border: #334155;
@@ -36,7 +39,7 @@
             --primary-hover: #60a5fa;
             --shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
         }
-        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; transition: background-color 0.25s, color 0.25s, border-color 0.25s; }
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; transition: background-color 0.2s, color 0.2s, border-color 0.2s; }
         body {
             background-color: var(--bg);
             background-image:
@@ -49,7 +52,6 @@
             background-attachment: fixed;
             color: var(--text);
             margin: 0;
-            padding: 24px 16px;
             min-height: 100vh;
         }
         [data-theme="dark"] body {
@@ -60,351 +62,520 @@
                 linear-gradient(to right, rgba(96, 165, 250, 0.08) 1px, transparent 1px),
                 linear-gradient(to bottom, rgba(96, 165, 250, 0.08) 1px, transparent 1px);
         }
-        .container { max-width: 960px; margin: 0 auto; }
+        .app-shell { max-width: 1120px; margin: 0 auto; padding: 18px 16px 40px; }
         header {
-            background: var(--header-bg); color: #fff; padding: 22px 26px; border-radius: 14px;
-            margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+            background: var(--header-bg); color: #fff; padding: 18px 22px; border-radius: 14px;
+            margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
             box-shadow: var(--shadow);
         }
-        header h1 { margin: 0 0 6px 0; font-size: 1.45rem; }
-        header p { margin: 0; color: #cbd5e1; font-size: 0.92rem; }
-        .theme-btn {
-            background: rgba(255,255,255,0.15); color: #fff; border: 1px solid rgba(255,255,255,0.3);
-            padding: 8px 14px; border-radius: 999px; cursor: pointer; font-weight: 600; font-size: 0.85rem;
+        header h1 { margin: 0 0 4px 0; font-size: 1.35rem; }
+        header p { margin: 0; color: #cbd5e1; font-size: 0.88rem; }
+        .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .pill-btn {
+            background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.28);
+            padding: 7px 13px; border-radius: 999px; cursor: pointer; font-weight: 600; font-size: 0.82rem;
         }
-        .theme-btn:hover { background: rgba(255,255,255,0.28); }
+        .pill-btn:hover { background: rgba(255,255,255,0.28); }
+
+        .nav-bar {
+            display: flex; gap: 8px; overflow-x: auto; padding: 10px; margin-bottom: 18px;
+            background: var(--card-bg); backdrop-filter: blur(10px); border-radius: 12px;
+            border: 1px solid var(--border-light); box-shadow: var(--shadow);
+        }
+        .nav-btn {
+            white-space: nowrap; padding: 9px 14px; border: 1px solid transparent; border-radius: 8px;
+            background: transparent; color: var(--text-muted); font-weight: 600; font-size: 0.86rem; cursor: pointer;
+        }
+        .nav-btn:hover { background: var(--surface); color: var(--text); }
+        .nav-btn.active { background: var(--primary); color: #fff; }
+
+        .page { display: none; animation: fadeIn 0.25s ease; }
+        .page.active { display: block; }
+
         .card {
-            background: var(--card-bg);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border-radius: 14px;
-            padding: 22px 24px;
-            box-shadow: var(--shadow);
-            margin-bottom: 20px;
+            background: var(--card-bg); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+            border-radius: 14px; padding: 20px 22px; box-shadow: var(--shadow); margin-bottom: 18px;
             border: 1px solid var(--border-light);
         }
-        .tabs { display: flex; gap: 10px; margin-bottom: 18px; }
-        .tab-btn { flex: 1; padding: 12px; border: 1px solid var(--border); background: var(--surface); border-radius: 8px; cursor: pointer; font-weight: 600; color: var(--text-muted); }
-        .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 12px; margin-bottom: 14px; }
+        .card h2, .card h3 { margin-top: 0; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-bottom: 18px; }
+        .stat-box { background: var(--surface); border: 1px solid var(--border-light); border-radius: 12px; padding: 16px; }
+        .stat-label { font-size: 0.8rem; color: var(--text-muted); font-weight: 600; }
+        .stat-val { font-size: 1.6rem; font-weight: 800; color: var(--primary); margin-top: 4px; }
+
+        .shortcut-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+        .shortcut-card {
+            background: var(--surface); border: 1px solid var(--border-light); border-radius: 12px; padding: 15px;
+            cursor: pointer; text-align: left; color: var(--text);
+        }
+        .shortcut-card:hover { border-color: var(--primary); transform: translateY(-2px); }
+        .shortcut-title { font-weight: 700; margin-bottom: 4px; color: var(--primary); }
+        .shortcut-desc { font-size: 0.83rem; color: var(--text-muted); }
+
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin-bottom: 14px; }
         .span-2 { grid-column: span 2; }
-        label { display: block; font-size: 0.83rem; font-weight: 600; margin-bottom: 4px; color: var(--text-muted); }
-        input, select { width: 100%; padding: 9px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.94rem; background: var(--input-bg); color: var(--text); }
-        .x0-row { background: var(--surface); border: 1px solid var(--border-light); border-radius: 8px; padding: 12px; margin-bottom: 14px; }
-        .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-        .chip { background: var(--border-light); color: var(--text); border: none; padding: 5px 10px; border-radius: 6px; font-size: 0.8rem; cursor: pointer; }
-        .chip:hover { opacity: 0.8; }
+        label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 4px; color: var(--text-muted); }
+        input, select { width: 100%; padding: 9px 10px; border: 1px solid var(--border); border-radius: 7px; font-size: 0.92rem; background: var(--input-bg); color: var(--text); }
         .btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-        .btn-primary { background: #4325eb; color: #fff; border: none; padding: 11px 18px; border-radius: 8px; font-weight: 600; cursor: pointer; }
-        .btn-primary:hover { background: #311bc4; }
-        .btn-secondary { background: var(--border-light); color: var(--text); border: none; padding: 8px 12px; border-radius: 8px; font-size: 0.83rem; cursor: pointer; font-weight: 500; }
-        .btn-secondary:hover { opacity: 0.85; }
-        .btn-warn { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; padding: 8px 12px; border-radius: 8px; font-size: 0.83rem; cursor: pointer; }
+        .btn-primary { background: var(--primary); color: #fff; border: none; padding: 10px 18px; border-radius: 8px; font-weight: 600; cursor: pointer; }
+        .btn-primary:hover { background: var(--primary-hover); }
+        .btn-secondary { background: var(--border-light); color: var(--text); border: none; padding: 8px 12px; border-radius: 8px; font-size: 0.83rem; cursor: pointer; font-weight: 600; }
         .btn-danger { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; padding: 7px 12px; border-radius: 8px; font-size: 0.82rem; cursor: pointer; font-weight: 600; }
-        .error-box { background: #fee2e2; border: 1px solid #fca5a5; color: #991b1b; padding: 12px 16px; border-radius: 8px; margin-top: 16px; display: none; line-height: 1.5; }
-        .domain-note { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; padding: 10px 14px; border-radius: 8px; margin-top: 12px; font-size: 0.9rem; }
-        [data-theme="dark"] .domain-note { background: rgba(30, 58, 138, 0.35); border-color: #1d4ed8; color: #bfdbfe; }
-        .identity-badge { display: inline-block; background: #ede9fe; color: #5b21b6; border: 1px solid #ddd6fe; padding: 2px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; margin-top: 6px; }
-        .result-box { margin-top: 20px; border-top: 2px solid var(--border-light); padding-top: 16px; display: none; animation: fadeIn 0.35s ease; }
-        .step { background: var(--surface); border-left: 4px solid var(--primary); padding: 12px 16px; border-radius: 0 8px 8px 0; margin-bottom: 12px; animation: slideIn 0.35s ease; }
-        .step-title { font-weight: 700; color: var(--primary); margin-bottom: 4px; }
-        .final-answer { background: #dcfce7; border: 1px solid #86efac; color: #166534; padding: 14px 18px; border-radius: 8px; font-size: 1.06rem; font-weight: 700; margin-top: 12px; overflow-x: auto; }
+
+        .result-box { margin-top: 18px; border-top: 2px solid var(--border-light); padding-top: 16px; display: none; }
+        .step { background: var(--surface); border-left: 4px solid var(--primary); padding: 12px 15px; border-radius: 0 8px 8px 0; margin-bottom: 10px; }
+        .step-title { font-weight: 700; color: var(--primary); font-size: 0.92rem; margin-bottom: 4px; }
+        .final-answer { background: #dcfce7; border: 1px solid #86efac; color: #166534; padding: 13px 16px; border-radius: 8px; font-weight: 700; margin-top: 10px; overflow-x: auto; }
         [data-theme="dark"] .final-answer { background: rgba(20, 83, 45, 0.5); border-color: #22c55e; color: #dcfce7; }
-        .eval-answer { background: #f0fdf4; border: 1px dashed #4ade80; color: #166534; padding: 10px 16px; border-radius: 8px; font-size: 0.96rem; margin-top: 8px; font-weight: 600; }
-        [data-theme="dark"] .eval-answer { background: rgba(20, 83, 45, 0.3); color: #bbf7d0; }
-        .db-status { font-size: 0.85rem; margin-top: 10px; font-weight: 600; }
-        .chart-wrap { margin-top: 18px; background: var(--surface); border: 1px solid var(--border-light); border-radius: 10px; padding: 14px; }
-        table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+        .error-box { background: #fee2e2; border: 1px solid #fca5a5; color: #991b1b; padding: 12px 15px; border-radius: 8px; margin-top: 12px; display: none; }
+        .chart-wrap { margin-top: 16px; background: var(--surface); border: 1px solid var(--border-light); border-radius: 10px; padding: 14px; }
+
+        .materi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+        .materi-item { background: var(--surface); border: 1px solid var(--border-light); border-radius: 10px; padding: 15px; }
+        .materi-item h4 { margin: 0 0 8px 0; color: var(--primary); }
+
+        .quiz-option {
+            display: block; width: 100%; text-align: left; padding: 11px 14px; margin-bottom: 8px;
+            background: var(--surface); border: 1px solid var(--border); border-radius: 8px; color: var(--text); cursor: pointer; font-weight: 500;
+        }
+        .quiz-option:hover { border-color: var(--primary); }
+        .quiz-option.correct { background: #dcfce7; border-color: #22c55e; color: #166534; }
+        .quiz-option.wrong { background: #fee2e2; border-color: #ef4444; color: #991b1b; }
+
+        table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
         th, td { border-bottom: 1px solid var(--border-light); padding: 10px 8px; text-align: left; }
         th { background: var(--surface); color: var(--text-muted); }
-        .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.76rem; font-weight: 600; }
+        .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; }
         .badge-ok { background: #dcfce7; color: #166534; }
         .badge-err { background: #fee2e2; color: #991b1b; }
+        .badge-info { background: #dbeafe; color: #1e40af; }
         .hidden { display: none; }
-        .math-display { margin: 8px 0; font-size: 1.04rem; overflow-x: auto; }
-        .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 12px; }
-        .team-card { background: var(--surface); border: 1px solid var(--border-light); border-radius: 10px; padding: 14px; text-align: center; }
-        .team-avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--primary); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; margin-bottom: 8px; }
-        .team-name { font-weight: 700; font-size: 0.95rem; margin-bottom: 2px; }
-        .team-role { font-size: 0.8rem; color: var(--text-muted); }
-        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-        @keyframes slideIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        .math-display { margin: 6px 0; overflow-x: auto; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
     </style>
 </head>
 <body>
-<div class="container">
+<div class="app-shell">
     <header>
         <div>
-            <h1>Penyelesai Turunan Fungsi Aljabar & Trigonometri</h1>
-            <p>Langkah demi langkah, grafik interaktif, validasi domain, & riwayat otomatis di browser</p>
+            <h1>Portal Kalkulus Interaktif — Kelompok 4</h1>
+            <p>Dashboard, Materi Aljabar & Trigonometri, Kalkulator Turunan/Integral/Limit, Grafik, Kuis, & Profil</p>
         </div>
-        <button class="theme-btn" id="theme-toggle" onclick="toggleTheme()">🌙 Mode Gelap</button>
+        <div class="header-actions">
+            <span id="header-user-badge" class="pill-btn" onclick="bukaHalaman('profil')">👤 Mode Tamu</span>
+            <button class="pill-btn" id="theme-toggle" onclick="toggleTheme()">🌙 Mode Gelap</button>
+        </div>
     </header>
 
-    <div class="card">
-        <div class="tabs">
-            <button class="tab-btn active" onclick="gantiTab('aljabar', this)">Turunan Fungsi Aljabar</button>
-            <button class="tab-btn" onclick="gantiTab('trigonometri', this)">Turunan Fungsi Trigonometri</button>
+    <nav class="nav-bar">
+        <button class="nav-btn active" data-page="dashboard" onclick="bukaHalaman('dashboard')">🏠 Dashboard</button>
+        <button class="nav-btn" data-page="materi-aljabar" onclick="bukaHalaman('materi-aljabar')">📘 Materi Aljabar</button>
+        <button class="nav-btn" data-page="materi-trig" onclick="bukaHalaman('materi-trig')">📐 Materi Trigonometri</button>
+        <button class="nav-btn" data-page="turunan" onclick="bukaHalaman('turunan')">∂ Kalkulator Turunan</button>
+        <button class="nav-btn" data-page="integral" onclick="bukaHalaman('integral')">∫ Kalkulator Integral</button>
+        <button class="nav-btn" data-page="limit" onclick="bukaHalaman('limit')">→ Kalkulator Limit</button>
+        <button class="nav-btn" data-page="kuis" onclick="bukaHalaman('kuis')">📝 Latihan & Kuis</button>
+        <button class="nav-btn" data-page="riwayat" onclick="bukaHalaman('riwayat')">🗂️ Riwayat</button>
+        <button class="nav-btn" data-page="profil" onclick="bukaHalaman('profil')">👤 Akun & Profil</button>
+    </nav>
+
+    <!-- 1. DASHBOARD -->
+    <section id="page-dashboard" class="page active">
+        <div class="stats-grid">
+            <div class="stat-box">
+                <div class="stat-label">Pengguna Aktif</div>
+                <div class="stat-val" id="dash-user" style="font-size:1.2rem;">Mode Tamu</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">Total Perhitungan</div>
+                <div class="stat-val" id="dash-total-hitung">0</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">Skor Kuis Terbaik</div>
+                <div class="stat-val" id="dash-best-score">0%</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">Modul Tersedia</div>
+                <div class="stat-val">3 Kalkulator</div>
+            </div>
         </div>
 
-        <!-- PANEL TURUNAN ALJABAR -->
-        <div id="panel-aljabar">
-            <p style="margin-top:0; font-size:0.9rem; color:var(--text-muted);">
-                Cakupan: aturan pangkat, penjumlahan, aturan rantai (linear/kuadrat), hasil kali, dan hasil bagi.
-            </p>
+        <div class="card">
+            <h3>Akses Cepat Fitur Inti & Pengembangan</h3>
+            <div class="shortcut-grid">
+                <button class="shortcut-card" onclick="bukaHalaman('turunan')">
+                    <div class="shortcut-title">∂ Kalkulator Turunan</div>
+                    <div class="shortcut-desc">Aljabar & Trigonometri lengkap dengan langkah dan grafik f(x) vs f'(x).</div>
+                </button>
+                <button class="shortcut-card" onclick="bukaHalaman('integral')">
+                    <div class="shortcut-title">∫ Kalkulator Integral</div>
+                    <div class="shortcut-desc">Integral tak tentu & tentu lengkap dengan visualisasi luas kurva.</div>
+                </button>
+                <button class="shortcut-card" onclick="bukaHalaman('limit')">
+                    <div class="shortcut-title">→ Kalkulator Limit</div>
+                    <div class="shortcut-desc">Substitusi, pemfaktoran 0/0, limit tak hingga, dan limit trigonometri.</div>
+                </button>
+                <button class="shortcut-card" onclick="bukaHalaman('kuis')">
+                    <div class="shortcut-title">📝 Latihan Soal & Kuis</div>
+                    <div class="shortcut-desc">Uji pemahaman kalkulus dengan pembahasan instan & rekap skor.</div>
+                </button>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Aktivitas Perhitungan Terbaru</h3>
+            <div style="overflow-x:auto;">
+                <table>
+                    <thead><tr><th>Waktu</th><th>Kategori</th><th>Soal</th><th>Hasil</th></tr></thead>
+                    <tbody id="dash-recent"><tr><td colspan="4" style="text-align:center;color:var(--text-muted);">Belum ada aktivitas.</td></tr></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. MATERI ALJABAR -->
+    <section id="page-materi-aljabar" class="page">
+        <div class="card">
+            <h2>Materi Fungsi Aljabar (Turunan, Integral, & Limit)</h2>
+            <div class="materi-grid">
+                <div class="materi-item">
+                    <h4>1. Aturan Pangkat & Konstanta</h4>
+                    <p>Untuk konstanta $c$ dan pangkat real $n$:</p>
+                    $$\frac{d}{dx}(c) = 0, \quad \frac{d}{dx}(ax^n) = a \cdot n \cdot x^{n-1}$$
+                </div>
+                <div class="materi-item">
+                    <h4>2. Aturan Rantai (Chain Rule)</h4>
+                    <p>Jika $f(x) = [u(x)]^n$, maka:</p>
+                    $$f'(x) = n \cdot [u(x)]^{n-1} \cdot u'(x)$$
+                </div>
+                <div class="materi-item">
+                    <h4>3. Aturan Hasil Kali & Hasil Bagi</h4>
+                    $$(u \cdot v)' = u'v + uv'$$
+                    $$\left(\frac{u}{v}\right)' = \frac{u'v - uv'}{v^2}, \quad v \neq 0$$
+                </div>
+                <div class="materi-item">
+                    <h4>4. Integral Dasar Aljabar</h4>
+                    $$\int ax^n\,dx = \frac{a}{n+1}x^{n+1} + C, \quad n \neq -1$$
+                    $$\int_a^b f(x)\,dx = F(b) - F(a)$$
+                </div>
+                <div class="materi-item">
+                    <h4>5. Limit Bentuk Tak Tentu ($0/0$)</h4>
+                    <p>Gunakan pemfaktoran untuk menghilangkan faktor pembuat nol:</p>
+                    $$\lim_{x \to a}\frac{x^2 - a^2}{x - a} = \lim_{x \to a}(x + a) = 2a$$
+                </div>
+                <div class="materi-item">
+                    <h4>6. Limit Menuju Tak Hingga ($\infty$)</h4>
+                    <p>Untuk derajat pembilang dan penyebut yang sama:</p>
+                    $$\lim_{x \to \infty}\frac{ax^2 + bx + c}{px^2 + qx + r} = \frac{a}{p}$$
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. MATERI TRIGONOMETRI -->
+    <section id="page-materi-trig" class="page">
+        <div class="card">
+            <h2>Materi Fungsi Trigonometri</h2>
+            <div class="materi-grid">
+                <div class="materi-item">
+                    <h4>1. Enam Turunan Trigonometri Dasar</h4>
+                    $$\frac{d}{dx}(\sin x) = \cos x, \quad \frac{d}{dx}(\cos x) = -\sin x$$
+                    $$\frac{d}{dx}(\tan x) = \sec^2 x, \quad \frac{d}{dx}(\cot x) = -\csc^2 x$$
+                    $$\frac{d}{dx}(\sec x) = \sec x\tan x, \quad \frac{d}{dx}(\csc x) = -\csc x\cot x$$
+                </div>
+                <div class="materi-item">
+                    <h4>2. Identitas Penting</h4>
+                    $$\sin^2 x + \cos^2 x = 1$$
+                    $$\tan x = \frac{\sin x}{\cos x}, \quad \sin(2x) = 2\sin x\cos x$$
+                </div>
+                <div class="materi-item">
+                    <h4>3. Integral Trigonometri Dasar</h4>
+                    $$\int \sin(ax)\,dx = -\frac{1}{a}\cos(ax) + C$$
+                    $$\int \cos(ax)\,dx = \frac{1}{a}\sin(ax) + C$$
+                </div>
+                <div class="materi-item">
+                    <h4>4. Limit Trigonometri Dasar</h4>
+                    $$\lim_{x \to 0}\frac{\sin(ax)}{bx} = \frac{a}{b}, \quad \lim_{x \to 0}\frac{\tan(ax)}{bx} = \frac{a}{b}$$
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. KALKULATOR TURUNAN -->
+    <section id="page-turunan" class="page">
+        <div class="card">
+            <h2>Kalkulator Turunan (Aljabar & Trigonometri)</h2>
             <div class="form-grid">
                 <div class="span-2">
-                    <label>Bentuk Fungsi Aljabar</label>
-                    <select id="alg-pola" onchange="ubahFormAljabar()">
-                        <option value="poli">Polinomial: f(x) = ax³ + bx² + cx + d</option>
-                        <option value="suku_pangkat">Aturan Pangkat: f(x) = a·xⁿ</option>
-                        <option value="pangkat_rantai">Aturan Rantai: f(x) = (ax² + bx + c)ⁿ</option>
-                        <option value="perkalian">Hasil Kali: f(x) = (ax + b)(cx + d)</option>
-                        <option value="pembagian">Hasil Bagi: f(x) = (ax + b) / (cx + d)</option>
+                    <label>Pilih Bentuk Fungsi</label>
+                    <select id="tur-pola" onchange="ubahFormTurunan()">
+                        <option value="poli">Aljabar — Polinomial: f(x) = ax³ + bx² + cx + d</option>
+                        <option value="rantai">Aljabar — Aturan Rantai: f(x) = (ax + b)ⁿ</option>
+                        <option value="kali">Aljabar — Hasil Kali: f(x) = (ax + b)(cx + d)</option>
+                        <option value="bagi">Aljabar — Hasil Bagi: f(x) = (ax + b) / (cx + d)</option>
+                        <option value="t_sin">Trigonometri — f(x) = a·sin(bx)</option>
+                        <option value="t_cos">Trigonometri — f(x) = a·cos(bx)</option>
+                        <option value="t_tan">Trigonometri — f(x) = a·tan(bx)</option>
+                        <option value="t_sq">Trigonometri — f(x) = a·sin²(bx)</option>
                     </select>
                 </div>
             </div>
             <div class="form-grid">
-                <div id="wrap-alg-a"><label id="lbl-alg-a">a</label><input type="number" step="any" id="alg-a" value="3"></div>
-                <div id="wrap-alg-b"><label id="lbl-alg-b">b</label><input type="number" step="any" id="alg-b" value="-2"></div>
-                <div id="wrap-alg-c"><label id="lbl-alg-c">c</label><input type="number" step="any" id="alg-c" value="5"></div>
-                <div id="wrap-alg-d"><label id="lbl-alg-d">d</label><input type="number" step="any" id="alg-d" value="4"></div>
-                <div id="wrap-alg-n" class="hidden"><label>n (pangkat)</label><input type="number" step="any" id="alg-n" value="3"></div>
+                <div><label id="lbl-tur-a">a</label><input type="number" step="any" id="tur-a" value="2"></div>
+                <div><label id="lbl-tur-b">b</label><input type="number" step="any" id="tur-b" value="3"></div>
+                <div id="wrap-tur-c"><label id="lbl-tur-c">c</label><input type="number" step="any" id="tur-c" value="-4"></div>
+                <div id="wrap-tur-d"><label id="lbl-tur-d">d</label><input type="number" step="any" id="tur-d" value="5"></div>
+                <div id="wrap-tur-n" class="hidden"><label>n (pangkat)</label><input type="number" step="any" id="tur-n" value="3"></div>
             </div>
-
-            <div class="x0-row">
-                <label>Evaluasi di titik x₀ (opsional — isi untuk menguji domain & nilai f'(x₀), contoh: 0, 1, -2, 1/2)</label>
-                <input type="text" id="alg-x0" placeholder="Kosongkan bila hanya ingin bentuk umum f'(x)">
-            </div>
-
             <div class="btn-row">
-                <button class="btn-primary" onclick="hitungAljabar()">Hitung & Simpan Riwayat</button>
-                <button class="btn-secondary" onclick="isiContohAlg('poli', 3, -2, 5, 4, 0, '')">Polinomial</button>
-                <button class="btn-secondary" onclick="isiContohAlg('pangkat_rantai', 1, 0, 1, 0, 3, '')">(x²+1)³</button>
-                <button class="btn-secondary" onclick="isiContohAlg('perkalian', 2, 3, 4, -1, 0, '')">Hasil Kali</button>
-                <button class="btn-secondary" onclick="isiContohAlg('pembagian', 3, 2, 1, -1, 0, '')">Hasil Bagi</button>
-                <button class="btn-warn" onclick="isiContohAlg('pembagian', 3, 2, 1, -1, 0, '1')">Uji Domain x=1</button>
+                <button class="btn-primary" onclick="hitungTurunan()">Hitung Turunan & Grafik</button>
+            </div>
+            <div id="tur-error" class="error-box"></div>
+            <div id="tur-result" class="result-box">
+                <div id="tur-soal" class="math-display"></div>
+                <div id="tur-langkah"></div>
+                <div id="tur-akhir" class="final-answer"></div>
+                <div class="chart-wrap">
+                    <h4 style="margin:0 0 8px 0;">Grafik f(x) vs f'(x)</h4>
+                    <canvas id="chart-turunan" height="105"></canvas>
+                </div>
             </div>
         </div>
+    </section>
 
-        <!-- PANEL TURUNAN TRIGONOMETRI -->
-        <div id="panel-trigonometri" class="hidden">
-            <p style="margin-top:0; font-size:0.9rem; color:var(--text-muted);">
-                Cakupan: 6 fungsi dasar, komposit (sin/cos/tan linear atau kuadrat sederhana), sin²/cos², penyederhanaan identitas dasar, dan gabungan aljabar–trigonometri (1 faktor trigonometri).
-            </p>
+    <!-- 5. KALKULATOR INTEGRAL -->
+    <section id="page-integral" class="page">
+        <div class="card">
+            <h2>Kalkulator Integral (Tak Tentu & Tentu)</h2>
             <div class="form-grid">
                 <div class="span-2">
-                    <label>Pola Fungsi Trigonometri</label>
-                    <select id="trig-pola" onchange="ubahFormTrig()">
-                        <optgroup label="1. Enam Fungsi Trigonometri Dasar">
-                            <option value="dasar_sin">f(x) = k·sin(x)</option>
-                            <option value="dasar_cos">f(x) = k·cos(x)</option>
-                            <option value="dasar_tan">f(x) = k·tan(x)  [via sin/cos &amp; identitas Pythagoras]</option>
-                            <option value="dasar_sec">f(x) = k·sec(x)  [via 1/cos &amp; tan = sin/cos]</option>
-                            <option value="dasar_csc">f(x) = k·csc(x)  [via 1/sin &amp; cot = cos/sin]</option>
-                            <option value="dasar_cot">f(x) = k·cot(x)  [via cos/sin &amp; identitas Pythagoras]</option>
-                        </optgroup>
-                        <optgroup label="2. Komposit (sin, cos, tan — linear atau kuadrat sederhana)">
-                            <option value="komp_sin">f(x) = k·sin(ax² + bx + c)</option>
-                            <option value="komp_cos">f(x) = k·cos(ax² + bx + c)</option>
-                            <option value="komp_tan">f(x) = k·tan(ax² + bx + c)</option>
-                        </optgroup>
-                        <optgroup label="3. Kuadrat Trigonometri">
-                            <option value="sq_sin">f(x) = k·sin²(ax)</option>
-                            <option value="sq_cos">f(x) = k·cos²(ax)</option>
-                        </optgroup>
-                        <optgroup label="4. Penyederhanaan Identitas Dasar">
-                            <option value="id_pyth">f(x) = c₁·sin²(ax) + c₂·cos²(ax)  [sin²+cos² = 1]</option>
-                            <option value="id_tan">f(x) = k·sin(ax) / cos(ax)  [tan = sin/cos]</option>
-                        </optgroup>
-                        <optgroup label="5. Gabungan Aljabar &amp; Trigonometri (1 faktor trig)">
-                            <option value="gab_kali">Perkalian: f(x) = (px² + qx + r) · T(ax + b)</option>
-                            <option value="gab_bagi">Pembagian: f(x) = T(ax + b) / (px + q)</option>
-                        </optgroup>
+                    <label>Bentuk Fungsi f(x)</label>
+                    <select id="int-pola" onchange="ubahFormIntegral()">
+                        <option value="poli">Polinomial: f(x) = ax² + bx + c</option>
+                        <option value="pangkat">Suku Pangkat: f(x) = a·xⁿ</option>
+                        <option value="sin">Trigonometri: f(x) = a·sin(bx)</option>
+                        <option value="cos">Trigonometri: f(x) = a·cos(bx)</option>
                     </select>
                 </div>
-                <div id="wrap-trig-fn" class="hidden">
-                    <label>Faktor Trig T</label>
-                    <select id="trig-fn">
-                        <option value="sin">sin</option>
-                        <option value="cos">cos</option>
-                        <option value="tan">tan</option>
+                <div>
+                    <label>Jenis Integral</label>
+                    <select id="int-jenis" onchange="ubahFormIntegral()">
+                        <option value="taktentu">Tak Tentu (+ C)</option>
+                        <option value="tentu">Tentu (Batas [x₁, x₂])</option>
                     </select>
                 </div>
             </div>
-
             <div class="form-grid">
-                <div id="wrap-trig-k"><label id="lbl-trig-k">k (koefisien)</label><input type="number" step="any" id="trig-k" value="1"></div>
-                <div id="wrap-trig-c2" class="hidden"><label>c₂ (koef. cos²)</label><input type="number" step="any" id="trig-c2" value="3"></div>
-                <div id="wrap-trig-p" class="hidden"><label>p (x² aljabar)</label><input type="number" step="any" id="trig-p" value="0"></div>
-                <div id="wrap-trig-q" class="hidden"><label>q (x aljabar)</label><input type="number" step="any" id="trig-q" value="1"></div>
-                <div id="wrap-trig-r" class="hidden"><label>r (konstanta)</label><input type="number" step="any" id="trig-r" value="0"></div>
-                <div id="wrap-trig-a" class="hidden"><label>a</label><input type="number" step="any" id="trig-a" value="3"></div>
-                <div id="wrap-trig-b" class="hidden"><label>b</label><input type="number" step="any" id="trig-b" value="0"></div>
-                <div id="wrap-trig-c" class="hidden"><label>c</label><input type="number" step="any" id="trig-c" value="0"></div>
+                <div><label>a</label><input type="number" step="any" id="int-a" value="3"></div>
+                <div id="wrap-int-b"><label>b</label><input type="number" step="any" id="int-b" value="2"></div>
+                <div id="wrap-int-c"><label>c</label><input type="number" step="any" id="int-c" value="1"></div>
+                <div id="wrap-int-n" class="hidden"><label>n (pangkat ≠ -1)</label><input type="number" step="any" id="int-n" value="3"></div>
+                <div id="wrap-int-x1" class="hidden"><label>Batas Bawah (x₁)</label><input type="number" step="any" id="int-x1" value="0"></div>
+                <div id="wrap-int-x2" class="hidden"><label>Batas Atas (x₂)</label><input type="number" step="any" id="int-x2" value="2"></div>
             </div>
-
-            <div class="x0-row">
-                <label>Evaluasi di titik x₀ (opsional — mendukung format: <code>0</code>, <code>pi/4</code>, <code>pi/2</code>, <code>pi</code>, <code>3pi/2</code>, <code>2pi</code>, atau desimal)</label>
-                <input type="text" id="trig-x0" placeholder="Kosongkan bila hanya ingin bentuk umum f'(x), atau klik titik cepat di bawah">
-                <div class="chip-row">
-                    <button type="button" class="chip" onclick="setTrigX0('')">Kosong</button>
-                    <button type="button" class="chip" onclick="setTrigX0('0')">0</button>
-                    <button type="button" class="chip" onclick="setTrigX0('pi/6')">π/6</button>
-                    <button type="button" class="chip" onclick="setTrigX0('pi/4')">π/4</button>
-                    <button type="button" class="chip" onclick="setTrigX0('pi/3')">π/3</button>
-                    <button type="button" class="chip" onclick="setTrigX0('pi/2')">π/2</button>
-                    <button type="button" class="chip" onclick="setTrigX0('pi')">π</button>
-                    <button type="button" class="chip" onclick="setTrigX0('3pi/2')">3π/2</button>
+            <button class="btn-primary" onclick="hitungIntegral()">Hitung Integral & Grafik</button>
+            <div id="int-error" class="error-box"></div>
+            <div id="int-result" class="result-box">
+                <div id="int-soal" class="math-display"></div>
+                <div id="int-langkah"></div>
+                <div id="int-akhir" class="final-answer"></div>
+                <div class="chart-wrap">
+                    <h4 style="margin:0 0 8px 0;">Grafik Fungsi f(x) & Area Integral</h4>
+                    <canvas id="chart-integral" height="105"></canvas>
                 </div>
-            </div>
-
-            <div class="btn-row">
-                <button class="btn-primary" onclick="hitungTrigonometri()">Hitung & Simpan Riwayat</button>
-                <button class="btn-secondary" onclick="isiContohTrig('dasar_tan', {k:1, x0:''})">tan(x)</button>
-                <button class="btn-secondary" onclick="isiContohTrig('komp_cos', {k:1, a:1, b:0, c:1, x0:''})">cos(x²+1)</button>
-                <button class="btn-secondary" onclick="isiContohTrig('sq_sin', {k:1, a:3, x0:''})">sin²(3x)</button>
-                <button class="btn-secondary" onclick="isiContohTrig('id_pyth', {k:3, c2:3, a:2, x0:''})">3sin²+3cos²</button>
-                <button class="btn-secondary" onclick="isiContohTrig('gab_kali', {fn:'cos', p:0, q:1, r:0, a:2, b:0, x0:''})">x·cos(2x)</button>
-                <button class="btn-warn" onclick="isiContohTrig('dasar_sec', {k:1, x0:'pi/2'})">Uji sec(π/2)</button>
             </div>
         </div>
+    </section>
 
-        <div id="error-box" class="error-box"></div>
-        <div id="db-status" class="db-status"></div>
+    <!-- 6. KALKULATOR LIMIT -->
+    <section id="page-limit" class="page">
+        <div class="card">
+            <h2>Kalkulator Limit Fungsi</h2>
+            <div class="form-grid">
+                <div class="span-2">
+                    <label>Pola Limit</label>
+                    <select id="lim-pola" onchange="ubahFormLimit()">
+                        <option value="subst">Substitusi Polinomial: lim (x→k) [ax² + bx + c]</option>
+                        <option value="faktor">Bentuk 0/0 Pemfaktoran: lim (x→a) [(x² - a²) / (x - a)]</option>
+                        <option value="inf">Limit Tak Hingga: lim (x→∞) [(ax² + bx + c) / (px² + qx + r)]</option>
+                        <option value="trig_sin">Limit Trigonometri: lim (x→0) [sin(ax) / (bx)]</option>
+                        <option value="trig_tan">Limit Trigonometri: lim (x→0) [tan(ax) / (bx)]</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-grid">
+                <div><label id="lbl-lim-a">a</label><input type="number" step="any" id="lim-a" value="2"></div>
+                <div id="wrap-lim-b"><label id="lbl-lim-b">b</label><input type="number" step="any" id="lim-b" value="3"></div>
+                <div id="wrap-lim-c"><label>c</label><input type="number" step="any" id="lim-c" value="-1"></div>
+                <div id="wrap-lim-k"><label>k (x mendekati)</label><input type="number" step="any" id="lim-k" value="2"></div>
+                <div id="wrap-lim-p" class="hidden"><label>p (x² penyebut)</label><input type="number" step="any" id="lim-p" value="4"></div>
+                <div id="wrap-lim-q" class="hidden"><label>q (x penyebut)</label><input type="number" step="any" id="lim-q" value="1"></div>
+                <div id="wrap-lim-r" class="hidden"><label>r (konst. penyebut)</label><input type="number" step="any" id="lim-r" value="5"></div>
+            </div>
+            <button class="btn-primary" onclick="hitungLimit()">Hitung Limit & Grafik</button>
+            <div id="lim-error" class="error-box"></div>
+            <div id="lim-result" class="result-box">
+                <div id="lim-soal" class="math-display"></div>
+                <div id="lim-langkah"></div>
+                <div id="lim-akhir" class="final-answer"></div>
+                <div class="chart-wrap">
+                    <h4 style="margin:0 0 8px 0;">Visualisasi Pendekatan Limit</h4>
+                    <canvas id="chart-limit" height="105"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
 
-        <div id="result-box" class="result-box">
+    <!-- 7. LATIHAN & KUIS -->
+    <section id="page-kuis" class="page">
+        <div class="card">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-                <h3 style="margin:0;">Penyelesaian Langkah demi Langkah</h3>
-                <button type="button" class="btn-secondary" id="toggle-steps-btn" onclick="toggleLangkah()">Sembunyikan Langkah</button>
+                <h2 style="margin:0;">Latihan Soal & Kuis Kalkulus</h2>
+                <button class="btn-secondary" onclick="mulaiKuis()">🔄 Ulangi Kuis</button>
             </div>
-            <div id="soal-tampil" class="math-display"></div>
-            <div id="langkah-container"></div>
-            <div id="hasil-akhir" class="final-answer"></div>
-            <div id="eval-akhir" class="eval-answer hidden"></div>
-            <div id="domain-note" class="domain-note"></div>
+            <p style="color:var(--text-muted); font-size:0.9rem;">Jawab 6 soal campuran (Turunan, Integral, Limit) untuk menguji pemahamanmu.</p>
+            <div id="quiz-box"></div>
+        </div>
+    </section>
 
-            <div class="chart-wrap">
-                <h4 style="margin:0 0 8px 0; font-size:0.95rem;">Grafik Interaktif: f(x) vs f'(x)</h4>
-                <canvas id="grafik-fungsi" height="110"></canvas>
+    <!-- 8. RIWAYAT -->
+    <section id="page-riwayat" class="page">
+        <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+                <h2 style="margin:0;">Database Riwayat Perhitungan</h2>
+                <div class="btn-row">
+                    <select id="filter-riwayat" onchange="muatRiwayat()" style="width:auto;">
+                        <option value="semua">Semua Kategori</option>
+                        <option value="Turunan">Turunan</option>
+                        <option value="Integral">Integral</option>
+                        <option value="Limit">Limit</option>
+                    </select>
+                    <button class="btn-danger" onclick="hapusSemuaRiwayat()">Hapus Semua</button>
+                </div>
+            </div>
+            <div style="overflow-x:auto;">
+                <table>
+                    <thead><tr><th>Waktu</th><th>Kategori</th><th>Soal</th><th>Hasil Akhir</th><th>Status</th></tr></thead>
+                    <tbody id="tbody-riwayat"></tbody>
+                </table>
             </div>
         </div>
-    </div>
+    </section>
 
-    <div class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
-            <h3 style="margin:0;">Riwayat Perhitungan (Tersimpan Otomatis di Browser)</h3>
-            <div style="display:flex; gap:6px;">
-                <button class="btn-secondary" onclick="muatRiwayat()">Segarkan</button>
-                <button class="btn-danger" onclick="hapusSemuaRiwayat()">Hapus Semua</button>
+    <!-- 9. LOGIN, REGISTRASI, & PROFIL -->
+    <section id="page-profil" class="page">
+        <div id="auth-guest-view" class="form-grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));">
+            <div class="card">
+                <h3>Masuk (Login)</h3>
+                <div style="margin-bottom:10px;"><label>Email</label><input type="email" id="login-email" placeholder="nama@email.com"></div>
+                <div style="margin-bottom:14px;"><label>Password</label><input type="password" id="login-pass" placeholder="••••••"></div>
+                <button class="btn-primary" onclick="loginAkun()">Masuk</button>
+                <div id="login-msg" style="margin-top:10px; font-size:0.86rem;"></div>
+            </div>
+            <div class="card">
+                <h3>Daftar Akun Baru (Registrasi)</h3>
+                <div style="margin-bottom:10px;"><label>Nama Lengkap</label><input type="text" id="reg-nama" placeholder="Contoh: Ahmad Basiron"></div>
+                <div style="margin-bottom:10px;"><label>NIM / ID</label><input type="text" id="reg-nim" placeholder="250604046"></div>
+                <div style="margin-bottom:10px;"><label>Email</label><input type="email" id="reg-email" placeholder="nama@email.com"></div>
+                <div style="margin-bottom:14px;"><label>Password</label><input type="password" id="reg-pass" placeholder="Minimal 4 karakter"></div>
+                <button class="btn-primary" onclick="daftarAkun()">Daftar Sekarang</button>
+                <div id="reg-msg" style="margin-top:10px; font-size:0.86rem;"></div>
             </div>
         </div>
-        <div style="overflow-x:auto;">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Waktu</th>
-                        <th>Jenis</th>
-                        <th>Soal Input</th>
-                        <th>Hasil Akhir</th>
-                        <th>Status</th>
-                    </tr>
-                </thead>
-                <tbody id="tbody-riwayat">
-                    <tr><td colspan="5" style="text-align:center; color:var(--text-muted);">Belum ada riwayat perhitungan.</td></tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
 
-    <div class="card">
-        <h3 style="margin-top:0;">Tentang Kami — Kelompok 4</h3>
-        <div class="team-grid">
-            <div class="team-card">
-                <div class="team-avatar">A</div>
-                <div class="team-name">Ahmad Basiron</div>
-                <div class="team-role">NIM: 250604046 · Web Developer</div>
+        <div id="auth-user-view" class="card hidden">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                <h2 style="margin:0;">Profil Pengguna</h2>
+                <button class="btn-danger" onclick="logoutAkun()">Keluar (Logout)</button>
             </div>
-            <div class="team-card">
-                <div class="team-avatar">B</div>
-                <div class="team-name">Anggota 2</div>
-                <div class="team-role">NIM: (Isi NIM) · Materi Aljabar</div>
+            <div class="form-grid" style="margin-top:14px;">
+                <div><label>Nama Lengkap</label><input type="text" id="prof-nama"></div>
+                <div><label>NIM</label><input type="text" id="prof-nim"></div>
+                <div><label>Email</label><input type="email" id="prof-email" disabled></div>
             </div>
-            <div class="team-card">
-                <div class="team-avatar">C</div>
-                <div class="team-name">Anggota 3</div>
-                <div class="team-role">NIM: (Isi NIM) · Materi Trigonometri</div>
-            </div>
-            <div class="team-card">
-                <div class="team-avatar">D</div>
-                <div class="team-name">Anggota 4</div>
-                <div class="team-role">NIM: (Isi NIM) · Pengujian & Dokumentasi</div>
-            </div>
+            <button class="btn-primary" onclick="simpanProfil()">Simpan Perubahan Profil</button>
+            <span id="prof-msg" style="margin-left:10px; font-size:0.86rem; color:#16a34a; font-weight:600;"></span>
         </div>
-    </div>
+    </section>
 </div>
 
 <script>
-// ==================== TEMA GELAP / TERANG ====================
-function terapkanTema(theme) {
-    document.documentElement.setAttribute('data-theme', theme);
-    const btn = document.getElementById('theme-toggle');
-    btn.textContent = theme === 'dark' ? '☀️ Mode Terang' : '🌙 Mode Gelap';
+// ==================== NAVIGASI & TEMA ====================
+function bukaHalaman(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.page === id));
+    document.getElementById('page-' + id).classList.add('active');
+    if (id === 'dashboard') updateDashboard();
+    if (id === 'riwayat') muatRiwayat();
+    if (id === 'profil') renderAuthUI();
+}
+function terapkanTema(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    document.getElementById('theme-toggle').textContent = t === 'dark' ? '☀️ Mode Terang' : '🌙 Mode Gelap';
 }
 function toggleTheme() {
-    const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    localStorage.setItem('kalkulus_theme', cur);
-    terapkanTema(cur);
+    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    localStorage.setItem('k4_theme', next);
+    terapkanTema(next);
 }
-terapkanTema(localStorage.getItem('kalkulus_theme') || 'light');
+terapkanTema(localStorage.getItem('k4_theme') || 'light');
 
-function toggleLangkah() {
-    const cont = document.getElementById('langkah-container');
-    const btn = document.getElementById('toggle-steps-btn');
-    const isHidden = cont.classList.toggle('hidden');
-    btn.textContent = isHidden ? 'Tampilkan Langkah' : 'Sembunyikan Langkah';
+// ==================== HELPER MATH & GRAFIK ====================
+const charts = {};
+function fNum(n) {
+    if (Math.abs(n) < 1e-10) return '0';
+    return Number.isInteger(n) ? n.toString() : parseFloat(n.toFixed(4)).toString();
 }
-
-// ==================== GRAFIK INTERAKTIF (CHART.JS) ====================
-let chartInstance = null;
-function gambarGrafik(fnF, fnFp, xMin = -5, xMax = 5) {
-    const ctx = document.getElementById('grafik-fungsi');
+function renderTex(el, tex, display = true) {
+    if (window.katex) katex.render(tex, el, { displayMode: display, throwOnError: false });
+    else el.textContent = tex;
+}
+function renderSteps(containerId, list) {
+    const cont = document.getElementById(containerId);
+    cont.innerHTML = '';
+    list.forEach((lk, i) => {
+        const div = document.createElement('div');
+        div.className = 'step';
+        div.innerHTML = `<div class="step-title">Langkah ${i+1}: ${lk.judul}</div><div class="math-display"></div><div style="font-size:0.86rem;color:var(--text-muted);">${lk.ket}</div>`;
+        cont.appendChild(div);
+        renderTex(div.querySelector('.math-display'), lk.tex, true);
+    });
+}
+function gambarGrafik(canvasId, datasetsConfig, xMin = -5, xMax = 5) {
+    const ctx = document.getElementById(canvasId);
     if (!ctx || typeof Chart === 'undefined') return;
+    if (charts[canvasId]) charts[canvasId].destroy();
 
-    const labels = [];
-    const dataF = [];
-    const dataFp = [];
-    const steps = 120;
-    const dx = (xMax - xMin) / steps;
+    const labels = [], steps = 100, dx = (xMax - xMin) / steps;
+    for (let i = 0; i <= steps; i++) labels.push((xMin + i * dx).toFixed(2));
 
-    for (let i = 0; i <= steps; i++) {
-        const x = xMin + i * dx;
-        labels.push(x.toFixed(2));
-        const yF = fnF(x);
-        const yFp = fnFp(x);
-        dataF.push(Number.isFinite(yF) && Math.abs(yF) < 50 ? yF : null);
-        dataFp.push(Number.isFinite(yFp) && Math.abs(yFp) < 50 ? yFp : null);
-    }
-
-    if (chartInstance) chartInstance.destroy();
     const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-    const gridColor = isDark ? 'rgba(148,163,184,0.2)' : 'rgba(100,116,139,0.15)';
+    const gridColor = isDark ? 'rgba(148,163,184,0.18)' : 'rgba(100,116,139,0.15)';
     const tickColor = isDark ? '#cbd5e1' : '#475569';
 
-    chartInstance = new Chart(ctx, {
+    const datasets = datasetsConfig.map(ds => ({
+        label: ds.label,
+        data: labels.map(lx => {
+            const y = ds.fn(parseFloat(lx));
+            return (Number.isFinite(y) && Math.abs(y) < 50) ? y : null;
+        }),
+        borderColor: ds.color,
+        backgroundColor: ds.fillColor || 'transparent',
+        fill: !!ds.fill,
+        borderWidth: 2,
+        borderDash: ds.dash || [],
+        pointRadius: 0,
+        tension: 0.2
+    }));
+
+    charts[canvasId] = new Chart(ctx, {
         type: 'line',
-        data: {
-            labels,
-            datasets: [
-                { label: 'f(x)', data: dataF, borderColor: '#2563eb', backgroundColor: 'rgba(37,99,235,0.1)', borderWidth: 2, pointRadius: 0, spanGaps: false, tension: 0.2 },
-                { label: "f'(x)", data: dataFp, borderColor: '#16a34a', backgroundColor: 'rgba(22,163,74,0.1)', borderWidth: 2, borderDash: [5, 4], pointRadius: 0, spanGaps: false, tension: 0.2 }
-            ]
-        },
+        data: { labels, datasets },
         options: {
             responsive: true,
             interaction: { mode: 'index', intersect: false },
             scales: {
-                x: { ticks: { color: tickColor, maxTicksLimit: 11 }, grid: { color: gridColor } },
+                x: { ticks: { color: tickColor, maxTicksLimit: 10 }, grid: { color: gridColor } },
                 y: { ticks: { color: tickColor }, grid: { color: gridColor } }
             },
             plugins: { legend: { labels: { color: tickColor } } }
@@ -412,412 +583,404 @@ function gambarGrafik(fnF, fnFp, xMin = -5, xMax = 5) {
     });
 }
 
-// ==================== UTILITAS FORMAT & PARSER ====================
-function renderMath(el, tex, displayMode = true) {
-    if (window.katex) katex.render(tex, el, { displayMode, throwOnError: false });
-    else el.textContent = tex;
+// ==================== 1. KALKULATOR TURUNAN ====================
+function ubahFormTurunan() {
+    const p = document.getElementById('tur-pola').value;
+    document.getElementById('wrap-tur-c').classList.toggle('hidden', !['poli','kali','bagi'].includes(p));
+    document.getElementById('wrap-tur-d').classList.toggle('hidden', !['poli','kali','bagi'].includes(p));
+    document.getElementById('wrap-tur-n').classList.toggle('hidden', p !== 'rantai');
 }
-function fNum(n) {
-    if (Math.abs(n) < 1e-12) return '0';
-    return Number.isInteger(n) ? n.toString() : parseFloat(n.toFixed(4)).toString();
-}
-function wrapNeg(n) { return n < 0 ? `(${fNum(n)})` : fNum(n); }
-function fmtCoef(val) {
-    if (Math.abs(val - 1) < 1e-12) return '';
-    if (Math.abs(val + 1) < 1e-12) return '-';
-    return fNum(val);
-}
-function formatTerms(terms, plain = false) {
-    const parts = [];
-    terms.forEach(({ coef, exp }) => {
-        if (Math.abs(coef) < 1e-12) return;
-        const absC = Math.abs(coef);
-        const sign = parts.length === 0 ? (coef < 0 ? '-' : '') : (coef > 0 ? ' + ' : ' - ');
-        const coefStr = (absC === 1 && exp !== 0) ? '' : fNum(absC);
-        let varStr = '';
-        if (exp === 1) varStr = 'x';
-        else if (exp !== 0) varStr = plain ? `x^${fNum(exp)}` : `x^{${fNum(exp)}}`;
-        parts.push(`${sign}${coefStr}${varStr}`);
-    });
-    return parts.length ? parts.join('') : '0';
-}
-function formatLinear(a, b, plain = false) { return formatTerms([{ coef: a, exp: 1 }, { coef: b, exp: 0 }], plain); }
-function formatQuad(a, b, c, plain = false) { return formatTerms([{ coef: a, exp: 2 }, { coef: b, exp: 1 }, { coef: c, exp: 0 }], plain); }
+function hitungTurunan() {
+    const p = document.getElementById('tur-pola').value;
+    const a = parseFloat(document.getElementById('tur-a').value) || 0;
+    const b = parseFloat(document.getElementById('tur-b').value) || 0;
+    const c = parseFloat(document.getElementById('tur-c').value) || 0;
+    const d = parseFloat(document.getElementById('tur-d').value) || 0;
+    const n = parseFloat(document.getElementById('tur-n').value) || 0;
+    const errEl = document.getElementById('tur-error');
+    errEl.style.display = 'none';
 
-function parseTitikX(rawStr) {
-    const s = (rawStr || '').trim().toLowerCase().replace(/π/g, 'pi').replace(/\s+/g, '').replace(/,/g, '.');
-    if (s === '') return { empty: true };
-    const piMatch = s.match(/^([+-]?(?:\d+(?:\.\d+)?)?)\*?pi(?:\/([+-]?\d+(?:\.\d+)?))?$/);
-    if (piMatch) {
-        let coef = 1;
-        if (piMatch[1] === '-') coef = -1;
-        else if (piMatch[1] !== '' && piMatch[1] !== '+') coef = parseFloat(piMatch[1]);
-        const den = piMatch[2] !== undefined ? parseFloat(piMatch[2]) : 1;
-        if (den === 0) return { invalid: true, pesan: 'Penyebut pada titik x₀ tidak boleh 0.' };
-        const piRatio = coef / den;
-        return { empty: false, val: piRatio * Math.PI, piRatio, label: rawStr.trim() };
-    }
-    const numMatch = s.match(/^([+-]?(?:\d+(?:\.\d+)?|\.\d+))(?:\/([+-]?(?:\d+(?:\.\d+)?|\.\d+)))?$/);
-    if (numMatch) {
-        const num = parseFloat(numMatch[1]);
-        const den = numMatch[2] !== undefined ? parseFloat(numMatch[2]) : 1;
-        if (den === 0) return { invalid: true, pesan: 'Penyebut pada titik x₀ tidak boleh 0.' };
-        const val = num / den;
-        return { empty: false, val, piRatio: val === 0 ? 0 : null, label: rawStr.trim() };
-    }
-    return { invalid: true, pesan: `Format titik x₀ "${rawStr.trim()}" tidak dikenali.` };
-}
+    let soalTex = '', soalPln = '', hasilTex = '', hasilPln = '', steps = [], fnF, fnFp, range = [-5, 5];
 
-function cekDomainTrig(fnName, uVal, uPiRatio) {
-    if (fnName === 'tan' || fnName === 'sec') {
-        const isUndef = uPiRatio !== null ? Math.abs((uPiRatio - 0.5) - Math.round(uPiRatio - 0.5)) < 1e-9 : Math.abs(Math.cos(uVal)) < 1e-5;
-        if (isUndef) return `Titik tak terdefinisi: fungsi ${fnName}(u) tidak terdefinisi ketika cos(u) = 0.`;
-    } else if (fnName === 'cot' || fnName === 'csc') {
-        const isUndef = uPiRatio !== null ? Math.abs(uPiRatio - Math.round(uPiRatio)) < 1e-9 : Math.abs(Math.sin(uVal)) < 1e-5;
-        if (isUndef) return `Titik tak terdefinisi: fungsi ${fnName}(u) tidak terdefinisi ketika sin(u) = 0.`;
-    }
-    return null;
-}
-
-function evalTrigBaseDeriv(fn, u) {
-    if (fn === 'sin') return Math.cos(u);
-    if (fn === 'cos') return -Math.sin(u);
-    if (fn === 'tan') return 1 / (Math.cos(u) * Math.cos(u));
-    if (fn === 'sec') return (1 / Math.cos(u)) * Math.tan(u);
-    if (fn === 'csc') return -(1 / Math.sin(u)) * (Math.cos(u) / Math.sin(u));
-    if (fn === 'cot') return -1 / (Math.sin(u) * Math.sin(u));
-    return NaN;
-}
-function evalTrigVal(fn, u) {
-    if (fn === 'sin') return Math.sin(u);
-    if (fn === 'cos') return Math.cos(u);
-    if (fn === 'tan') return Math.tan(u);
-    if (fn === 'sec') return 1 / Math.cos(u);
-    if (fn === 'csc') return 1 / Math.sin(u);
-    if (fn === 'cot') return Math.cos(u) / Math.sin(u);
-    return NaN;
-}
-function trigMeta(fn, argTex, argPln) {
-    return {
-        sin: { s: 1, dTex: `\\cos(${argTex})`, dPln: `cos(${argPln})`, rumus: `d/du[sin(u)] = cos(u)` },
-        cos: { s: -1, dTex: `\\sin(${argTex})`, dPln: `sin(${argPln})`, rumus: `d/du[cos(u)] = -sin(u)` },
-        tan: { s: 1, dTex: `\\sec^2(${argTex})`, dPln: `sec^2(${argPln})`, rumus: `d/du[tan(u)] = sec²(u)` }
-    }[fn];
-}
-
-// ==================== UI & TABS ====================
-function gantiTab(tab, btn) {
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    document.getElementById('panel-aljabar').classList.toggle('hidden', tab !== 'aljabar');
-    document.getElementById('panel-trigonometri').classList.toggle('hidden', tab !== 'trigonometri');
-    document.getElementById('error-box').style.display = 'none';
-    document.getElementById('result-box').style.display = 'none';
-    document.getElementById('db-status').textContent = '';
-}
-function setTrigX0(val) { document.getElementById('trig-x0').value = val; }
-
-function ubahFormAljabar() {
-    const pola = document.getElementById('alg-pola').value;
-    const hide = (id, cond) => document.getElementById(id).classList.toggle('hidden', cond);
-    hide('wrap-alg-b', pola === 'suku_pangkat');
-    hide('wrap-alg-c', pola === 'suku_pangkat');
-    hide('wrap-alg-d', pola === 'suku_pangkat' || pola === 'pangkat_rantai');
-    hide('wrap-alg-n', !(pola === 'suku_pangkat' || pola === 'pangkat_rantai'));
-    document.getElementById('lbl-alg-a').textContent = pola === 'poli' ? 'a (x³)' : (pola === 'pangkat_rantai' ? 'a (x²)' : 'a');
-    document.getElementById('lbl-alg-b').textContent = pola === 'poli' ? 'b (x²)' : (pola === 'pangkat_rantai' ? 'b (x)' : 'b');
-    document.getElementById('lbl-alg-c').textContent = pola === 'poli' ? 'c (x)' : (pola === 'pangkat_rantai' ? 'c (konstanta)' : 'c');
-    document.getElementById('lbl-alg-d').textContent = pola === 'poli' ? 'd (konstanta)' : 'd';
-}
-function ubahFormTrig() {
-    const p = document.getElementById('trig-pola').value;
-    const hide = (id, cond) => document.getElementById(id).classList.toggle('hidden', cond);
-    const isDasar = p.startsWith('dasar_'), isKomp = p.startsWith('komp_'), isPyth = p === 'id_pyth', isKali = p === 'gab_kali', isBagi = p === 'gab_bagi';
-    hide('wrap-trig-fn', !(isKali || isBagi));
-    hide('wrap-trig-k', isKali || isBagi);
-    hide('wrap-trig-c2', !isPyth);
-    hide('wrap-trig-p', !(isKali || isBagi));
-    hide('wrap-trig-q', !(isKali || isBagi));
-    hide('wrap-trig-r', !isKali);
-    hide('wrap-trig-a', isDasar);
-    hide('wrap-trig-b', !(isKomp || isKali || isBagi));
-    hide('wrap-trig-c', !isKomp);
-    document.getElementById('lbl-trig-k').textContent = isPyth ? 'c₁ (koef. sin²)' : 'k (pengali)';
-    document.querySelector('#wrap-trig-p label').textContent = isBagi ? 'p (x penyebut)' : 'p (x² aljabar)';
-    document.querySelector('#wrap-trig-q label').textContent = isBagi ? 'q (konst. penyebut)' : 'q (x aljabar)';
-}
-function isiContohAlg(pola, a, b, c, d, n, x0) {
-    document.getElementById('alg-pola').value = pola; ubahFormAljabar();
-    document.getElementById('alg-a').value = a; document.getElementById('alg-b').value = b;
-    document.getElementById('alg-c').value = c; document.getElementById('alg-d').value = d;
-    document.getElementById('alg-n').value = n; document.getElementById('alg-x0').value = x0 || '';
-    hitungAljabar();
-}
-function isiContohTrig(pola, opt) {
-    document.getElementById('trig-pola').value = pola; ubahFormTrig();
-    if (opt.fn !== undefined) document.getElementById('trig-fn').value = opt.fn;
-    if (opt.k !== undefined) document.getElementById('trig-k').value = opt.k;
-    if (opt.c2 !== undefined) document.getElementById('trig-c2').value = opt.c2;
-    if (opt.p !== undefined) document.getElementById('trig-p').value = opt.p;
-    if (opt.q !== undefined) document.getElementById('trig-q').value = opt.q;
-    if (opt.r !== undefined) document.getElementById('trig-r').value = opt.r;
-    if (opt.a !== undefined) document.getElementById('trig-a').value = opt.a;
-    if (opt.b !== undefined) document.getElementById('trig-b').value = opt.b;
-    if (opt.c !== undefined) document.getElementById('trig-c').value = opt.c;
-    document.getElementById('trig-x0').value = opt.x0 || '';
-    hitungTrigonometri();
-}
-function tampilError(pesan) {
-    const err = document.getElementById('error-box');
-    err.textContent = "Validasi / Domain Ditolak: " + pesan;
-    err.style.display = 'block';
-    document.getElementById('result-box').style.display = 'none';
-}
-function tampilHasil(soalTex, langkahList, hasilTex, hasilPlain, domainText, evalText, fnF, fnFp, xRange) {
-    document.getElementById('error-box').style.display = 'none';
-    document.getElementById('result-box').style.display = 'block';
-    document.getElementById('langkah-container').classList.remove('hidden');
-    document.getElementById('toggle-steps-btn').textContent = 'Sembunyikan Langkah';
-    renderMath(document.getElementById('soal-tampil'), soalTex, true);
-
-    const cont = document.getElementById('langkah-container');
-    cont.innerHTML = '';
-    langkahList.forEach((lk, i) => {
-        const div = document.createElement('div'); div.className = 'step';
-        const title = document.createElement('div'); title.className = 'step-title'; title.textContent = `Langkah ${i + 1}: ${lk.judul}`;
-        const mathDiv = document.createElement('div'); mathDiv.className = 'math-display';
-        const desc = document.createElement('div'); desc.style.fontSize = '0.9rem'; desc.style.color = 'var(--text-muted)'; desc.textContent = lk.penjelasan;
-        div.append(title, mathDiv, desc);
-        if (lk.identitas) {
-            const badge = document.createElement('div'); badge.className = 'identity-badge';
-            badge.textContent = `Identitas / Aturan: ${lk.identitas}`; div.appendChild(badge);
-        }
-        cont.appendChild(div);
-        renderMath(mathDiv, lk.tex, true);
-    });
-
-    const akhir = document.getElementById('hasil-akhir'); akhir.innerHTML = '';
-    const lbl = document.createElement('span'); lbl.textContent = 'Hasil akhir: ';
-    const mathSpan = document.createElement('span'); akhir.append(lbl, mathSpan);
-    if (window.katex) renderMath(mathSpan, hasilTex, false); else mathSpan.textContent = hasilPlain;
-
-    const evalEl = document.getElementById('eval-akhir');
-    if (evalText) { evalEl.textContent = evalText; evalEl.classList.remove('hidden'); }
-    else evalEl.classList.add('hidden');
-    document.getElementById('domain-note').textContent = 'Catatan Domain: ' + domainText;
-
-    if (fnF && fnFp) gambarGrafik(fnF, fnFp, xRange[0], xRange[1]);
-}
-
-// ==================== PERHITUNGAN ALJABAR ====================
-function hitungAljabar() {
-    const pola = document.getElementById('alg-pola').value;
-    const a = parseFloat(document.getElementById('alg-a').value), b = parseFloat(document.getElementById('alg-b').value);
-    const c = parseFloat(document.getElementById('alg-c').value), d = parseFloat(document.getElementById('alg-d').value);
-    const n = parseFloat(document.getElementById('alg-n').value);
-    const x0Info = parseTitikX(document.getElementById('alg-x0').value);
-    if (x0Info.invalid) { tampilError(x0Info.pesan); return; }
-
-    let soalTex = '', soalPlain = '', hasilTex = '', hasilPlain = '', domainText = 'Berlaku untuk semua x ∈ ℝ.';
-    let langkah = [], evalText = '', fnF = null, fnFp = null;
-
-    if (pola === 'poli') {
-        const fTex = formatTerms([{coef:a,exp:3},{coef:b,exp:2},{coef:c,exp:1},{coef:d,exp:0}]);
-        const fPln = formatTerms([{coef:a,exp:3},{coef:b,exp:2},{coef:c,exp:1},{coef:d,exp:0}], true);
-        const dTex = formatTerms([{coef:3*a,exp:2},{coef:2*b,exp:1},{coef:c,exp:0}]);
-        const dPln = formatTerms([{coef:3*a,exp:2},{coef:2*b,exp:1},{coef:c,exp:0}], true);
-        soalTex = `f(x) = ${fTex}`; soalPlain = `f(x) = ${fPln}`;
-        hasilTex = `f'(x) = ${dTex}`; hasilPlain = `f'(x) = ${dPln}`;
-        langkah = [{ judul: "Terapkan aturan pangkat pada setiap suku", tex: `f'(x) = ${dTex}`, penjelasan: "Kalikan koefisien dengan pangkat lalu kurangi pangkat sebesar 1.", identitas: "d/dx(kxⁿ) = k·n·xⁿ⁻¹" }];
-        fnF = x => a*x*x*x + b*x*x + c*x + d;
-        fnFp = x => 3*a*x*x + 2*b*x + c;
-        if (!x0Info.empty) evalText = `Evaluasi di x₀ = ${x0Info.label}: f'(${x0Info.label}) = ${fNum(fnFp(x0Info.val))}`;
-    } else if (pola === 'suku_pangkat') {
-        soalTex = `f(x) = ${fmtCoef(a)}x^{${fNum(n)}}`; soalPlain = `f(x) = ${fmtCoef(a)}x^${fNum(n)}`;
-        const k = a * n, m = n - 1;
-        hasilTex = `f'(x) = ${fmtCoef(k)}x^{${fNum(m)}}`; hasilPlain = `f'(x) = ${fmtCoef(k)}x^${fNum(m)}`;
-        langkah = [{ judul: "Terapkan aturan pangkat", tex: `f'(x) = ${wrapNeg(a)}\\cdot ${wrapNeg(n)}x^{${fNum(n)}-1} = ${fmtCoef(k)}x^{${fNum(m)}}`, penjelasan: "Turunkan eksponen ke depan lalu kurangi 1.", identitas: "d/dx(a·xⁿ) = a·n·xⁿ⁻¹" }];
-        fnF = x => a * Math.pow(x, n); fnFp = x => k * Math.pow(x, m);
-        if (!x0Info.empty) evalText = `Evaluasi di x₀ = ${x0Info.label}: f'(${x0Info.label}) = ${fNum(fnFp(x0Info.val))}`;
-    } else if (pola === 'pangkat_rantai') {
-        const uTex = formatQuad(a, b, c), uPln = formatQuad(a, b, c, true);
-        const upTex = formatLinear(2*a, b), upPln = formatLinear(2*a, b, true);
-        soalTex = `f(x) = (${uTex})^{${fNum(n)}}`; soalPlain = `f(x) = (${uPln})^${fNum(n)}`;
-        hasilTex = `f'(x) = ${fmtCoef(n)}(${upTex})(${uTex})^{${fNum(n-1)}}`;
-        hasilPlain = `f'(x) = ${fmtCoef(n)}(${upPln})(${uPln})^${fNum(n-1)}`;
-        langkah = [
-            { judul: "Misalkan fungsi dalam u(x)", tex: `u(x) = ${uTex} \\implies u'(x) = ${upTex}`, penjelasan: "Pisahkan fungsi dalam kurung." },
-            { judul: "Terapkan aturan rantai", tex: hasilTex, penjelasan: "Turunkan pangkat luar lalu kalikan u'(x).", identitas: "d/dx[uⁿ] = n·uⁿ⁻¹·u'" }
+    if (p === 'poli') {
+        soalTex = `f(x) = ${fNum(a)}x^3 + (${fNum(b)})x^2 + (${fNum(c)})x + (${fNum(d)})`;
+        soalPln = `f(x) = ${fNum(a)}x^3 + ${fNum(b)}x^2 + ${fNum(c)}x + ${fNum(d)}`;
+        hasilTex = `f'(x) = ${fNum(3*a)}x^2 + (${fNum(2*b)})x + (${fNum(c)})`;
+        hasilPln = `f'(x) = ${fNum(3*a)}x^2 + ${fNum(2*b)}x + ${fNum(c)}`;
+        steps = [
+            { judul: "Terapkan aturan pangkat d/dx(kxⁿ) = k·n·xⁿ⁻¹", tex: `f'(x) = ${fNum(a)}\\cdot 3x^2 + ${fNum(b)}\\cdot 2x + ${fNum(c)} + 0`, ket: "Turunkan setiap suku secara terpisah." },
+            { judul: "Sederhanakan koefisien", tex: hasilTex, ket: "Gabungkan hasil perkalian koefisien." }
         ];
-        fnF = x => Math.pow(a*x*x + b*x + c, n); fnFp = x => n * Math.pow(a*x*x + b*x + c, n-1) * (2*a*x + b);
-        if (!x0Info.empty) evalText = `Evaluasi di x₀ = ${x0Info.label}: f'(${x0Info.label}) = ${fNum(fnFp(x0Info.val))}`;
-    } else if (pola === 'perkalian') {
-        const uTex = formatLinear(a, b), vTex = formatLinear(c, d);
-        soalTex = `f(x) = (${uTex})(${vTex})`; soalPlain = `f(x) = (${formatLinear(a,b,true)})(${formatLinear(c,d,true)})`;
-        const rTex = formatTerms([{coef:2*a*c,exp:1},{coef:a*d+b*c,exp:0}]);
-        hasilTex = `f'(x) = ${rTex}`; hasilPlain = `f'(x) = ${formatTerms([{coef:2*a*c,exp:1},{coef:a*d+b*c,exp:0}], true)}`;
-        langkah = [{ judul: "Aturan hasil kali", tex: `f'(x) = ${wrapNeg(a)}(${vTex}) + (${uTex})(${fNum(c)}) = ${rTex}`, penjelasan: "Gunakan (u·v)' = u'v + uv'.", identitas: "(u·v)' = u'v + uv'" }];
-        fnF = x => (a*x + b)*(c*x + d); fnFp = x => 2*a*c*x + a*d + b*c;
-        if (!x0Info.empty) evalText = `Evaluasi di x₀ = ${x0Info.label}: f'(${x0Info.label}) = ${fNum(fnFp(x0Info.val))}`;
-    } else if (pola === 'pembagian') {
-        const uTex = formatLinear(a, b), vTex = formatLinear(c, d), vPln = formatLinear(c, d, true);
-        if (c === 0 && d === 0) { tampilError("Penyebut tidak boleh 0."); simpanRiwayatLokal('aljabar', 'Penyebut 0', 'Tidak terdefinisi', 'Ditolak'); return; }
-        domainText = c !== 0 ? `Berlaku untuk ${vPln} ≠ 0 (x ≠ ${fNum(-d/c)}).` : domainText;
-        if (!x0Info.empty && Math.abs(c*x0Info.val + d) < 1e-12) {
-            tampilError(`Di x₀ = ${x0Info.label}, penyebut bernilai 0.`);
-            simpanRiwayatLokal('aljabar', `(${formatLinear(a,b,true)})/(${vPln}) di x=${x0Info.label}`, 'Tidak terdefinisi', 'Ditolak'); return;
-        }
+        fnF = x => a*x**3 + b*x**2 + c*x + d; fnFp = x => 3*a*x**2 + 2*b*x + c;
+    } else if (p === 'rantai') {
+        soalTex = `f(x) = (${fNum(a)}x + ${fNum(b)})^{${fNum(n)}}`; soalPln = `(${fNum(a)}x+${fNum(b)})^${fNum(n)}`;
+        hasilTex = `f'(x) = ${fNum(n*a)}(${fNum(a)}x + ${fNum(b)})^{${fNum(n-1)}}`; hasilPln = `${fNum(n*a)}(${fNum(a)}x+${fNum(b)})^${fNum(n-1)}`;
+        steps = [
+            { judul: "Misalkan fungsi dalam u(x)", tex: `u = ${fNum(a)}x + ${fNum(b)} \\implies u' = ${fNum(a)}`, ket: "Cari turunan dari bagian dalam kurung." },
+            { judul: "Terapkan aturan rantai n·uⁿ⁻¹·u'", tex: hasilTex, ket: "Kalikan eksponen dengan u'(x)." }
+        ];
+        fnF = x => Math.pow(a*x + b, n); fnFp = x => n * a * Math.pow(a*x + b, n - 1);
+    } else if (p === 'kali') {
+        soalTex = `f(x) = (${fNum(a)}x + ${fNum(b)})(${fNum(c)}x + ${fNum(d)})`; soalPln = `(${fNum(a)}x+${fNum(b)})(${fNum(c)}x+${fNum(d)})`;
+        hasilTex = `f'(x) = ${fNum(2*a*c)}x + (${fNum(a*d + b*c)})`; hasilPln = `${fNum(2*a*c)}x + ${fNum(a*d+b*c)}`;
+        steps = [
+            { judul: "Gunakan aturan hasil kali (uv)' = u'v + uv'", tex: `f'(x) = ${fNum(a)}(${fNum(c)}x+${fNum(d)}) + (${fNum(a)}x+${fNum(b)})(${fNum(c)})`, ket: "u' = a dan v' = c." },
+            { judul: "Jabarkan & kumpulkan suku sejenis", tex: hasilTex, ket: "Hasil akhir setelah disederhanakan." }
+        ];
+        fnF = x => (a*x+b)*(c*x+d); fnFp = x => 2*a*c*x + a*d + b*c;
+    } else if (p === 'bagi') {
+        if (c === 0 && d === 0) { errEl.textContent = "Penyebut tidak boleh 0."; errEl.style.display = 'block'; return; }
         const num = a*d - b*c;
-        soalTex = `f(x) = \\frac{${uTex}}{${vTex}}`; soalPlain = `f(x) = (${formatLinear(a,b,true)})/(${vPln})`;
-        hasilTex = `f'(x) = \\frac{${fNum(num)}}{(${vTex})^2}`; hasilPlain = `f'(x) = ${fNum(num)}/(${vPln})^2`;
-        langkah = [{ judul: "Aturan hasil bagi", tex: hasilTex, penjelasan: "Gunakan (u/v)' = (u'v - uv')/v².", identitas: "(u/v)' = (u'v − uv')/v²" }];
-        fnF = x => (a*x + b)/(c*x + d); fnFp = x => num / Math.pow(c*x + d, 2);
-        if (!x0Info.empty) evalText = `Evaluasi di x₀ = ${x0Info.label}: f'(${x0Info.label}) = ${fNum(fnFp(x0Info.val))}`;
+        soalTex = `f(x) = \\frac{${fNum(a)}x + ${fNum(b)}}{${fNum(c)}x + ${fNum(d)}}`; soalPln = `(${fNum(a)}x+${fNum(b)})/(${fNum(c)}x+${fNum(d)})`;
+        hasilTex = `f'(x) = \\frac{${fNum(num)}}{(${fNum(c)}x + ${fNum(d)})^2}`; hasilPln = `${fNum(num)}/(${fNum(c)}x+${fNum(d)})^2`;
+        steps = [
+            { judul: "Aturan hasil bagi (u'v - uv') / v²", tex: `f'(x) = \\frac{${fNum(a)}(${fNum(c)}x+${fNum(d)}) - (${fNum(a)}x+${fNum(b)})(${fNum(c)})}{(${fNum(c)}x+${fNum(d)})^2}`, ket: "Syarat penyebut cx + d ≠ 0." },
+            { judul: "Sederhanakan pembilang", tex: hasilTex, ket: "Suku variabel x pada pembilang saling meniadakan." }
+        ];
+        fnF = x => (a*x+b)/(c*x+d); fnFp = x => num / Math.pow(c*x+d, 2);
+    } else if (p === 't_sin') {
+        soalTex = `f(x) = ${fNum(a)}\\sin(${fNum(b)}x)`; soalPln = `${fNum(a)}sin(${fNum(b)}x)`;
+        hasilTex = `f'(x) = ${fNum(a*b)}\\cos(${fNum(b)}x)`; hasilPln = `${fNum(a*b)}cos(${fNum(b)}x)`;
+        steps = [{ judul: "Aturan rantai sinus", tex: `f'(x) = ${fNum(a)}\\cdot \\cos(${fNum(b)}x)\\cdot ${fNum(b)} = ${fNum(a*b)}\\cos(${fNum(b)}x)`, ket: "d/dx[sin(u)] = cos(u)·u'." }];
+        fnF = x => a*Math.sin(b*x); fnFp = x => a*b*Math.cos(b*x); range = [-6.28, 6.28];
+    } else if (p === 't_cos') {
+        soalTex = `f(x) = ${fNum(a)}\\cos(${fNum(b)}x)`; soalPln = `${fNum(a)}cos(${fNum(b)}x)`;
+        hasilTex = `f'(x) = ${fNum(-a*b)}\\sin(${fNum(b)}x)`; hasilPln = `${fNum(-a*b)}sin(${fNum(b)}x)`;
+        steps = [{ judul: "Aturan rantai kosinus", tex: `f'(x) = ${fNum(a)}\\cdot (-\\sin(${fNum(b)}x))\\cdot ${fNum(b)} = ${fNum(-a*b)}\\sin(${fNum(b)}x)`, ket: "d/dx[cos(u)] = -sin(u)·u'." }];
+        fnF = x => a*Math.cos(b*x); fnFp = x => -a*b*Math.sin(b*x); range = [-6.28, 6.28];
+    } else if (p === 't_tan') {
+        soalTex = `f(x) = ${fNum(a)}\\tan(${fNum(b)}x)`; soalPln = `${fNum(a)}tan(${fNum(b)}x)`;
+        hasilTex = `f'(x) = ${fNum(a*b)}\\sec^2(${fNum(b)}x)`; hasilPln = `${fNum(a*b)}sec^2(${fNum(b)}x)`;
+        steps = [{ judul: "Aturan rantai tangen", tex: `f'(x) = ${fNum(a)}\\cdot \\sec^2(${fNum(b)}x)\\cdot ${fNum(b)} = ${fNum(a*b)}\\sec^2(${fNum(b)}x)`, ket: "d/dx[tan(u)] = sec²(u)·u'." }];
+        fnF = x => a*Math.tan(b*x); fnFp = x => a*b/(Math.cos(b*x)**2); range = [-3.14, 3.14];
+    } else if (p === 't_sq') {
+        soalTex = `f(x) = ${fNum(a)}\\sin^2(${fNum(b)}x)`; soalPln = `${fNum(a)}sin^2(${fNum(b)}x)`;
+        hasilTex = `f'(x) = ${fNum(a*b)}\\sin(${fNum(2*b)}x)`; hasilPln = `${fNum(a*b)}sin(${fNum(2*b)}x)`;
+        steps = [
+            { judul: "Aturan rantai berlapis", tex: `f'(x) = ${fNum(2*a*b)}\\sin(${fNum(b)}x)\\cos(${fNum(b)}x)`, ket: "Turunkan pangkat 2, lalu sin, lalu bx." },
+            { judul: "Identitas sudut ganda sin(2u) = 2sin(u)cos(u)", tex: hasilTex, ket: "Sederhanakan ke bentuk sudut ganda." }
+        ];
+        fnF = x => a*(Math.sin(b*x)**2); fnFp = x => a*b*Math.sin(2*b*x); range = [-6.28, 6.28];
     }
 
-    tampilHasil(soalTex, langkah, hasilTex, hasilPlain, domainText, evalText, fnF, fnFp, [-5, 5]);
-    simpanRiwayatLokal('aljabar', x0Info.empty ? soalPlain : `${soalPlain} [x0=${x0Info.label}]`, hasilPlain, 'Valid');
+    document.getElementById('tur-result').style.display = 'block';
+    renderTex(document.getElementById('tur-soal'), soalTex, true);
+    renderSteps('tur-langkah', steps);
+    renderTex(document.getElementById('tur-akhir'), hasilTex, false);
+    gambarGrafik('chart-turunan', [
+        { label: 'f(x)', fn: fnF, color: '#2563eb' },
+        { label: "f'(x)", fn: fnFp, color: '#16a34a', dash: [5,4] }
+    ], range[0], range[1]);
+    simpanRiwayat('Turunan', soalPln, hasilPln, 'Valid');
 }
 
-// ==================== PERHITUNGAN TRIGONOMETRI ====================
-function hitungTrigonometri() {
-    const pola = document.getElementById('trig-pola').value;
-    const fn = document.getElementById('trig-fn').value;
-    const k = parseFloat(document.getElementById('trig-k').value), c2 = parseFloat(document.getElementById('trig-c2').value);
-    const p = parseFloat(document.getElementById('trig-p').value), q = parseFloat(document.getElementById('trig-q').value), r = parseFloat(document.getElementById('trig-r').value);
-    const a = parseFloat(document.getElementById('trig-a').value), b = parseFloat(document.getElementById('trig-b').value), c = parseFloat(document.getElementById('trig-c').value);
-    const x0Info = parseTitikX(document.getElementById('trig-x0').value);
-    if (x0Info.invalid) { tampilError(x0Info.pesan); return; }
+// ==================== 2. KALKULATOR INTEGRAL ====================
+function ubahFormIntegral() {
+    const p = document.getElementById('int-pola').value;
+    const j = document.getElementById('int-jenis').value;
+    document.getElementById('wrap-int-b').classList.toggle('hidden', p === 'pangkat');
+    document.getElementById('wrap-int-c').classList.toggle('hidden', p !== 'poli');
+    document.getElementById('wrap-int-n').classList.toggle('hidden', p !== 'pangkat');
+    document.getElementById('wrap-int-x1').classList.toggle('hidden', j !== 'tentu');
+    document.getElementById('wrap-int-x2').classList.toggle('hidden', j !== 'tentu');
+}
+function hitungIntegral() {
+    const p = document.getElementById('int-pola').value;
+    const j = document.getElementById('int-jenis').value;
+    const a = parseFloat(document.getElementById('int-a').value) || 0;
+    const b = parseFloat(document.getElementById('int-b').value) || 0;
+    const c = parseFloat(document.getElementById('int-c').value) || 0;
+    const n = parseFloat(document.getElementById('int-n').value) || 0;
+    const x1 = parseFloat(document.getElementById('int-x1').value) || 0;
+    const x2 = parseFloat(document.getElementById('int-x2').value) || 0;
+    const errEl = document.getElementById('int-error');
+    errEl.style.display = 'none';
 
-    let soalTex = '', soalPlain = '', hasilTex = '', hasilPlain = '', domainText = 'Berlaku untuk semua x ∈ ℝ.';
-    let langkah = [], evalText = '', fnF = null, fnFp = null;
+    if (p === 'pangkat' && n === -1) { errEl.textContent = "Untuk n = -1, hasil integralnya adalah a·ln|x| + C (gunakan n ≠ -1 pada mode pangkat)."; errEl.style.display = 'block'; return; }
+    if ((p === 'sin' || p === 'cos') && b === 0) { errEl.textContent = "Nilai b tidak boleh 0 untuk integral trigonometri."; errEl.style.display = 'block'; return; }
 
-    if (pola.startsWith('dasar_')) {
-        const f = pola.replace('dasar_', '');
-        soalTex = `f(x) = ${fmtCoef(k)}\\${f}(x)`; soalPlain = `f(x) = ${fmtCoef(k)}${f}(x)`;
-        if (f === 'tan' || f === 'sec') domainText = `Tidak terdefinisi saat cos(x) = 0 (x = π/2 + kπ).`;
-        else if (f === 'cot' || f === 'csc') domainText = `Tidak terdefinisi saat sin(x) = 0 (x = kπ).`;
-        if (!x0Info.empty) {
-            const msg = cekDomainTrig(f, x0Info.val, x0Info.piRatio);
-            if (msg) { tampilError(msg); simpanRiwayatLokal('trigonometri', `${soalPlain} di x=${x0Info.label}`, 'Tidak terdefinisi', 'Ditolak'); return; }
-        }
-        const map = {
-            sin: [`${fmtCoef(k)}\\cos(x)`, `${fmtCoef(k)}cos(x)`],
-            cos: [`${fmtCoef(-k)}\\sin(x)`, `${fmtCoef(-k)}sin(x)`],
-            tan: [`${fmtCoef(k)}\\sec^2(x)`, `${fmtCoef(k)}sec^2(x)`],
-            sec: [`${fmtCoef(k)}\\sec(x)\\tan(x)`, `${fmtCoef(k)}sec(x)tan(x)`],
-            csc: [`${fmtCoef(-k)}\\csc(x)\\cot(x)`, `${fmtCoef(-k)}csc(x)cot(x)`],
-            cot: [`${fmtCoef(-k)}\\csc^2(x)`, `${fmtCoef(-k)}csc^2(x)`]
-        };
-        hasilTex = `f'(x) = ${map[f][0]}`; hasilPlain = `f'(x) = ${map[f][1]}`;
-        langkah = [{ judul: `Turunan dasar ${f}(x)`, tex: hasilTex, penjelasan: `Gunakan aturan turunan trigonometri dasar untuk ${f}(x).` }];
-        fnF = x => k * evalTrigVal(f, x); fnFp = x => k * evalTrigBaseDeriv(f, x);
-        if (!x0Info.empty) evalText = `Evaluasi di x₀ = ${x0Info.label}: f'(${x0Info.label}) = ${fNum(fnFp(x0Info.val))}`;
-    } else if (pola.startsWith('komp_')) {
-        const f = pola.replace('komp_', '');
-        const uTex = formatQuad(a, b, c), uPln = formatQuad(a, b, c, true), upTex = formatLinear(2*a, b);
-        const meta = trigMeta(f, uTex, uPln);
-        soalTex = `f(x) = ${fmtCoef(k)}\\${f}(${uTex})`; soalPlain = `f(x) = ${fmtCoef(k)}${f}(${uPln})`;
-        hasilTex = `f'(x) = ${fmtCoef(meta.s*k)}(${upTex})${meta.dTex}`; hasilPlain = `f'(x) = ${fmtCoef(meta.s*k)}(${formatLinear(2*a,b,true)})${meta.dPln}`;
-        langkah = [{ judul: "Aturan rantai trigonometri", tex: hasilTex, penjelasan: `Misalkan u = ${uPln}, lalu kalikan turunan luar dengan u'.`, identitas: meta.rumus }];
-        fnF = x => k * evalTrigVal(f, a*x*x + b*x + c); fnFp = x => k * evalTrigBaseDeriv(f, a*x*x + b*x + c) * (2*a*x + b);
-        if (!x0Info.empty) evalText = `Evaluasi di x₀ = ${x0Info.label}: f'(${x0Info.label}) = ${fNum(fnFp(x0Info.val))}`;
-    } else if (pola === 'sq_sin' || pola === 'sq_cos') {
-        const sgn = pola === 'sq_sin' ? 1 : -1;
-        const koef2 = sgn * k * a;
-        soalTex = `f(x) = ${fmtCoef(k)}\\${pola === 'sq_sin' ? 'sin' : 'cos'}^2(${formatLinear(a,0)})`;
-        soalPlain = `f(x) = ${fmtCoef(k)}${pola === 'sq_sin' ? 'sin' : 'cos'}^2(${formatLinear(a,0,true)})`;
-        hasilTex = `f'(x) = ${fmtCoef(koef2)}\\sin(${formatLinear(2*a,0)})`;
-        hasilPlain = `f'(x) = ${fmtCoef(koef2)}sin(${formatLinear(2*a,0,true)})`;
-        langkah = [{ judul: "Aturan rantai & sudut ganda", tex: hasilTex, penjelasan: "Gunakan sin(2u) = 2sin(u)cos(u) untuk menyederhanakan.", identitas: "sin(2u) = 2sin(u)cos(u)" }];
-        fnF = x => k * Math.pow(pola === 'sq_sin' ? Math.sin(a*x) : Math.cos(a*x), 2);
-        fnFp = x => koef2 * Math.sin(2*a*x);
-        if (!x0Info.empty) evalText = `Evaluasi di x₀ = ${x0Info.label}: f'(${x0Info.label}) = ${fNum(fnFp(x0Info.val))}`;
-    } else if (pola === 'id_pyth') {
-        const koef2 = a * (k - c2);
-        soalTex = `f(x) = ${fmtCoef(k)}\\sin^2(${formatLinear(a,0)}) + ${fmtCoef(c2)}\\cos^2(${formatLinear(a,0)})`;
-        soalPlain = `f(x) = ${fmtCoef(k)}sin^2(${formatLinear(a,0,true)}) + ${fmtCoef(c2)}cos^2(${formatLinear(a,0,true)})`;
-        hasilTex = `f'(x) = ${fmtCoef(koef2)}\\sin(${formatLinear(2*a,0)})`;
-        hasilPlain = `f'(x) = ${fmtCoef(koef2)}sin(${formatLinear(2*a,0,true)})`;
-        langkah = [{ judul: "Identitas Pythagoras", tex: hasilTex, penjelasan: "Sederhanakan dengan sin²(u) + cos²(u) = 1.", identitas: "sin²(u) + cos²(u) = 1" }];
-        fnF = x => k*Math.pow(Math.sin(a*x),2) + c2*Math.pow(Math.cos(a*x),2);
-        fnFp = x => koef2 * Math.sin(2*a*x);
-        if (!x0Info.empty) evalText = `Evaluasi di x₀ = ${x0Info.label}: f'(${x0Info.label}) = ${fNum(fnFp(x0Info.val))}`;
-    } else if (pola === 'id_tan') {
-        soalTex = `f(x) = \\frac{${fmtCoef(k)}\\sin(${formatLinear(a,0)})}{\\cos(${formatLinear(a,0)})}`;
-        soalPlain = `f(x) = ${fmtCoef(k)}sin(${formatLinear(a,0,true)})/cos(${formatLinear(a,0,true)})`;
-        hasilTex = `f'(x) = ${fmtCoef(k*a)}\\sec^2(${formatLinear(a,0)})`;
-        hasilPlain = `f'(x) = ${fmtCoef(k*a)}sec^2(${formatLinear(a,0,true)})`;
-        langkah = [{ judul: "Ubah ke tan & turunkan", tex: hasilTex, penjelasan: "Gunakan tan(u) = sin(u)/cos(u).", identitas: "tan(u) = sin(u)/cos(u)" }];
-        fnF = x => k * Math.tan(a*x); fnFp = x => k * a / Math.pow(Math.cos(a*x), 2);
-        if (!x0Info.empty) evalText = `Evaluasi di x₀ = ${x0Info.label}: f'(${x0Info.label}) = ${fNum(fnFp(x0Info.val))}`;
-    } else if (pola === 'gab_kali') {
-        const uTex = formatQuad(p,q,r), upTex = formatLinear(2*p,q), argTex = formatLinear(a,b), meta = trigMeta(fn, argTex, formatLinear(a,b,true));
-        soalTex = `f(x) = (${uTex})\\${fn}(${argTex})`; soalPlain = `f(x) = (${formatQuad(p,q,r,true)})*${fn}(${formatLinear(a,b,true)})`;
-        hasilTex = `f'(x) = (${upTex})\\${fn}(${argTex}) + (${uTex})(${fmtCoef(meta.s*a)}${meta.dTex})`;
-        hasilPlain = `f'(x) = (${formatLinear(2*p,q,true)})${fn}(${formatLinear(a,b,true)}) + (${formatQuad(p,q,r,true)})(${fmtCoef(meta.s*a)}${meta.dPln})`;
-        langkah = [{ judul: "Aturan hasil kali gabungan", tex: hasilTex, penjelasan: "Gunakan (u·v)' = u'v + uv'.", identitas: "(u·v)' = u'v + uv'" }];
-        fnF = x => (p*x*x + q*x + r) * evalTrigVal(fn, a*x + b);
-        fnFp = x => (2*p*x + q)*evalTrigVal(fn, a*x + b) + (p*x*x + q*x + r)*evalTrigBaseDeriv(fn, a*x + b)*a;
-        if (!x0Info.empty) evalText = `Evaluasi di x₀ = ${x0Info.label}: f'(${x0Info.label}) = ${fNum(fnFp(x0Info.val))}`;
-    } else if (pola === 'gab_bagi') {
-        const vTex = formatLinear(p,q), argTex = formatLinear(a,b), meta = trigMeta(fn, argTex, formatLinear(a,b,true));
-        soalTex = `f(x) = \\frac{\\${fn}(${argTex})}{${vTex}}`; soalPlain = `f(x) = ${fn}(${formatLinear(a,b,true)})/(${formatLinear(p,q,true)})`;
-        hasilTex = `f'(x) = \\frac{${fmtCoef(meta.s*a)}(${vTex})${meta.dTex} - ${wrapNeg(p)}\\${fn}(${argTex})}{(${vTex})^2}`;
-        hasilPlain = `f'(x) = (${fmtCoef(meta.s*a)}(${formatLinear(p,q,true)})${meta.dPln} - ${wrapNeg(p)}${fn}(${formatLinear(a,b,true)}))/(${formatLinear(p,q,true)})^2`;
-        langkah = [{ judul: "Aturan hasil bagi gabungan", tex: hasilTex, penjelasan: "Gunakan (u/v)' = (u'v - uv')/v².", identitas: "(u/v)' = (u'v − uv')/v²" }];
-        fnF = x => evalTrigVal(fn, a*x + b) / (p*x + q);
-        fnFp = x => (evalTrigBaseDeriv(fn, a*x + b)*a*(p*x + q) - evalTrigVal(fn, a*x + b)*p) / Math.pow(p*x + q, 2);
-        if (!x0Info.empty) evalText = `Evaluasi di x₀ = ${x0Info.label}: f'(${x0Info.label}) = ${fNum(fnFp(x0Info.val))}`;
+    let soalTex = '', soalPln = '', antiTex = '', antiPln = '', fnF, fnF_anti, steps = [];
+
+    if (p === 'poli') {
+        soalTex = `\\int${j==='tentu'?`_{${fNum(x1)}}^{${fNum(x2)}}`:''} (${fNum(a)}x^2 + ${fNum(b)}x + ${fNum(c)})\\,dx`;
+        soalPln = `∫(${fNum(a)}x^2 + ${fNum(b)}x + ${fNum(c)}) dx`;
+        antiTex = `${fNum(a/3)}x^3 + ${fNum(b/2)}x^2 + ${fNum(c)}x`;
+        antiPln = `${fNum(a/3)}x^3 + ${fNum(b/2)}x^2 + ${fNum(c)}x`;
+        fnF = x => a*x*x + b*x + c;
+        fnF_anti = x => (a/3)*x**3 + (b/2)*x**2 + c*x;
+        steps.push({ judul: "Integralkan tiap suku dengan ∫kxⁿ dx = (k/(n+1))xⁿ⁺¹", tex: `F(x) = \\frac{${fNum(a)}}{3}x^3 + \\frac{${fNum(b)}}{2}x^2 + ${fNum(c)}x`, ket: "Tambahkan 1 pada setiap pangkat lalu bagi koefisiennya." });
+    } else if (p === 'pangkat') {
+        soalTex = `\\int${j==='tentu'?`_{${fNum(x1)}}^{${fNum(x2)}}`:''} ${fNum(a)}x^{${fNum(n)}}\\,dx`;
+        soalPln = `∫${fNum(a)}x^${fNum(n)} dx`;
+        antiTex = `${fNum(a/(n+1))}x^{${fNum(n+1)}}`; antiPln = `${fNum(a/(n+1))}x^${fNum(n+1)}`;
+        fnF = x => a*Math.pow(x, n); fnF_anti = x => (a/(n+1))*Math.pow(x, n+1);
+        steps.push({ judul: "Gunakan aturan pangkat integral", tex: `F(x) = \\frac{${fNum(a)}}{${fNum(n+1)}}x^{${fNum(n+1)}}`, ket: "Syarat n ≠ -1." });
+    } else if (p === 'sin') {
+        soalTex = `\\int${j==='tentu'?`_{${fNum(x1)}}^{${fNum(x2)}}`:''} ${fNum(a)}\\sin(${fNum(b)}x)\\,dx`;
+        soalPln = `∫${fNum(a)}sin(${fNum(b)}x) dx`;
+        antiTex = `${fNum(-a/b)}\\cos(${fNum(b)}x)`; antiPln = `${fNum(-a/b)}cos(${fNum(b)}x)`;
+        fnF = x => a*Math.sin(b*x); fnF_anti = x => (-a/b)*Math.cos(b*x);
+        steps.push({ judul: "Integral fungsi sinus", tex: `F(x) = -\\frac{${fNum(a)}}{${fNum(b)}}\\cos(${fNum(b)}x)`, ket: "∫sin(bx) dx = -(1/b)cos(bx)." });
+    } else if (p === 'cos') {
+        soalTex = `\\int${j==='tentu'?`_{${fNum(x1)}}^{${fNum(x2)}}`:''} ${fNum(a)}\\cos(${fNum(b)}x)\\,dx`;
+        soalPln = `∫${fNum(a)}cos(${fNum(b)}x) dx`;
+        antiTex = `${fNum(a/b)}\\sin(${fNum(b)}x)`; antiPln = `${fNum(a/b)}sin(${fNum(b)}x)`;
+        fnF = x => a*Math.cos(b*x); fnF_anti = x => (a/b)*Math.sin(b*x);
+        steps.push({ judul: "Integral fungsi kosinus", tex: `F(x) = \\frac{${fNum(a)}}{${fNum(b)}}\\sin(${fNum(b)}x)`, ket: "∫cos(bx) dx = (1/b)sin(bx)." });
     }
 
-    tampilHasil(soalTex, langkah, hasilTex, hasilPlain, domainText, evalText, fnF, fnFp, [-6.28, 6.28]);
-    simpanRiwayatLokal('trigonometri', x0Info.empty ? soalPlain : `${soalPlain} [x0=${x0Info.label}]`, hasilPlain, 'Valid');
+    let hasilTex = '', hasilPln = '';
+    if (j === 'taktentu') {
+        hasilTex = `= ${antiTex} + C`; hasilPln = `${antiPln} + C`;
+    } else {
+        const val = fnF_anti(x2) - fnF_anti(x1);
+        steps.push({ judul: "Substitusikan batas atas & bawah F(x₂) - F(x₁)", tex: `F(${fNum(x2)}) - F(${fNum(x1)}) = ${fNum(fnF_anti(x2))} - (${fNum(fnF_anti(x1))}) = ${fNum(val)}`, ket: "Teorema Dasar Kalkulus." });
+        hasilTex = `= ${fNum(val)}`; hasilPln = `${fNum(val)} [batas ${fNum(x1)}..${fNum(x2)}]`;
+    }
+
+    document.getElementById('int-result').style.display = 'block';
+    renderTex(document.getElementById('int-soal'), soalTex, true);
+    renderSteps('int-langkah', steps);
+    renderTex(document.getElementById('int-akhir'), hasilTex, false);
+    const rMin = j === 'tentu' ? Math.min(x1, x2) - 2 : -5;
+    const rMax = j === 'tentu' ? Math.max(x1, x2) + 2 : 5;
+    gambarGrafik('chart-integral', [
+        { label: 'f(x) (Area Kurva)', fn: fnF, color: '#7c3aed', fill: true, fillColor: 'rgba(124, 58, 237, 0.16)' }
+    ], rMin, rMax);
+    simpanRiwayat('Integral', soalPln, hasilPln, 'Valid');
 }
 
-// ==================== RIWAYAT LOCALSTORAGE ====================
-const STORAGE_KEY = 'kelompok4_riwayat_turunan';
+// ==================== 3. KALKULATOR LIMIT ====================
+function ubahFormLimit() {
+    const p = document.getElementById('lim-pola').value;
+    document.getElementById('wrap-lim-b').classList.toggle('hidden', p === 'faktor');
+    document.getElementById('wrap-lim-c').classList.toggle('hidden', !['subst','inf'].includes(p));
+    document.getElementById('wrap-lim-k').classList.toggle('hidden', p !== 'subst');
+    document.getElementById('wrap-lim-p').classList.toggle('hidden', p !== 'inf');
+    document.getElementById('wrap-lim-q').classList.toggle('hidden', p !== 'inf');
+    document.getElementById('wrap-lim-r').classList.toggle('hidden', p !== 'inf');
+}
+function hitungLimit() {
+    const p = document.getElementById('lim-pola').value;
+    const a = parseFloat(document.getElementById('lim-a').value) || 0;
+    const b = parseFloat(document.getElementById('lim-b').value) || 0;
+    const c = parseFloat(document.getElementById('lim-c').value) || 0;
+    const k = parseFloat(document.getElementById('lim-k').value) || 0;
+    const pv = parseFloat(document.getElementById('lim-p').value) || 0;
+    const qv = parseFloat(document.getElementById('lim-q').value) || 0;
+    const rv = parseFloat(document.getElementById('lim-r').value) || 0;
+    const errEl = document.getElementById('lim-error');
+    errEl.style.display = 'none';
 
-function simpanRiwayatLokal(jenis_turunan, soal_input, hasil_akhir, status_validasi) {
-    const statusEl = document.getElementById('db-status');
-    const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-    const now = new Date().toLocaleString('id-ID', { dateStyle: 'short', timeStyle: 'short' });
-    data.unshift({ waktu_hitung: now, jenis_turunan, soal_input: soal_input.slice(0, 250), hasil_akhir: hasil_akhir.slice(0, 250), status_validasi });
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(data.slice(0, 30)));
-    statusEl.style.color = '#16a34a';
-    statusEl.textContent = '✓ Tersimpan otomatis di riwayat browser.';
-    muatRiwayat();
+    let soalTex = '', soalPln = '', hasilTex = '', hasilPln = '', steps = [], fnF, range = [-5, 5];
+
+    if (p === 'subst') {
+        const val = a*k*k + b*k + c;
+        soalTex = `\\lim_{x \\to ${fNum(k)}} (${fNum(a)}x^2 + ${fNum(b)}x + ${fNum(c)})`;
+        soalPln = `lim(x->${fNum(k)}) ${fNum(a)}x^2+${fNum(b)}x+${fNum(c)}`;
+        hasilTex = `= ${fNum(val)}`; hasilPln = `${fNum(val)}`;
+        steps = [{ judul: "Substitusi langsung x = k", tex: `${fNum(a)}(${fNum(k)})^2 + ${fNum(b)}(${fNum(k)}) + ${fNum(c)} = ${fNum(val)}`, ket: "Karena polinomial kontinu di semua titik, cukup substitusikan nilai x." }];
+        fnF = x => a*x*x + b*x + c; range = [k - 4, k + 4];
+    } else if (p === 'faktor') {
+        const val = 2 * a;
+        soalTex = `\\lim_{x \\to ${fNum(a)}} \\frac{x^2 - ${fNum(a*a)}}{x - ${fNum(a)}}`;
+        soalPln = `lim(x->${fNum(a)}) (x^2-${fNum(a*a)})/(x-${fNum(a)})`;
+        hasilTex = `= ${fNum(val)}`; hasilPln = `${fNum(val)}`;
+        steps = [
+            { judul: "Cek substitusi langsung (bentuk 0/0)", tex: `\\frac{${fNum(a)}^2 - ${fNum(a*a)}}{${fNum(a)} - ${fNum(a)}} = \\frac{0}{0}`, ket: "Bentuk tak tentu, perlu pemfaktoran." },
+            { judul: "Faktorkan pembilang dan coret (x - a)", tex: `\\lim_{x \\to ${fNum(a)}} \\frac{(x - ${fNum(a)})(x + ${fNum(a)})}{x - ${fNum(a)}} = ${fNum(a)} + ${fNum(a)} = ${fNum(val)}`, ket: "Setelah dicoret, substitusikan x = a." }
+        ];
+        fnF = x => Math.abs(x - a) < 1e-4 ? NaN : (x*x - a*a)/(x - a); range = [a - 4, a + 4];
+    } else if (p === 'inf') {
+        if (pv === 0) { errEl.textContent = "Koefisien p tidak boleh 0 untuk pola derajat sama."; errEl.style.display = 'block'; return; }
+        const val = a / pv;
+        soalTex = `\\lim_{x \\to \\infty} \\frac{${fNum(a)}x^2 + ${fNum(b)}x + ${fNum(c)}}{${fNum(pv)}x^2 + ${fNum(qv)}x + ${fNum(rv)}}`;
+        soalPln = `lim(x->∞) (${fNum(a)}x^2+...)/(${fNum(pv)}x^2+...)`;
+        hasilTex = `= \\frac{${fNum(a)}}{${fNum(pv)}} = ${fNum(val)}`; hasilPln = `${fNum(val)}`;
+        steps = [{ judul: "Bagi pembilang & penyebut dengan pangkat tertinggi (x²)", tex: `\\lim_{x \\to \\infty} \\frac{${fNum(a)} + \\frac{${fNum(b)}}{x} + \\frac{${fNum(c)}}{x^2}}{${fNum(pv)} + \\frac{${fNum(qv)}}{x} + \\frac{${fNum(rv)}}{x^2}} = \\frac{${fNum(a)}}{${fNum(pv)}} = ${fNum(val)}`, ket: "Suku dengan 1/x menuju 0 saat x → ∞." }];
+        fnF = x => (a*x*x + b*x + c)/(pv*x*x + qv*x + rv); range = [1, 30];
+    } else if (p === 'trig_sin' || p === 'trig_tan') {
+        if (b === 0) { errEl.textContent = "Penyebut b tidak boleh 0."; errEl.style.display = 'block'; return; }
+        const fnName = p === 'trig_sin' ? 'sin' : 'tan';
+        const val = a / b;
+        soalTex = `\\lim_{x \\to 0} \\frac{\\${fnName}(${fNum(a)}x)}{${fNum(b)}x}`;
+        soalPln = `lim(x->0) ${fnName}(${fNum(a)}x)/(${fNum(b)}x)`;
+        hasilTex = `= \\frac{${fNum(a)}}{${fNum(b)}} = ${fNum(val)}`; hasilPln = `${fNum(val)}`;
+        steps = [{ judul: `Gunakan sifat limit trigonometri dasar`, tex: `\\lim_{x \\to 0} \\frac{\\${fnName}(ax)}{bx} = \\frac{a}{b} = \\frac{${fNum(a)}}{${fNum(b)}} = ${fNum(val)}`, ket: "Sifat khusus limit trigonometri saat x → 0." }];
+        fnF = x => Math.abs(x) < 1e-4 ? val : (fnName === 'sin' ? Math.sin(a*x) : Math.tan(a*x)) / (b*x); range = [-3, 3];
+    }
+
+    document.getElementById('lim-result').style.display = 'block';
+    renderTex(document.getElementById('lim-soal'), soalTex, true);
+    renderSteps('lim-langkah', steps);
+    renderTex(document.getElementById('lim-akhir'), hasilTex, false);
+    gambarGrafik('chart-limit', [{ label: 'f(x)', fn: fnF, color: '#ea580c' }], range[0], range[1]);
+    simpanRiwayat('Limit', soalPln, hasilPln, 'Valid');
 }
 
-function muatRiwayat() {
-    const tbody = document.getElementById('tbody-riwayat');
-    const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-    tbody.innerHTML = '';
-    if (data.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:var(--text-muted);">Belum ada riwayat perhitungan.</td></tr>';
+// ==================== 4. KUIS INTERAKTIF ====================
+const soalKuis = [
+    { q: "Turunan pertama dari $f(x) = 4x^3 - 2x + 7$ adalah ...", opts: ["12x² - 2", "12x² + 2", "4x² - 2", "12x - 2"], ans: 0, bahas: "d/dx(4x³) = 12x², d/dx(-2x) = -2, d/dx(7) = 0." },
+    { q: "Turunan pertama dari $f(x) = \\sin(3x)$ adalah ...", opts: ["cos(3x)", "3 cos(3x)", "-3 cos(3x)", "3 sin(3x)"], ans: 1, bahas: "Aturan rantai: cos(3x) · 3 = 3 cos(3x)." },
+    { q: "Hasil dari $\\int 6x^2\\,dx$ adalah ...", opts: ["12x + C", "3x³ + C", "2x³ + C", "6x³ + C"], ans: 2, bahas: "(6 / (2+1)) x³ + C = 2x³ + C." },
+    { q: "Nilai integral tentu $\\int_0^2 2x\\,dx$ adalah ...", opts: ["2", "4", "6", "8"], ans: 1, bahas: "[x²] dari 0 ke 2 = 2² - 0² = 4." },
+    { q: "Nilai dari $\\lim_{x \\to 0} \\frac{\\sin(5x)}{2x}$ adalah ...", opts: ["0", "1", "5/2", "2/5"], ans: 2, bahas: "Menggunakan sifat lim(x→0) sin(ax)/(bx) = a/b = 5/2." },
+    { q: "Nilai dari $\\lim_{x \\to 3} \\frac{x^2 - 9}{x - 3}$ adalah ...", opts: ["0", "3", "6", "9"], ans: 2, bahas: "Faktorkan (x-3)(x+3)/(x-3) = x + 3 → 3 + 3 = 6." }
+];
+let quizIdx = 0, quizScore = 0, quizAnswered = false;
+function mulaiKuis() { quizIdx = 0; quizScore = 0; quizAnswered = false; renderKuis(); }
+function renderKuis() {
+    const box = document.getElementById('quiz-box');
+    if (quizIdx >= soalKuis.length) {
+        const persen = Math.round((quizScore / soalKuis.length) * 100);
+        const best = Math.max(persen, parseInt(localStorage.getItem('k4_best_score') || '0'));
+        localStorage.setItem('k4_best_score', best);
+        box.innerHTML = `<div class="final-answer">Kuis Selesai! Skor kamu: ${quizScore}/${soalKuis.length} (${persen}%) · Skor Terbaik: ${best}%</div>`;
+        updateDashboard();
         return;
     }
-    data.forEach(row => {
+    const item = soalKuis[quizIdx];
+    quizAnswered = false;
+    box.innerHTML = `
+        <div style="font-size:0.85rem;color:var(--text-muted);margin-bottom:6px;">Soal ${quizIdx+1} dari ${soalKuis.length}</div>
+        <div id="quiz-q" style="font-size:1.05rem;font-weight:700;margin-bottom:14px;">${item.q}</div>
+        <div id="quiz-opts"></div>
+        <div id="quiz-feedback" style="margin-top:10px;font-size:0.9rem;"></div>
+    `;
+    const optsEl = document.getElementById('quiz-opts');
+    item.opts.forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-option';
+        btn.textContent = `${String.fromCharCode(65+i)}. ${opt}`;
+        btn.onclick = () => jawabKuis(i, btn);
+        optsEl.appendChild(btn);
+    });
+    if (window.renderMathInElement) renderMathInElement(box, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});
+}
+function jawabKuis(pilihan, btnEl) {
+    if (quizAnswered) return;
+    quizAnswered = true;
+    const item = soalKuis[quizIdx];
+    const buttons = document.querySelectorAll('#quiz-opts .quiz-option');
+    if (pilihan === item.ans) {
+        quizScore++; btnEl.classList.add('correct');
+    } else {
+        btnEl.classList.add('wrong');
+        buttons[item.ans].classList.add('correct');
+    }
+    document.getElementById('quiz-feedback').innerHTML = `
+        <div class="step"><div class="step-title">Pembahasan</div><div>${item.bahas}</div></div>
+        <button class="btn-primary" onclick="quizIdx++; renderKuis();">Soal Berikutnya →</button>
+    `;
+}
+
+// ==================== 5. RIWAYAT & DASHBOARD ====================
+const KEY_RIWAYAT = 'k4_riwayat_kalkulus';
+function simpanRiwayat(kategori, soal, hasil, status) {
+    const list = JSON.parse(localStorage.getItem(KEY_RIWAYAT) || '[]');
+    const waktu = new Date().toLocaleString('id-ID', { dateStyle: 'short', timeStyle: 'short' });
+    list.unshift({ waktu, kategori, soal, hasil, status });
+    localStorage.setItem(KEY_RIWAYAT, JSON.stringify(list.slice(0, 50)));
+    updateDashboard();
+}
+function muatRiwayat() {
+    const filter = document.getElementById('filter-riwayat').value;
+    const list = JSON.parse(localStorage.getItem(KEY_RIWAYAT) || '[]');
+    const filtered = filter === 'semua' ? list : list.filter(r => r.kategori === filter);
+    const tbody = document.getElementById('tbody-riwayat');
+    tbody.innerHTML = '';
+    if (!filtered.length) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--text-muted);">Belum ada data riwayat.</td></tr>';
+        return;
+    }
+    filtered.forEach(r => {
         const tr = document.createElement('tr');
-        tr.innerHTML = `
-            <td>${row.waktu_hitung}</td>
-            <td>${row.jenis_turunan === 'aljabar' ? 'Aljabar' : 'Trigonometri'}</td>
-            <td><code>${row.soal_input}</code></td>
-            <td><strong>${row.hasil_akhir}</strong></td>
-            <td><span class="badge ${row.status_validasi === 'Valid' ? 'badge-ok' : 'badge-err'}">${row.status_validasi}</span></td>
-        `;
+        tr.innerHTML = `<td>${r.waktu}</td><td><span class="badge badge-info">${r.kategori}</span></td><td><code>${r.soal}</code></td><td><strong>${r.hasil}</strong></td><td><span class="badge badge-ok">${r.status}</span></td>`;
+        tbody.appendChild(tr);
+    });
+}
+function hapusSemuaRiwayat() { localStorage.removeItem(KEY_RIWAYAT); muatRiwayat(); updateDashboard(); }
+function updateDashboard() {
+    const list = JSON.parse(localStorage.getItem(KEY_RIWAYAT) || '[]');
+    const user = JSON.parse(localStorage.getItem('k4_current_user') || 'null');
+    document.getElementById('dash-user').textContent = user ? user.nama : 'Mode Tamu';
+    document.getElementById('dash-total-hitung').textContent = list.length;
+    document.getElementById('dash-best-score').textContent = (localStorage.getItem('k4_best_score') || '0') + '%';
+    const tbody = document.getElementById('dash-recent');
+    tbody.innerHTML = '';
+    if (!list.length) {
+        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--text-muted);">Belum ada aktivitas perhitungan.</td></tr>';
+        return;
+    }
+    list.slice(0, 5).forEach(r => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${r.waktu}</td><td><span class="badge badge-info">${r.kategori}</span></td><td><code>${r.soal}</code></td><td><strong>${r.hasil}</strong></td>`;
         tbody.appendChild(tr);
     });
 }
 
-function hapusSemuaRiwayat() {
-    localStorage.removeItem(STORAGE_KEY);
-    muatRiwayat();
+// ==================== 6. LOGIN, REGISTRASI, & PROFIL ====================
+function daftarAkun() {
+    const nama = document.getElementById('reg-nama').value.trim();
+    const nim = document.getElementById('reg-nim').value.trim();
+    const email = document.getElementById('reg-email').value.trim().toLowerCase();
+    const pass = document.getElementById('reg-pass').value;
+    const msg = document.getElementById('reg-msg');
+    if (!nama || !email || pass.length < 4) { msg.style.color = '#dc2626'; msg.textContent = 'Lengkapi nama, email, dan password (min. 4 karakter).'; return; }
+    const users = JSON.parse(localStorage.getItem('k4_users') || '[]');
+    if (users.some(u => u.email === email)) { msg.style.color = '#dc2626'; msg.textContent = 'Email sudah terdaftar.'; return; }
+    const newUser = { nama, nim, email, pass };
+    users.push(newUser);
+    localStorage.setItem('k4_users', JSON.stringify(users));
+    localStorage.setItem('k4_current_user', JSON.stringify(newUser));
+    msg.style.color = '#16a34a'; msg.textContent = 'Registrasi berhasil! Otomatis masuk...';
+    renderAuthUI();
+}
+function loginAkun() {
+    const email = document.getElementById('login-email').value.trim().toLowerCase();
+    const pass = document.getElementById('login-pass').value;
+    const msg = document.getElementById('login-msg');
+    const users = JSON.parse(localStorage.getItem('k4_users') || '[]');
+    const found = users.find(u => u.email === email && u.pass === pass);
+    if (!found) { msg.style.color = '#dc2626'; msg.textContent = 'Email atau password salah.'; return; }
+    localStorage.setItem('k4_current_user', JSON.stringify(found));
+    msg.textContent = '';
+    renderAuthUI();
+}
+function logoutAkun() {
+    localStorage.removeItem('k4_current_user');
+    renderAuthUI();
+}
+function simpanProfil() {
+    const user = JSON.parse(localStorage.getItem('k4_current_user') || 'null');
+    if (!user) return;
+    user.nama = document.getElementById('prof-nama').value.trim() || user.nama;
+    user.nim = document.getElementById('prof-nim').value.trim();
+    const users = JSON.parse(localStorage.getItem('k4_users') || '[]').map(u => u.email === user.email ? user : u);
+    localStorage.setItem('k4_users', JSON.stringify(users));
+    localStorage.setItem('k4_current_user', JSON.stringify(user));
+    document.getElementById('prof-msg').textContent = '✓ Profil diperbarui!';
+    renderAuthUI();
+}
+function renderAuthUI() {
+    const user = JSON.parse(localStorage.getItem('k4_current_user') || 'null');
+    document.getElementById('header-user-badge').textContent = user ? `👤 ${user.nama}` : '👤 Mode Tamu';
+    document.getElementById('auth-guest-view').classList.toggle('hidden', !!user);
+    document.getElementById('auth-user-view').classList.toggle('hidden', !user);
+    if (user) {
+        document.getElementById('prof-nama').value = user.nama;
+        document.getElementById('prof-nim').value = user.nim || '';
+        document.getElementById('prof-email').value = user.email;
+    }
+    updateDashboard();
 }
 
-ubahFormAljabar();
-ubahFormTrig();
-muatRiwayat();
+// Inisialisasi awal
+ubahFormTurunan();
+ubahFormIntegral();
+ubahFormLimit();
+mulaiKuis();
+renderAuthUI();
 </script>
 </body>
 </html>
