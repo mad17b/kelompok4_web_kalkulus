@@ -22,7 +22,6 @@
             --header-bg: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
             --primary: #2563eb;
             --primary-hover: #1d4ed8;
-            --accent: #7c3aed;
             --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
         }
         [data-theme="dark"] {
@@ -120,12 +119,14 @@
         .btn-primary { background: var(--primary); color: #fff; border: none; padding: 10px 18px; border-radius: 8px; font-weight: 600; cursor: pointer; }
         .btn-primary:hover { background: var(--primary-hover); }
         .btn-secondary { background: var(--border-light); color: var(--text); border: none; padding: 8px 12px; border-radius: 8px; font-size: 0.83rem; cursor: pointer; font-weight: 600; }
+        .btn-copy { background: #e0e7ff; color: #1e40af; border: 1px solid #a5b4fc; padding: 7px 12px; border-radius: 8px; font-size: 0.82rem; cursor: pointer; font-weight: 600; }
+        .btn-copy:hover { background: #c7d2fe; }
         .btn-danger { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; padding: 7px 12px; border-radius: 8px; font-size: 0.82rem; cursor: pointer; font-weight: 600; }
 
         .result-box { margin-top: 18px; border-top: 2px solid var(--border-light); padding-top: 16px; display: none; }
         .step { background: var(--surface); border-left: 4px solid var(--primary); padding: 12px 15px; border-radius: 0 8px 8px 0; margin-bottom: 10px; font-size: 0.92rem; line-height: 1.5; }
         .step-title { font-weight: 700; color: var(--primary); font-size: 0.92rem; margin-bottom: 4px; }
-        .final-answer { background: #dcfce7; border: 1px solid #86efac; color: #166534; padding: 13px 16px; border-radius: 8px; font-weight: 700; margin-top: 10px; overflow-x: auto; }
+        .final-answer { background: #dcfce7; border: 1px solid #86efac; color: #166534; padding: 13px 16px; border-radius: 8px; font-weight: 700; margin-top: 10px; overflow-x: auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
         [data-theme="dark"] .final-answer { background: rgba(20, 83, 45, 0.5); border-color: #22c55e; color: #dcfce7; }
         .error-box { background: #fee2e2; border: 1px solid #fca5a5; color: #991b1b; padding: 12px 15px; border-radius: 8px; margin-top: 12px; display: none; }
         .chart-wrap { margin-top: 16px; background: var(--surface); border: 1px solid var(--border-light); border-radius: 10px; padding: 14px; }
@@ -147,7 +148,6 @@
         th { background: var(--surface); color: var(--text-muted); }
         .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; }
         .badge-ok { background: #dcfce7; color: #166534; }
-        .badge-err { background: #fee2e2; color: #991b1b; }
         .badge-info { background: #dbeafe; color: #1e40af; }
         .hidden { display: none; }
         .math-display { margin: 6px 0; overflow-x: auto; }
@@ -159,7 +159,7 @@
     <header>
         <div>
             <h1>Portal Kalkulus Interaktif — Kelompok 4</h1>
-            <p>Dashboard, Materi Aljabar & Trigonometri, Kalkulator Turunan/Integral/Limit, Grafik, Kuis, & Profil</p>
+            <p>Dashboard, Materi Aljabar & Trigonometri, Kalkulator Turunan/Integral/Limit (Format Standar Symbolab)</p>
         </div>
         <div class="header-actions">
             <span id="header-user-badge" class="pill-btn" onclick="bukaHalaman('profil')">👤 Mode Tamu</span>
@@ -205,15 +205,15 @@
             <div class="shortcut-grid">
                 <button class="shortcut-card" onclick="bukaHalaman('turunan')">
                     <div class="shortcut-title">∂ Kalkulator Turunan</div>
-                    <div class="shortcut-desc">Aljabar & Trigonometri lengkap dengan langkah dan grafik f(x) vs f'(x).</div>
+                    <div class="shortcut-desc">Aljabar & Trigonometri dengan notasi d/dx persis Symbolab + grafik.</div>
                 </button>
                 <button class="shortcut-card" onclick="bukaHalaman('integral')">
                     <div class="shortcut-title">∫ Kalkulator Integral</div>
-                    <div class="shortcut-desc">Integral tak tentu & tentu lengkap dengan visualisasi luas kurva.</div>
+                    <div class="shortcut-desc">Integral tak tentu & tentu dengan pecahan sederhana + luas kurva.</div>
                 </button>
                 <button class="shortcut-card" onclick="bukaHalaman('limit')">
                     <div class="shortcut-title">→ Kalkulator Limit</div>
-                    <div class="shortcut-desc">Substitusi, pemfaktoran 0/0, limit tak hingga, dan limit trigonometri.</div>
+                    <div class="shortcut-desc">Substitusi, pemfaktoran 0/0, limit tak hingga, & limit trigonometri.</div>
                 </button>
                 <button class="shortcut-card" onclick="bukaHalaman('kuis')">
                     <div class="shortcut-title">📝 Latihan Soal & Kuis</div>
@@ -244,8 +244,7 @@
                     $$\frac{d}{dx}(c) = 0, \quad \frac{d}{dx}(ax^n) = a \cdot n \cdot x^{n-1}$$
                     <div class="step" style="margin-top:10px; margin-bottom:0;">
                         <div class="step-title">Contoh:</div>
-                        Jika $f(x) = 3x^4 - 5x + 7$, maka:<br>
-                        $f'(x) = 3(4)x^{4-1} - 5(1) + 0 = 12x^3 - 5$
+                        $\frac{d}{dx}(3x^4 - 5x + 7) = 12x^3 - 5$
                     </div>
                 </div>
                 <div class="materi-item">
@@ -254,42 +253,35 @@
                     $$f'(x) = n \cdot [u(x)]^{n-1} \cdot u'(x)$$
                     <div class="step" style="margin-top:10px; margin-bottom:0;">
                         <div class="step-title">Contoh:</div>
-                        Jika $f(x) = (2x + 3)^4$, misal $u = 2x + 3 \Rightarrow u' = 2$:<br>
-                        $f'(x) = 4(2x + 3)^3 \cdot 2 = 8(2x + 3)^3$
+                        $\frac{d}{dx}(2x + 3)^4 = 4(2x + 3)^3 \cdot 2 = 8(2x + 3)^3$
                     </div>
                 </div>
                 <div class="materi-item">
                     <h4>3. Turunan — Hasil Kali & Hasil Bagi</h4>
-                    $$(u \cdot v)' = u'v + uv'$$
-                    $$\left(\frac{u}{v}\right)' = \frac{u'v - uv'}{v^2}, \quad v \neq 0$$
+                    $$(u \cdot v)' = u'v + uv', \quad \left(\frac{u}{v}\right)' = \frac{u'v - uv'}{v^2}$$
                     <div class="step" style="margin-top:10px; margin-bottom:0;">
-                        <div class="step-title">Contoh (Hasil Kali):</div>
-                        $f(x) = (2x)(x + 5) \Rightarrow u' = 2, v' = 1$<br>
-                        $f'(x) = 2(x + 5) + 2x(1) = 4x + 10$
+                        <div class="step-title">Contoh:</div>
+                        $\frac{d}{dx}[(2x)(x + 5)] = 2(x + 5) + 2x(1) = 4x + 10$
                     </div>
                 </div>
                 <div class="materi-item">
                     <h4>4. Integral Dasar Aljabar</h4>
-                    $$\int ax^n\,dx = \frac{a}{n+1}x^{n+1} + C, \quad n \neq -1$$
-                    $$\int_a^b f(x)\,dx = F(b) - F(a)$$
+                    $$\int ax^n\,dx = \frac{a}{n+1}x^{n+1} + C, \quad \int_a^b f(x)\,dx = F(b) - F(a)$$
                     <div class="step" style="margin-top:10px; margin-bottom:0;">
                         <div class="step-title">Contoh:</div>
-                        $\int (3x^2 + 2x)\,dx = \frac{3}{3}x^3 + \frac{2}{2}x^2 + C = x^3 + x^2 + C$<br>
-                        Untuk batas $[0, 2]$: $(2^3 + 2^2) - 0 = 12$
+                        $\int (3x^2 + 2x)\,dx = x^3 + x^2 + C$
                     </div>
                 </div>
                 <div class="materi-item">
                     <h4>5. Limit Bentuk Tak Tentu ($0/0$)</h4>
-                    <p>Gunakan pemfaktoran untuk menghilangkan faktor pembuat nol:</p>
                     $$\lim_{x \to a}\frac{x^2 - a^2}{x - a} = \lim_{x \to a}(x + a) = 2a$$
                     <div class="step" style="margin-top:10px; margin-bottom:0;">
                         <div class="step-title">Contoh:</div>
-                        $\lim_{x \to 4}\frac{x^2 - 16}{x - 4} = \lim_{x \to 4}\frac{(x-4)(x+4)}{x-4} = 4 + 4 = 8$
+                        $\lim_{x \to 4}\frac{x^2 - 16}{x - 4} = 4 + 4 = 8$
                     </div>
                 </div>
                 <div class="materi-item">
                     <h4>6. Limit Menuju Tak Hingga ($\infty$)</h4>
-                    <p>Untuk derajat pembilang dan penyebut yang sama:</p>
                     $$\lim_{x \to \infty}\frac{ax^2 + bx + c}{px^2 + qx + r} = \frac{a}{p}$$
                     <div class="step" style="margin-top:10px; margin-bottom:0;">
                         <div class="step-title">Contoh:</div>
@@ -312,18 +304,15 @@
                     $$\frac{d}{dx}(\sec x) = \sec x\tan x, \quad \frac{d}{dx}(\csc x) = -\csc x\cot x$$
                     <div class="step" style="margin-top:10px; margin-bottom:0;">
                         <div class="step-title">Contoh:</div>
-                        Jika $f(x) = 4\sin(3x)$, dengan aturan rantai:<br>
-                        $f'(x) = 4 \cdot \cos(3x) \cdot 3 = 12\cos(3x)$
+                        $\frac{d}{dx}[4\sin(3x)] = 12\cos(3x)$
                     </div>
                 </div>
                 <div class="materi-item">
                     <h4>2. Identitas Penting Trigonometri</h4>
-                    $$\sin^2 x + \cos^2 x = 1$$
-                    $$\tan x = \frac{\sin x}{\cos x}, \quad \sin(2x) = 2\sin x\cos x$$
+                    $$\sin^2 x + \cos^2 x = 1, \quad \sin(2x) = 2\sin x\cos x$$
                     <div class="step" style="margin-top:10px; margin-bottom:0;">
                         <div class="step-title">Contoh:</div>
-                        Turunan $f(x) = \sin^2(x)$:<br>
-                        $f'(x) = 2\sin(x)\cos(x) = \sin(2x)$
+                        $\frac{d}{dx}[\sin^2(x)] = 2\sin(x)\cos(x) = \sin(2x)$
                     </div>
                 </div>
                 <div class="materi-item">
@@ -332,7 +321,7 @@
                     $$\int \cos(ax)\,dx = \frac{1}{a}\sin(ax) + C$$
                     <div class="step" style="margin-top:10px; margin-bottom:0;">
                         <div class="step-title">Contoh:</div>
-                        $\int 6\cos(2x)\,dx = \frac{6}{2}\sin(2x) + C = 3\sin(2x) + C$
+                        $\int 6\cos(2x)\,dx = 3\sin(2x) + C$
                     </div>
                 </div>
                 <div class="materi-item">
@@ -340,7 +329,7 @@
                     $$\lim_{x \to 0}\frac{\sin(ax)}{bx} = \frac{a}{b}, \quad \lim_{x \to 0}\frac{\tan(ax)}{bx} = \frac{a}{b}$$
                     <div class="step" style="margin-top:10px; margin-bottom:0;">
                         <div class="step-title">Contoh:</div>
-                        $\lim_{x \to 0}\frac{\sin(8x)}{2x} = \frac{8}{2} = 4$
+                        $\lim_{x \to 0}\frac{\sin(8x)}{2x} = 4$
                     </div>
                 </div>
             </div>
@@ -350,7 +339,7 @@
     <!-- 4. KALKULATOR TURUNAN -->
     <section id="page-turunan" class="page">
         <div class="card">
-            <h2>Kalkulator Turunan (Aljabar & Trigonometri)</h2>
+            <h2>Kalkulator Turunan (Format Symbolab)</h2>
             <div class="form-grid">
                 <div class="span-2">
                     <label>Pilih Bentuk Fungsi</label>
@@ -367,20 +356,21 @@
                 </div>
             </div>
             <div class="form-grid">
-                <div><label id="lbl-tur-a">a</label><input type="number" step="any" id="tur-a" value="2"></div>
-                <div><label id="lbl-tur-b">b</label><input type="number" step="any" id="tur-b" value="3"></div>
-                <div id="wrap-tur-c"><label id="lbl-tur-c">c</label><input type="number" step="any" id="tur-c" value="-4"></div>
-                <div id="wrap-tur-d"><label id="lbl-tur-d">d</label><input type="number" step="any" id="tur-d" value="5"></div>
+                <div><label>a</label><input type="number" step="any" id="tur-a" value="7"></div>
+                <div><label>b</label><input type="number" step="any" id="tur-b" value="-4"></div>
+                <div id="wrap-tur-c"><label>c</label><input type="number" step="any" id="tur-c" value="-4"></div>
+                <div id="wrap-tur-d"><label>d</label><input type="number" step="any" id="tur-d" value="10"></div>
                 <div id="wrap-tur-n" class="hidden"><label>n (pangkat)</label><input type="number" step="any" id="tur-n" value="3"></div>
             </div>
-            <div class="btn-row">
-                <button class="btn-primary" onclick="hitungTurunan()">Hitung Turunan & Grafik</button>
-            </div>
+            <button class="btn-primary" onclick="hitungTurunan()">Hitung Turunan & Grafik</button>
             <div id="tur-error" class="error-box"></div>
             <div id="tur-result" class="result-box">
                 <div id="tur-soal" class="math-display"></div>
                 <div id="tur-langkah"></div>
-                <div id="tur-akhir" class="final-answer"></div>
+                <div class="final-answer">
+                    <div id="tur-akhir"></div>
+                    <button class="btn-copy" onclick="salinTeks('tur', this)">📋 Salin untuk Symbolab</button>
+                </div>
                 <div class="chart-wrap">
                     <h4 style="margin:0 0 8px 0;">Grafik f(x) vs f'(x)</h4>
                     <canvas id="chart-turunan" height="105"></canvas>
@@ -392,7 +382,7 @@
     <!-- 5. KALKULATOR INTEGRAL -->
     <section id="page-integral" class="page">
         <div class="card">
-            <h2>Kalkulator Integral (Tak Tentu & Tentu)</h2>
+            <h2>Kalkulator Integral (Format Symbolab)</h2>
             <div class="form-grid">
                 <div class="span-2">
                     <label>Bentuk Fungsi f(x)</label>
@@ -424,7 +414,10 @@
             <div id="int-result" class="result-box">
                 <div id="int-soal" class="math-display"></div>
                 <div id="int-langkah"></div>
-                <div id="int-akhir" class="final-answer"></div>
+                <div class="final-answer">
+                    <div id="int-akhir"></div>
+                    <button class="btn-copy" onclick="salinTeks('int', this)">📋 Salin untuk Symbolab</button>
+                </div>
                 <div class="chart-wrap">
                     <h4 style="margin:0 0 8px 0;">Grafik Fungsi f(x) & Area Integral</h4>
                     <canvas id="chart-integral" height="105"></canvas>
@@ -436,7 +429,7 @@
     <!-- 6. KALKULATOR LIMIT -->
     <section id="page-limit" class="page">
         <div class="card">
-            <h2>Kalkulator Limit Fungsi</h2>
+            <h2>Kalkulator Limit Fungsi (Format Symbolab)</h2>
             <div class="form-grid">
                 <div class="span-2">
                     <label>Pola Limit</label>
@@ -450,8 +443,8 @@
                 </div>
             </div>
             <div class="form-grid">
-                <div><label id="lbl-lim-a">a</label><input type="number" step="any" id="lim-a" value="2"></div>
-                <div id="wrap-lim-b"><label id="lbl-lim-b">b</label><input type="number" step="any" id="lim-b" value="3"></div>
+                <div><label>a</label><input type="number" step="any" id="lim-a" value="2"></div>
+                <div id="wrap-lim-b"><label>b</label><input type="number" step="any" id="lim-b" value="3"></div>
                 <div id="wrap-lim-c"><label>c</label><input type="number" step="any" id="lim-c" value="-1"></div>
                 <div id="wrap-lim-k"><label>k (x mendekati)</label><input type="number" step="any" id="lim-k" value="2"></div>
                 <div id="wrap-lim-p" class="hidden"><label>p (x² penyebut)</label><input type="number" step="any" id="lim-p" value="4"></div>
@@ -463,7 +456,10 @@
             <div id="lim-result" class="result-box">
                 <div id="lim-soal" class="math-display"></div>
                 <div id="lim-langkah"></div>
-                <div id="lim-akhir" class="final-answer"></div>
+                <div class="final-answer">
+                    <div id="lim-akhir"></div>
+                    <button class="btn-copy" onclick="salinTeks('lim', this)">📋 Salin untuk Symbolab</button>
+                </div>
                 <div class="chart-wrap">
                     <h4 style="margin:0 0 8px 0;">Visualisasi Pendekatan Limit</h4>
                     <canvas id="chart-limit" height="105"></canvas>
@@ -566,11 +562,73 @@ function toggleTheme() {
 }
 terapkanTema(localStorage.getItem('k4_theme') || 'light');
 
-// ==================== HELPER MATH & GRAFIK ====================
+// ==================== HELPER FORMAT STANDAR SYMBOLAB ====================
 const charts = {};
+const symbolabCopyMap = { tur: '', int: '', lim: '' };
+
 function fNum(n) {
     if (Math.abs(n) < 1e-10) return '0';
     return Number.isInteger(n) ? n.toString() : parseFloat(n.toFixed(4)).toString();
+}
+function gcd(a, b) {
+    a = Math.abs(Math.round(a)); b = Math.abs(Math.round(b));
+    while (b) { const t = b; b = a % b; a = t; }
+    return a || 1;
+}
+// Format pecahan bersih seperti Symbolab: fracTex(6, 4) -> "\\frac{3}{2}", fracTex(4, 2) -> "2"
+function fracTex(num, den) {
+    if (Math.abs(num) < 1e-10) return '0';
+    if (Number.isInteger(num) && Number.isInteger(den)) {
+        const sign = (num * den < 0) ? '-' : '';
+        const an = Math.abs(num), ad = Math.abs(den), g = gcd(an, ad);
+        const sn = an / g, sd = ad / g;
+        return sd === 1 ? `${sign}${sn}` : `${sign}\\frac{${sn}}{${sd}}`;
+    }
+    return fNum(num / den);
+}
+// Format polinomial bersih tanpa "+ (-x)" atau "1x" atau "0x^2"
+function formatPoly(terms) {
+    let out = '';
+    for (const t of terms) {
+        if (Math.abs(t.c) < 1e-10) continue;
+        const neg = t.c < 0;
+        const absVal = Math.abs(t.c);
+        const coeff = (t.v && Math.abs(absVal - 1) < 1e-10) ? '' : fNum(absVal);
+        if (!out) out += (neg ? '-' : '') + coeff + t.v;
+        else out += (neg ? ' - ' : ' + ') + coeff + t.v;
+    }
+    return out || '0';
+}
+// Format polinomial dengan koefisien pecahan untuk hasil integral
+function formatFracPoly(terms) {
+    let out = '';
+    for (const t of terms) {
+        if (Math.abs(t.num) < 1e-10) continue;
+        const val = t.num / t.den;
+        const neg = val < 0;
+        const absNum = Math.abs(t.num), absDen = Math.abs(t.den);
+        let coeff = '';
+        if (t.v && Math.abs(Math.abs(val) - 1) < 1e-10) coeff = '';
+        else coeff = fracTex(absNum, absDen);
+        if (!out) out += (neg ? '-' : '') + coeff + t.v;
+        else out += (neg ? ' - ' : ' + ') + coeff + t.v;
+    }
+    return out || '0';
+}
+function formatCoefFunc(c, fnStr) {
+    if (Math.abs(c) < 1e-10) return '0';
+    if (Math.abs(c - 1) < 1e-10) return fnStr;
+    if (Math.abs(c + 1) < 1e-10) return '-' + fnStr;
+    return fNum(c) + fnStr;
+}
+function salinTeks(key, btn) {
+    const txt = symbolabCopyMap[key];
+    if (!txt) return;
+    navigator.clipboard.writeText(txt).then(() => {
+        const old = btn.textContent;
+        btn.textContent = '✓ Tersalin!';
+        setTimeout(() => btn.textContent = old, 1600);
+    });
 }
 function renderTex(el, tex, display = true) {
     if (window.katex) katex.render(tex, el, { displayMode: display, throwOnError: false });
@@ -646,78 +704,91 @@ function hitungTurunan() {
     const errEl = document.getElementById('tur-error');
     errEl.style.display = 'none';
 
-    let soalTex = '', soalPln = '', hasilTex = '', hasilPln = '', steps = [], fnF, fnFp, range = [-5, 5];
+    let exprTex = '', exprSym = '', hasilTex = '', steps = [], fnF, fnFp, range = [-5, 5];
 
     if (p === 'poli') {
-        soalTex = `f(x) = ${fNum(a)}x^3 + (${fNum(b)})x^2 + (${fNum(c)})x + (${fNum(d)})`;
-        soalPln = `f(x) = ${fNum(a)}x^3 + ${fNum(b)}x^2 + ${fNum(c)}x + ${fNum(d)}`;
-        hasilTex = `f'(x) = ${fNum(3*a)}x^2 + (${fNum(2*b)})x + (${fNum(c)})`;
-        hasilPln = `f'(x) = ${fNum(3*a)}x^2 + ${fNum(2*b)}x + ${fNum(c)}`;
+        exprTex = formatPoly([{c:a,v:'x^3'}, {c:b,v:'x^2'}, {c:c,v:'x'}, {c:d,v:''}]);
+        exprSym = exprTex;
+        hasilTex = formatPoly([{c:3*a,v:'x^2'}, {c:2*b,v:'x'}, {c:c,v:''}]);
         steps = [
-            { judul: "Terapkan aturan pangkat d/dx(kxⁿ) = k·n·xⁿ⁻¹", tex: `f'(x) = ${fNum(a)}\\cdot 3x^2 + ${fNum(b)}\\cdot 2x + ${fNum(c)} + 0`, ket: "Turunkan setiap suku secara terpisah." },
-            { judul: "Sederhanakan koefisien", tex: hasilTex, ket: "Gabungkan hasil perkalian koefisien." }
+            { judul: "Terapkan aturan penjumlahan/pengurangan & pangkat", tex: `\\frac{d}{dx}(${exprTex}) = ${fNum(a)}\\cdot 3x^2 + (${fNum(b)})\\cdot 2x + (${fNum(c)}) + 0`, ket: "Turunkan setiap suku dengan d/dx(xⁿ) = n·xⁿ⁻¹." },
+            { judul: "Sederhanakan bentuk akhir", tex: hasilTex, ket: "Hasil sama persis dengan Symbolab." }
         ];
         fnF = x => a*x**3 + b*x**2 + c*x + d; fnFp = x => 3*a*x**2 + 2*b*x + c;
     } else if (p === 'rantai') {
-        soalTex = `f(x) = (${fNum(a)}x + ${fNum(b)})^{${fNum(n)}}`; soalPln = `(${fNum(a)}x+${fNum(b)})^${fNum(n)}`;
-        hasilTex = `f'(x) = ${fNum(n*a)}(${fNum(a)}x + ${fNum(b)})^{${fNum(n-1)}}`; hasilPln = `${fNum(n*a)}(${fNum(a)}x+${fNum(b)})^${fNum(n-1)}`;
+        const inner = formatPoly([{c:a,v:'x'}, {c:b,v:''}]);
+        exprTex = `(${inner})^{${fNum(n)}}`;
+        exprSym = `(${inner})^${fNum(n)}`;
+        hasilTex = formatCoefFunc(n*a, `(${inner})^{${fNum(n-1)}}`);
         steps = [
-            { judul: "Misalkan fungsi dalam u(x)", tex: `u = ${fNum(a)}x + ${fNum(b)} \\implies u' = ${fNum(a)}`, ket: "Cari turunan dari bagian dalam kurung." },
-            { judul: "Terapkan aturan rantai n·uⁿ⁻¹·u'", tex: hasilTex, ket: "Kalikan eksponen dengan u'(x)." }
+            { judul: "Aturan rantai dengan u = " + inner, tex: `u = ${inner} \\implies \\frac{du}{dx} = ${fNum(a)}`, ket: "Turunkan fungsi bagian dalam." },
+            { judul: "Kalikan n·uⁿ⁻¹·u'", tex: `${fNum(n)}(${inner})^{${fNum(n-1)}} \\cdot (${fNum(a)}) = ${hasilTex}`, ket: "Sederhanakan koefisiennya." }
         ];
         fnF = x => Math.pow(a*x + b, n); fnFp = x => n * a * Math.pow(a*x + b, n - 1);
     } else if (p === 'kali') {
-        soalTex = `f(x) = (${fNum(a)}x + ${fNum(b)})(${fNum(c)}x + ${fNum(d)})`; soalPln = `(${fNum(a)}x+${fNum(b)})(${fNum(c)}x+${fNum(d)})`;
-        hasilTex = `f'(x) = ${fNum(2*a*c)}x + (${fNum(a*d + b*c)})`; hasilPln = `${fNum(2*a*c)}x + ${fNum(a*d+b*c)}`;
+        const uStr = formatPoly([{c:a,v:'x'}, {c:b,v:''}]);
+        const vStr = formatPoly([{c:c,v:'x'}, {c:d,v:''}]);
+        exprTex = `(${uStr})(${vStr})`;
+        exprSym = exprTex;
+        hasilTex = formatPoly([{c:2*a*c,v:'x'}, {c:a*d+b*c,v:''}]);
         steps = [
-            { judul: "Gunakan aturan hasil kali (uv)' = u'v + uv'", tex: `f'(x) = ${fNum(a)}(${fNum(c)}x+${fNum(d)}) + (${fNum(a)}x+${fNum(b)})(${fNum(c)})`, ket: "u' = a dan v' = c." },
-            { judul: "Jabarkan & kumpulkan suku sejenis", tex: hasilTex, ket: "Hasil akhir setelah disederhanakan." }
+            { judul: "Aturan hasil kali (uv)' = u'v + uv'", tex: `(${fNum(a)})(${vStr}) + (${uStr})(${fNum(c)})`, ket: "u' = " + fNum(a) + ", v' = " + fNum(c) + "." },
+            { judul: "Sederhanakan", tex: hasilTex, ket: "Gabungkan suku sejenis." }
         ];
         fnF = x => (a*x+b)*(c*x+d); fnFp = x => 2*a*c*x + a*d + b*c;
     } else if (p === 'bagi') {
         if (c === 0 && d === 0) { errEl.textContent = "Penyebut tidak boleh 0."; errEl.style.display = 'block'; return; }
+        const uStr = formatPoly([{c:a,v:'x'}, {c:b,v:''}]);
+        const vStr = formatPoly([{c:c,v:'x'}, {c:d,v:''}]);
         const num = a*d - b*c;
-        soalTex = `f(x) = \\frac{${fNum(a)}x + ${fNum(b)}}{${fNum(c)}x + ${fNum(d)}}`; soalPln = `(${fNum(a)}x+${fNum(b)})/(${fNum(c)}x+${fNum(d)})`;
-        hasilTex = `f'(x) = \\frac{${fNum(num)}}{(${fNum(c)}x + ${fNum(d)})^2}`; hasilPln = `${fNum(num)}/(${fNum(c)}x+${fNum(d)})^2`;
+        exprTex = `\\frac{${uStr}}{${vStr}}`;
+        exprSym = `(${uStr})/(${vStr})`;
+        hasilTex = num === 0 ? '0' : `\\frac{${fNum(num)}}{(${vStr})^2}`;
         steps = [
-            { judul: "Aturan hasil bagi (u'v - uv') / v²", tex: `f'(x) = \\frac{${fNum(a)}(${fNum(c)}x+${fNum(d)}) - (${fNum(a)}x+${fNum(b)})(${fNum(c)})}{(${fNum(c)}x+${fNum(d)})^2}`, ket: "Syarat penyebut cx + d ≠ 0." },
-            { judul: "Sederhanakan pembilang", tex: hasilTex, ket: "Suku variabel x pada pembilang saling meniadakan." }
+            { judul: "Aturan hasil bagi (u'v - uv') / v²", tex: `\\frac{(${fNum(a)})(${vStr}) - (${uStr})(${fNum(c)})}{(${vStr})^2}`, ket: "Syarat penyebut tidak sama dengan 0." },
+            { judul: "Sederhanakan pembilang", tex: hasilTex, ket: "Bentuk paling sederhana." }
         ];
         fnF = x => (a*x+b)/(c*x+d); fnFp = x => num / Math.pow(c*x+d, 2);
     } else if (p === 't_sin') {
-        soalTex = `f(x) = ${fNum(a)}\\sin(${fNum(b)}x)`; soalPln = `${fNum(a)}sin(${fNum(b)}x)`;
-        hasilTex = `f'(x) = ${fNum(a*b)}\\cos(${fNum(b)}x)`; hasilPln = `${fNum(a*b)}cos(${fNum(b)}x)`;
-        steps = [{ judul: "Aturan rantai sinus", tex: `f'(x) = ${fNum(a)}\\cdot \\cos(${fNum(b)}x)\\cdot ${fNum(b)} = ${fNum(a*b)}\\cos(${fNum(b)}x)`, ket: "d/dx[sin(u)] = cos(u)·u'." }];
+        const bx = formatPoly([{c:b,v:'x'}]);
+        exprTex = formatCoefFunc(a, `\\sin(${bx})`); exprSym = `${fNum(a)}*sin(${bx})`;
+        hasilTex = formatCoefFunc(a*b, `\\cos(${bx})`);
+        steps = [{ judul: "Aturan rantai sinus", tex: `\\frac{d}{dx}(${exprTex}) = ${hasilTex}`, ket: "d/dx[sin(u)] = cos(u)·u'." }];
         fnF = x => a*Math.sin(b*x); fnFp = x => a*b*Math.cos(b*x); range = [-6.28, 6.28];
     } else if (p === 't_cos') {
-        soalTex = `f(x) = ${fNum(a)}\\cos(${fNum(b)}x)`; soalPln = `${fNum(a)}cos(${fNum(b)}x)`;
-        hasilTex = `f'(x) = ${fNum(-a*b)}\\sin(${fNum(b)}x)`; hasilPln = `${fNum(-a*b)}sin(${fNum(b)}x)`;
-        steps = [{ judul: "Aturan rantai kosinus", tex: `f'(x) = ${fNum(a)}\\cdot (-\\sin(${fNum(b)}x))\\cdot ${fNum(b)} = ${fNum(-a*b)}\\sin(${fNum(b)}x)`, ket: "d/dx[cos(u)] = -sin(u)·u'." }];
+        const bx = formatPoly([{c:b,v:'x'}]);
+        exprTex = formatCoefFunc(a, `\\cos(${bx})`); exprSym = `${fNum(a)}*cos(${bx})`;
+        hasilTex = formatCoefFunc(-a*b, `\\sin(${bx})`);
+        steps = [{ judul: "Aturan rantai kosinus", tex: `\\frac{d}{dx}(${exprTex}) = ${hasilTex}`, ket: "d/dx[cos(u)] = -sin(u)·u'." }];
         fnF = x => a*Math.cos(b*x); fnFp = x => -a*b*Math.sin(b*x); range = [-6.28, 6.28];
     } else if (p === 't_tan') {
-        soalTex = `f(x) = ${fNum(a)}\\tan(${fNum(b)}x)`; soalPln = `${fNum(a)}tan(${fNum(b)}x)`;
-        hasilTex = `f'(x) = ${fNum(a*b)}\\sec^2(${fNum(b)}x)`; hasilPln = `${fNum(a*b)}sec^2(${fNum(b)}x)`;
-        steps = [{ judul: "Aturan rantai tangen", tex: `f'(x) = ${fNum(a)}\\cdot \\sec^2(${fNum(b)}x)\\cdot ${fNum(b)} = ${fNum(a*b)}\\sec^2(${fNum(b)}x)`, ket: "d/dx[tan(u)] = sec²(u)·u'." }];
+        const bx = formatPoly([{c:b,v:'x'}]);
+        exprTex = formatCoefFunc(a, `\\tan(${bx})`); exprSym = `${fNum(a)}*tan(${bx})`;
+        hasilTex = formatCoefFunc(a*b, `\\sec^2(${bx})`);
+        steps = [{ judul: "Aturan rantai tangen", tex: `\\frac{d}{dx}(${exprTex}) = ${hasilTex}`, ket: "d/dx[tan(u)] = sec²(u)·u'." }];
         fnF = x => a*Math.tan(b*x); fnFp = x => a*b/(Math.cos(b*x)**2); range = [-3.14, 3.14];
     } else if (p === 't_sq') {
-        soalTex = `f(x) = ${fNum(a)}\\sin^2(${fNum(b)}x)`; soalPln = `${fNum(a)}sin^2(${fNum(b)}x)`;
-        hasilTex = `f'(x) = ${fNum(a*b)}\\sin(${fNum(2*b)}x)`; hasilPln = `${fNum(a*b)}sin(${fNum(2*b)}x)`;
+        const bx = formatPoly([{c:b,v:'x'}]);
+        const bx2 = formatPoly([{c:2*b,v:'x'}]);
+        exprTex = formatCoefFunc(a, `\\sin^2(${bx})`); exprSym = `${fNum(a)}*sin^2(${bx})`;
+        hasilTex = formatCoefFunc(a*b, `\\sin(${bx2})`);
         steps = [
-            { judul: "Aturan rantai berlapis", tex: `f'(x) = ${fNum(2*a*b)}\\sin(${fNum(b)}x)\\cos(${fNum(b)}x)`, ket: "Turunkan pangkat 2, lalu sin, lalu bx." },
-            { judul: "Identitas sudut ganda sin(2u) = 2sin(u)cos(u)", tex: hasilTex, ket: "Sederhanakan ke bentuk sudut ganda." }
+            { judul: "Aturan rantai berlapis", tex: formatCoefFunc(2*a*b, `\\sin(${bx})\\cos(${bx})`), ket: "Turunkan pangkat 2, lalu sin, lalu sudutnya." },
+            { judul: "Identitas sudut ganda", tex: hasilTex, ket: "2sin(u)cos(u) = sin(2u)." }
         ];
         fnF = x => a*(Math.sin(b*x)**2); fnFp = x => a*b*Math.sin(2*b*x); range = [-6.28, 6.28];
     }
 
+    symbolabCopyMap.tur = `d/dx (${exprSym})`;
     document.getElementById('tur-result').style.display = 'block';
-    renderTex(document.getElementById('tur-soal'), soalTex, true);
+    renderTex(document.getElementById('tur-soal'), `\\frac{d}{dx}\\left(${exprTex}\\right)`, true);
     renderSteps('tur-langkah', steps);
-    renderTex(document.getElementById('tur-akhir'), hasilTex, false);
+    renderTex(document.getElementById('tur-akhir'), `= ${hasilTex}`, false);
     gambarGrafik('chart-turunan', [
         { label: 'f(x)', fn: fnF, color: '#2563eb' },
         { label: "f'(x)", fn: fnFp, color: '#16a34a', dash: [5,4] }
     ], range[0], range[1]);
-    simpanRiwayat('Turunan', soalPln, hasilPln, 'Valid');
+    simpanRiwayat('Turunan', `d/dx (${exprSym})`, hasilTex.replace(/\\/g, ''), 'Valid');
 }
 
 // ==================== 2. KALKULATOR INTEGRAL ====================
@@ -742,58 +813,61 @@ function hitungIntegral() {
     const errEl = document.getElementById('int-error');
     errEl.style.display = 'none';
 
-    if (p === 'pangkat' && n === -1) { errEl.textContent = "Untuk n = -1, hasil integralnya adalah a·ln|x| + C (gunakan n ≠ -1 pada mode pangkat)."; errEl.style.display = 'block'; return; }
+    if (p === 'pangkat' && n === -1) { errEl.textContent = "Untuk n = -1, hasil integralnya adalah a·ln|x| + C."; errEl.style.display = 'block'; return; }
     if ((p === 'sin' || p === 'cos') && b === 0) { errEl.textContent = "Nilai b tidak boleh 0 untuk integral trigonometri."; errEl.style.display = 'block'; return; }
 
-    let soalTex = '', soalPln = '', antiTex = '', antiPln = '', fnF, fnF_anti, steps = [];
+    let exprTex = '', exprSym = '', antiTex = '', fnF, fnF_anti, steps = [];
 
     if (p === 'poli') {
-        soalTex = `\\int${j==='tentu'?`_{${fNum(x1)}}^{${fNum(x2)}}`:''} (${fNum(a)}x^2 + ${fNum(b)}x + ${fNum(c)})\\,dx`;
-        soalPln = `∫(${fNum(a)}x^2 + ${fNum(b)}x + ${fNum(c)}) dx`;
-        antiTex = `${fNum(a/3)}x^3 + ${fNum(b/2)}x^2 + ${fNum(c)}x`;
-        antiPln = `${fNum(a/3)}x^3 + ${fNum(b/2)}x^2 + ${fNum(c)}x`;
+        exprTex = formatPoly([{c:a,v:'x^2'}, {c:b,v:'x'}, {c:c,v:''}]);
+        exprSym = exprTex;
+        antiTex = formatFracPoly([{num:a,den:3,v:'x^3'}, {num:b,den:2,v:'x^2'}, {num:c,den:1,v:'x'}]);
         fnF = x => a*x*x + b*x + c;
         fnF_anti = x => (a/3)*x**3 + (b/2)*x**2 + c*x;
-        steps.push({ judul: "Integralkan tiap suku dengan ∫kxⁿ dx = (k/(n+1))xⁿ⁺¹", tex: `F(x) = \\frac{${fNum(a)}}{3}x^3 + \\frac{${fNum(b)}}{2}x^2 + ${fNum(c)}x`, ket: "Tambahkan 1 pada setiap pangkat lalu bagi koefisiennya." });
+        steps.push({ judul: "Integralkan tiap suku dengan aturan pangkat", tex: `F(x) = ${antiTex}`, ket: "∫xⁿ dx = xⁿ⁺¹ / (n+1)." });
     } else if (p === 'pangkat') {
-        soalTex = `\\int${j==='tentu'?`_{${fNum(x1)}}^{${fNum(x2)}}`:''} ${fNum(a)}x^{${fNum(n)}}\\,dx`;
-        soalPln = `∫${fNum(a)}x^${fNum(n)} dx`;
-        antiTex = `${fNum(a/(n+1))}x^{${fNum(n+1)}}`; antiPln = `${fNum(a/(n+1))}x^${fNum(n+1)}`;
+        exprTex = formatCoefFunc(a, `x^{${fNum(n)}}`);
+        exprSym = `${fNum(a)}*x^${fNum(n)}`;
+        antiTex = formatFracPoly([{num:a, den:n+1, v:`x^{${fNum(n+1)}}`}]);
         fnF = x => a*Math.pow(x, n); fnF_anti = x => (a/(n+1))*Math.pow(x, n+1);
-        steps.push({ judul: "Gunakan aturan pangkat integral", tex: `F(x) = \\frac{${fNum(a)}}{${fNum(n+1)}}x^{${fNum(n+1)}}`, ket: "Syarat n ≠ -1." });
+        steps.push({ judul: "Aturan pangkat integral", tex: `F(x) = ${antiTex}`, ket: "Syarat n ≠ -1." });
     } else if (p === 'sin') {
-        soalTex = `\\int${j==='tentu'?`_{${fNum(x1)}}^{${fNum(x2)}}`:''} ${fNum(a)}\\sin(${fNum(b)}x)\\,dx`;
-        soalPln = `∫${fNum(a)}sin(${fNum(b)}x) dx`;
-        antiTex = `${fNum(-a/b)}\\cos(${fNum(b)}x)`; antiPln = `${fNum(-a/b)}cos(${fNum(b)}x)`;
+        const bx = formatPoly([{c:b,v:'x'}]);
+        exprTex = formatCoefFunc(a, `\\sin(${bx})`); exprSym = `${fNum(a)}*sin(${bx})`;
+        antiTex = `${fracTex(-a, b)}\\cos(${bx})`;
         fnF = x => a*Math.sin(b*x); fnF_anti = x => (-a/b)*Math.cos(b*x);
-        steps.push({ judul: "Integral fungsi sinus", tex: `F(x) = -\\frac{${fNum(a)}}{${fNum(b)}}\\cos(${fNum(b)}x)`, ket: "∫sin(bx) dx = -(1/b)cos(bx)." });
+        steps.push({ judul: "Integral sinus", tex: `F(x) = ${antiTex}`, ket: "∫sin(bx) dx = -(1/b)cos(bx)." });
     } else if (p === 'cos') {
-        soalTex = `\\int${j==='tentu'?`_{${fNum(x1)}}^{${fNum(x2)}}`:''} ${fNum(a)}\\cos(${fNum(b)}x)\\,dx`;
-        soalPln = `∫${fNum(a)}cos(${fNum(b)}x) dx`;
-        antiTex = `${fNum(a/b)}\\sin(${fNum(b)}x)`; antiPln = `${fNum(a/b)}sin(${fNum(b)}x)`;
+        const bx = formatPoly([{c:b,v:'x'}]);
+        exprTex = formatCoefFunc(a, `\\cos(${bx})`); exprSym = `${fNum(a)}*cos(${bx})`;
+        antiTex = `${fracTex(a, b)}\\sin(${bx})`;
         fnF = x => a*Math.cos(b*x); fnF_anti = x => (a/b)*Math.sin(b*x);
-        steps.push({ judul: "Integral fungsi kosinus", tex: `F(x) = \\frac{${fNum(a)}}{${fNum(b)}}\\sin(${fNum(b)}x)`, ket: "∫cos(bx) dx = (1/b)sin(bx)." });
+        steps.push({ judul: "Integral kosinus", tex: `F(x) = ${antiTex}`, ket: "∫cos(bx) dx = (1/b)sin(bx)." });
     }
 
-    let hasilTex = '', hasilPln = '';
+    const batasTex = j === 'tentu' ? `_{${fNum(x1)}}^{${fNum(x2)}}` : '';
+    const soalTex = `\\int${batasTex} (${exprTex})\\,dx`;
+    symbolabCopyMap.int = j === 'tentu' ? `\\int_{${fNum(x1)}}^{${fNum(x2)}} (${exprSym}) dx` : `\\int (${exprSym}) dx`;
+
+    let hasilTex = '';
     if (j === 'taktentu') {
-        hasilTex = `= ${antiTex} + C`; hasilPln = `${antiPln} + C`;
+        hasilTex = `${antiTex} + C`;
     } else {
         const val = fnF_anti(x2) - fnF_anti(x1);
-        steps.push({ judul: "Substitusikan batas atas & bawah F(x₂) - F(x₁)", tex: `F(${fNum(x2)}) - F(${fNum(x1)}) = ${fNum(fnF_anti(x2))} - (${fNum(fnF_anti(x1))}) = ${fNum(val)}`, ket: "Teorema Dasar Kalkulus." });
-        hasilTex = `= ${fNum(val)}`; hasilPln = `${fNum(val)} [batas ${fNum(x1)}..${fNum(x2)}]`;
+        steps.push({ judul: "Evaluasi batas F(x₂) - F(x₁)", tex: `F(${fNum(x2)}) - F(${fNum(x1)}) = ${fNum(val)}`, ket: "Teorema Dasar Kalkulus." });
+        hasilTex = fNum(val);
     }
 
     document.getElementById('int-result').style.display = 'block';
     renderTex(document.getElementById('int-soal'), soalTex, true);
     renderSteps('int-langkah', steps);
-    renderTex(document.getElementById('int-akhir'), hasilTex, false);
+    renderTex(document.getElementById('int-akhir'), `= ${hasilTex}`, false);
     const rMin = j === 'tentu' ? Math.min(x1, x2) - 2 : -5;
     const rMax = j === 'tentu' ? Math.max(x1, x2) + 2 : 5;
     gambarGrafik('chart-integral', [
         { label: 'f(x) (Area Kurva)', fn: fnF, color: '#7c3aed', fill: true, fillColor: 'rgba(124, 58, 237, 0.16)' }
     ], rMin, rMax);
-    simpanRiwayat('Integral', soalPln, hasilPln, 'Valid');
+    simpanRiwayat('Integral', `∫(${exprSym}) dx`, hasilTex.replace(/\\/g, ''), 'Valid');
 }
 
 // ==================== 3. KALKULATOR LIMIT ====================
@@ -818,50 +892,54 @@ function hitungLimit() {
     const errEl = document.getElementById('lim-error');
     errEl.style.display = 'none';
 
-    let soalTex = '', soalPln = '', hasilTex = '', hasilPln = '', steps = [], fnF, range = [-5, 5];
+    let soalTex = '', soalSym = '', hasilTex = '', steps = [], fnF, range = [-5, 5];
 
     if (p === 'subst') {
+        const expr = formatPoly([{c:a,v:'x^2'}, {c:b,v:'x'}, {c:c,v:''}]);
         const val = a*k*k + b*k + c;
-        soalTex = `\\lim_{x \\to ${fNum(k)}} (${fNum(a)}x^2 + ${fNum(b)}x + ${fNum(c)})`;
-        soalPln = `lim(x->${fNum(k)}) ${fNum(a)}x^2+${fNum(b)}x+${fNum(c)}`;
-        hasilTex = `= ${fNum(val)}`; hasilPln = `${fNum(val)}`;
-        steps = [{ judul: "Substitusi langsung x = k", tex: `${fNum(a)}(${fNum(k)})^2 + ${fNum(b)}(${fNum(k)}) + ${fNum(c)} = ${fNum(val)}`, ket: "Karena polinomial kontinu di semua titik, cukup substitusikan nilai x." }];
+        soalTex = `\\lim_{x \\to ${fNum(k)}} (${expr})`;
+        soalSym = `\\lim_{x\\to ${fNum(k)}}(${expr})`;
+        hasilTex = fNum(val);
+        steps = [{ judul: "Substitusi langsung x = " + fNum(k), tex: `= ${fNum(val)}`, ket: "Polinomial kontinu di semua titik." }];
         fnF = x => a*x*x + b*x + c; range = [k - 4, k + 4];
     } else if (p === 'faktor') {
         const val = 2 * a;
-        soalTex = `\\lim_{x \\to ${fNum(a)}} \\frac{x^2 - ${fNum(a*a)}}{x - ${fNum(a)}}`;
-        soalPln = `lim(x->${fNum(a)}) (x^2-${fNum(a*a)})/(x-${fNum(a)})`;
-        hasilTex = `= ${fNum(val)}`; hasilPln = `${fNum(val)}`;
+        const penyebut = formatPoly([{c:1,v:'x'}, {c:-a,v:''}]);
+        soalTex = `\\lim_{x \\to ${fNum(a)}} \\frac{x^2 - ${fNum(a*a)}}{${penyebut}}`;
+        soalSym = `\\lim_{x\\to ${fNum(a)}}((x^2-${fNum(a*a)})/(${penyebut}))`;
+        hasilTex = fNum(val);
         steps = [
-            { judul: "Cek substitusi langsung (bentuk 0/0)", tex: `\\frac{${fNum(a)}^2 - ${fNum(a*a)}}{${fNum(a)} - ${fNum(a)}} = \\frac{0}{0}`, ket: "Bentuk tak tentu, perlu pemfaktoran." },
-            { judul: "Faktorkan pembilang dan coret (x - a)", tex: `\\lim_{x \\to ${fNum(a)}} \\frac{(x - ${fNum(a)})(x + ${fNum(a)})}{x - ${fNum(a)}} = ${fNum(a)} + ${fNum(a)} = ${fNum(val)}`, ket: "Setelah dicoret, substitusikan x = a." }
+            { judul: "Bentuk tak tentu 0/0, faktorkan pembilang", tex: `\\lim_{x \\to ${fNum(a)}} \\frac{(${penyebut})(x + ${fNum(a)})}{${penyebut}} = ${fNum(val)}`, ket: "Coret faktor pembuat nol lalu substitusikan." }
         ];
         fnF = x => Math.abs(x - a) < 1e-4 ? NaN : (x*x - a*a)/(x - a); range = [a - 4, a + 4];
     } else if (p === 'inf') {
-        if (pv === 0) { errEl.textContent = "Koefisien p tidak boleh 0 untuk pola derajat sama."; errEl.style.display = 'block'; return; }
-        const val = a / pv;
-        soalTex = `\\lim_{x \\to \\infty} \\frac{${fNum(a)}x^2 + ${fNum(b)}x + ${fNum(c)}}{${fNum(pv)}x^2 + ${fNum(qv)}x + ${fNum(rv)}}`;
-        soalPln = `lim(x->∞) (${fNum(a)}x^2+...)/(${fNum(pv)}x^2+...)`;
-        hasilTex = `= \\frac{${fNum(a)}}{${fNum(pv)}} = ${fNum(val)}`; hasilPln = `${fNum(val)}`;
-        steps = [{ judul: "Bagi pembilang & penyebut dengan pangkat tertinggi (x²)", tex: `\\lim_{x \\to \\infty} \\frac{${fNum(a)} + \\frac{${fNum(b)}}{x} + \\frac{${fNum(c)}}{x^2}}{${fNum(pv)} + \\frac{${fNum(qv)}}{x} + \\frac{${fNum(rv)}}{x^2}} = \\frac{${fNum(a)}}{${fNum(pv)}} = ${fNum(val)}`, ket: "Suku dengan 1/x menuju 0 saat x → ∞." }];
+        if (pv === 0) { errEl.textContent = "Koefisien p tidak boleh 0."; errEl.style.display = 'block'; return; }
+        const numPoly = formatPoly([{c:a,v:'x^2'}, {c:b,v:'x'}, {c:c,v:''}]);
+        const denPoly = formatPoly([{c:pv,v:'x^2'}, {c:qv,v:'x'}, {c:rv,v:''}]);
+        soalTex = `\\lim_{x \\to \\infty} \\frac{${numPoly}}{${denPoly}}`;
+        soalSym = `\\lim_{x\\to \\infty}((${numPoly})/(${denPoly}))`;
+        hasilTex = fracTex(a, pv);
+        steps = [{ judul: "Bagi dengan pangkat tertinggi (x²)", tex: `\\frac{${fNum(a)}}{${fNum(pv)}} = ${hasilTex}`, ket: "Suku 1/x menuju 0 saat x → ∞." }];
         fnF = x => (a*x*x + b*x + c)/(pv*x*x + qv*x + rv); range = [1, 30];
     } else if (p === 'trig_sin' || p === 'trig_tan') {
         if (b === 0) { errEl.textContent = "Penyebut b tidak boleh 0."; errEl.style.display = 'block'; return; }
         const fnName = p === 'trig_sin' ? 'sin' : 'tan';
-        const val = a / b;
-        soalTex = `\\lim_{x \\to 0} \\frac{\\${fnName}(${fNum(a)}x)}{${fNum(b)}x}`;
-        soalPln = `lim(x->0) ${fnName}(${fNum(a)}x)/(${fNum(b)}x)`;
-        hasilTex = `= \\frac{${fNum(a)}}{${fNum(b)}} = ${fNum(val)}`; hasilPln = `${fNum(val)}`;
-        steps = [{ judul: "Gunakan sifat limit trigonometri dasar", tex: `\\lim_{x \\to 0} \\frac{\\${fnName}(ax)}{bx} = \\frac{a}{b} = \\frac{${fNum(a)}}{${fNum(b)}} = ${fNum(val)}`, ket: "Sifat khusus limit trigonometri saat x → 0." }];
-        fnF = x => Math.abs(x) < 1e-4 ? val : (fnName === 'sin' ? Math.sin(a*x) : Math.tan(a*x)) / (b*x); range = [-3, 3];
+        const ax = formatPoly([{c:a,v:'x'}]);
+        const bx = formatPoly([{c:b,v:'x'}]);
+        soalTex = `\\lim_{x \\to 0} \\frac{\\${fnName}(${ax})}{${bx}}`;
+        soalSym = `\\lim_{x\\to 0}(${fnName}(${ax})/(${bx}))`;
+        hasilTex = fracTex(a, b);
+        steps = [{ judul: "Sifat limit trigonometri dasar", tex: `\\frac{${fNum(a)}}{${fNum(b)}} = ${hasilTex}`, ket: "lim(x→0) " + fnName + "(ax)/(bx) = a/b." }];
+        fnF = x => Math.abs(x) < 1e-4 ? a/b : (fnName === 'sin' ? Math.sin(a*x) : Math.tan(a*x)) / (b*x); range = [-3, 3];
     }
 
+    symbolabCopyMap.lim = soalSym;
     document.getElementById('lim-result').style.display = 'block';
     renderTex(document.getElementById('lim-soal'), soalTex, true);
     renderSteps('lim-langkah', steps);
-    renderTex(document.getElementById('lim-akhir'), hasilTex, false);
+    renderTex(document.getElementById('lim-akhir'), `= ${hasilTex}`, false);
     gambarGrafik('chart-limit', [{ label: 'f(x)', fn: fnF, color: '#ea580c' }], range[0], range[1]);
-    simpanRiwayat('Limit', soalPln, hasilPln, 'Valid');
+    simpanRiwayat('Limit', soalSym.replace(/\\/g, ''), hasilTex.replace(/\\/g, ''), 'Valid');
 }
 
 // ==================== 4. KUIS INTERAKTIF ====================
@@ -881,7 +959,7 @@ function renderKuis() {
         const persen = Math.round((quizScore / soalKuis.length) * 100);
         const best = Math.max(persen, parseInt(localStorage.getItem('k4_best_score') || '0'));
         localStorage.setItem('k4_best_score', best);
-        box.innerHTML = `<div class="final-answer">Kuis Selesai! Skor kamu: ${quizScore}/${soalKuis.length} (${persen}%) · Skor Terbaik: ${best}%</div>`;
+        box.innerHTML = `<div class="final-answer"><span>Kuis Selesai! Skor kamu: ${quizScore}/${soalKuis.length} (${persen}%) · Skor Terbaik: ${best}%</span></div>`;
         updateDashboard();
         return;
     }
