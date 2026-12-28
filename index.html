@@ -41,17 +41,53 @@
         * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; transition: background-color 0.2s, color 0.2s, border-color 0.2s; }
         body {
             background-color: var(--bg);
-            background-image:
-                radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.15) 0px, transparent 48%),
-                radial-gradient(at 100% 0%, rgba(139, 92, 246, 0.13) 0px, transparent 48%),
-                linear-gradient(to right, rgba(37, 99, 235, 0.06) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(37, 99, 235, 0.06) 1px, transparent 1px);
-            background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
             background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
             color: var(--text);
             margin: 0;
             min-height: 100vh;
         }
+        /* Tema Background Pilihan */
+        body[data-bg="grid"] {
+            background-image:
+                radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.16) 0px, transparent 48%),
+                radial-gradient(at 100% 0%, rgba(139, 92, 246, 0.14) 0px, transparent 48%),
+                linear-gradient(to right, rgba(37, 99, 235, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(37, 99, 235, 0.06) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+        }
+        body[data-bg="aurora"] {
+            background-image:
+                radial-gradient(at 10% 10%, rgba(168, 85, 247, 0.28) 0px, transparent 50%),
+                radial-gradient(at 90% 15%, rgba(59, 130, 246, 0.25) 0px, transparent 50%),
+                radial-gradient(at 50% 95%, rgba(16, 185, 129, 0.22) 0px, transparent 55%);
+            background-size: 100% 100%;
+        }
+        body[data-bg="sunset"] {
+            background-image:
+                radial-gradient(at 0% 0%, rgba(249, 115, 22, 0.24) 0px, transparent 55%),
+                radial-gradient(at 100% 0%, rgba(244, 63, 94, 0.20) 0px, transparent 55%),
+                radial-gradient(at 50% 100%, rgba(250, 204, 21, 0.18) 0px, transparent 55%);
+            background-size: 100% 100%;
+        }
+        body[data-bg="ocean"] {
+            background-image:
+                radial-gradient(at 0% 20%, rgba(6, 182, 212, 0.26) 0px, transparent 50%),
+                radial-gradient(at 100% 10%, rgba(14, 165, 233, 0.22) 0px, transparent 50%),
+                radial-gradient(at 50% 100%, rgba(20, 184, 166, 0.22) 0px, transparent 55%);
+            background-size: 100% 100%;
+        }
+        body[data-bg="plain"] {
+            background-image: none;
+        }
+        body[data-bg="custom"] {
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
         .app-shell { max-width: 1120px; margin: 0 auto; padding: 18px 16px 40px; }
         header {
             background: var(--header-bg); color: #fff; padding: 18px 22px; border-radius: 14px;
@@ -66,6 +102,11 @@
             padding: 7px 13px; border-radius: 999px; cursor: pointer; font-weight: 600; font-size: 0.82rem;
         }
         .pill-btn:hover { background: rgba(255,255,255,0.28); }
+        .bg-select {
+            background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.28);
+            padding: 6px 12px; border-radius: 999px; font-weight: 600; font-size: 0.82rem; cursor: pointer; width: auto;
+        }
+        .bg-select option { color: #1e293b; background: #fff; }
 
         .nav-bar {
             display: flex; gap: 8px; overflow-x: auto; padding: 10px; margin-bottom: 18px;
@@ -155,6 +196,17 @@
             <p>Aplikasi Kalkulus Kelas D · Langkah demi Langkah, Identitas Trigonometri, & Validasi Domain</p>
         </div>
         <div class="header-actions">
+            <select id="bg-select" class="bg-select" onchange="ubahBackground(this.value)" title="Ubah Background">
+                <option value="grid">🎨 BG: Grid Biru</option>
+                <option value="aurora">🌌 BG: Aurora Ungu</option>
+                <option value="sunset">🌅 BG: Sunset</option>
+                <option value="ocean">🌊 BG: Ocean</option>
+                <option value="plain">⬜ BG: Polos</option>
+                <option value="custom" id="opt-bg-custom" class="hidden">🖼️ BG: Gambar</option>
+            </select>
+            <input type="file" id="bg-file-input" accept="image/*" class="hidden" onchange="uploadBgGambar(event)">
+            <button class="pill-btn" onclick="document.getElementById('bg-file-input').click()" title="Pilih gambar dari perangkat">🖼️ Upload Gambar</button>
+            <button class="pill-btn hidden" id="btn-reset-bg" onclick="resetBgGambar()" title="Hapus gambar background">↺ Reset</button>
             <span id="header-user-badge" class="pill-btn" onclick="bukaHalaman('profil')">👤 Mode Tamu</span>
             <button class="pill-btn" id="theme-toggle" onclick="toggleTheme()">🌙 Mode Gelap</button>
         </div>
@@ -224,7 +276,7 @@
         </div>
     </section>
 
-    <!-- 2. KALKULATOR TURUNAN (UTAMA — SESUAI SPESIFIKASI KELOMPOK 4) -->
+    <!-- 2. KALKULATOR TURUNAN -->
     <section id="page-turunan" class="page">
         <div class="card">
             <h2>Kalkulator Turunan Fungsi Aljabar & Trigonometri</h2>
@@ -445,7 +497,7 @@
 </div>
 
 <script>
-// ==================== NAVIGASI & TEMA ====================
+// ==================== NAVIGASI, TEMA & BACKGROUND GAMBAR ====================
 function bukaHalaman(id) {
     document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
     document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.page === id));
@@ -463,7 +515,56 @@ function toggleTheme() {
     localStorage.setItem('k4_theme', next);
     terapkanTema(next);
 }
+function ubahBackground(bg) {
+    const savedImg = localStorage.getItem('k4_bg_img');
+    const resetBtn = document.getElementById('btn-reset-bg');
+    const customOpt = document.getElementById('opt-bg-custom');
+
+    if (bg === 'custom' && savedImg) {
+        document.body.setAttribute('data-bg', 'custom');
+        document.body.style.backgroundImage = `url("${savedImg}")`;
+        customOpt.classList.remove('hidden');
+        resetBtn.classList.remove('hidden');
+    } else {
+        document.body.style.backgroundImage = '';
+        document.body.setAttribute('data-bg', bg === 'custom' ? 'grid' : bg);
+        resetBtn.classList.add('hidden');
+        if (!savedImg) customOpt.classList.add('hidden');
+    }
+    localStorage.setItem('k4_bg', bg);
+    const sel = document.getElementById('bg-select');
+    if (sel) sel.value = (bg === 'custom' && !savedImg) ? 'grid' : bg;
+}
+function uploadBgGambar(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    if (file.size > 4 * 1024 * 1024) {
+        alert('Ukuran gambar terlalu besar! Gunakan gambar di bawah 4 MB agar tersimpan dengan lancar.');
+        return;
+    }
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        try {
+            localStorage.setItem('k4_bg_img', e.target.result);
+            ubahBackground('custom');
+        } catch (err) {
+            // Jika melebihi kuota localStorage, tetap tampilkan untuk sesi ini
+            document.body.setAttribute('data-bg', 'custom');
+            document.body.style.backgroundImage = `url("${e.target.result}")`;
+            document.getElementById('opt-bg-custom').classList.remove('hidden');
+            document.getElementById('bg-select').value = 'custom';
+            document.getElementById('btn-reset-bg').classList.remove('hidden');
+        }
+    };
+    reader.readAsDataURL(file);
+}
+function resetBgGambar() {
+    localStorage.removeItem('k4_bg_img');
+    document.getElementById('bg-file-input').value = '';
+    ubahBackground('grid');
+}
 terapkanTema(localStorage.getItem('k4_theme') || 'light');
+ubahBackground(localStorage.getItem('k4_bg') || 'grid');
 
 // ==================== HELPER MATEMATIKA ====================
 let chartTurunan = null;
@@ -500,7 +601,6 @@ function joinSigned(items) {
     }
     return out || '0';
 }
-// Parse titik uji x0 (mendukung "pi/2", "-pi/2", "3pi/2", "pi", atau angka)
 function parseX0(raw) {
     const s = raw.trim().toLowerCase().replace(/\s+/g, '').replace(/π/g, 'pi');
     if (!s) return { empty: true };
@@ -619,7 +719,7 @@ function isiContoh(tipe) {
     hitungTurunan();
 }
 
-// ==================== MESIN HITUNG TURUNAN KELOMPOK 4 ====================
+// ==================== MESIN HITUNG TURUNAN ====================
 function hitungTurunan() {
     const p = document.getElementById('tur-pola').value;
     const sub = document.getElementById('tur-sub').value;
@@ -645,7 +745,6 @@ function hitungTurunan() {
     let exprTex = '', exprCopy = '', hasilTex = '', steps = [], fnF, fnFp, range = [-5, 5];
     let domainMsg = '', domainCheck = null;
 
-    // 1. POLINOMIAL
     if (p === 'poli') {
         exprTex = formatPoly([{c:a,v:'x^3'}, {c:b,v:'x^2'}, {c:c,v:'x'}, {c:d,v:''}]);
         exprCopy = exprTex;
@@ -661,9 +760,7 @@ function hitungTurunan() {
             { judul: "Sederhanakan", tex: `= ${hasilTex}`, ket: "Bentuk paling sederhana." }
         ];
         fnF = x => a*x**3 + b*x**2 + c*x + d; fnFp = x => 3*a*x**2 + 2*b*x + c;
-    }
-    // 2. ATURAN RANTAI ALJABAR
-    else if (p === 'rantai') {
+    } else if (p === 'rantai') {
         const inner = formatPoly([{c:a,v:'x'}, {c:b,v:''}]);
         exprTex = `(${inner})^{${fNum(n)}}`; exprCopy = `(${inner})^${fNum(n)}`;
         hasilTex = formatCoefFunc(n*a, `(${inner})^{${fNum(n-1)}}`);
@@ -673,9 +770,7 @@ function hitungTurunan() {
             { judul: "Sederhanakan", tex: `= ${hasilTex}`, ket: "Hasil akhir." }
         ];
         fnF = x => Math.pow(a*x + b, n); fnFp = x => n * a * Math.pow(a*x + b, n - 1);
-    }
-    // 3. ATURAN HASIL KALI
-    else if (p === 'kali') {
+    } else if (p === 'kali') {
         const uStr = formatPoly([{c:a,v:'x'}, {c:b,v:''}]);
         const vStr = formatPoly([{c:c,v:'x'}, {c:d,v:''}]);
         exprTex = `(${uStr})(${vStr})`; exprCopy = exprTex;
@@ -686,9 +781,7 @@ function hitungTurunan() {
             { judul: "Sederhanakan", tex: `= ${hasilTex}`, ket: "Gabungkan suku sejenis." }
         ];
         fnF = x => (a*x+b)*(c*x+d); fnFp = x => 2*a*c*x + a*d + b*c;
-    }
-    // 4. ATURAN HASIL BAGI
-    else if (p === 'bagi') {
+    } else if (p === 'bagi') {
         if (c === 0 && d === 0) {
             errEl.textContent = "Masukan Tidak Sah (Domain): Penyebut cx + d tidak boleh bernilai 0 secara identik.";
             errEl.style.display = 'block'; resEl.style.display = 'none';
@@ -708,9 +801,7 @@ function hitungTurunan() {
             { judul: "Sederhanakan", tex: `= ${hasilTex}`, ket: "Hasil akhir." }
         ];
         fnF = x => (a*x+b)/(c*x+d); fnFp = x => num / Math.pow(c*x+d, 2);
-    }
-    // 5. ENAM TRIGONOMETRI DASAR (ARGUMEN LINEAR bx + c)
-    else if (['t_sin','t_cos','t_tan','t_sec','t_csc','t_cot'].includes(p)) {
+    } else if (['t_sin','t_cos','t_tan','t_sec','t_csc','t_cot'].includes(p)) {
         const uStr = formatPoly([{c:b,v:'x'}, {c:c,v:''}]);
         const fnName = p.slice(2);
         exprTex = formatCoefFunc(a, `\\${fnName}(${uStr})`);
@@ -751,9 +842,7 @@ function hitungTurunan() {
         }[fnName];
         fnF = x => a * trigEval[0](b*x + c);
         fnFp = x => a * b * trigEval[1](b*x + c);
-    }
-    // 6. KOMPOSIT ARGUMEN KUADRAT: a * trig(bx^2 + c)
-    else if (p === 't_quad') {
+    } else if (p === 't_quad') {
         const uStr = formatPoly([{c:b,v:'x^2'}, {c:c,v:''}]);
         const duStr = formatPoly([{c:2*b,v:'x'}]);
         exprTex = formatCoefFunc(a, `\\${sub}(${uStr})`);
@@ -787,9 +876,7 @@ function hitungTurunan() {
                 { judul: "Sederhanakan", tex: `= ${hasilTex}`, ket: "Hasil akhir." }
             ];
         }
-    }
-    // 7. KUADRAT TRIGONOMETRI: a*sin^2(bx) atau a*cos^2(bx)
-    else if (p === 't_sq') {
+    } else if (p === 't_sq') {
         const bx = formatPoly([{c:b,v:'x'}]);
         const bx2 = formatPoly([{c:2*b,v:'x'}]);
         exprTex = formatCoefFunc(a, `\\${sub}^2(${bx})`);
@@ -810,9 +897,7 @@ function hitungTurunan() {
                 { judul: "Penyederhanaan Identitas Trigonometri: 2sin(u)cos(u) = sin(2u)", tex: `= ${hasilTex}`, ket: "Bentuk paling sederhana." }
             ];
         }
-    }
-    // 8. GABUNGAN ALJABAR × TRIGONOMETRI: a*x^n * sin/cos(bx)
-    else if (p === 't_mix') {
+    } else if (p === 't_mix') {
         const uStr = formatCoefFunc(a, `x^{${fNum(n)}}`);
         const duStr = formatCoefFunc(a*n, n-1 === 0 ? '' : (n-1 === 1 ? 'x' : `x^{${fNum(n-1)}}`));
         const bx = formatPoly([{c:b,v:'x'}]);
@@ -821,7 +906,6 @@ function hitungTurunan() {
         range = [-4, 4];
 
         const dvTex = sub === 'sin' ? formatCoefFunc(b, `\\cos(${bx})`) : formatCoefFunc(-b, `\\sin(${bx})`);
-        const term1 = `${duStr}\\${sub}(${bx})`;
         const term2Coef = sub === 'sin' ? a*b : -a*b;
         const term2Fn = sub === 'sin' ? `x^{${fNum(n)}}\\cos(${bx})` : `x^{${fNum(n)}}\\sin(${bx})`;
         hasilTex = joinSigned([
@@ -842,7 +926,6 @@ function hitungTurunan() {
         }
     }
 
-    // CEK DOMAIN PADA TITIK UJI x0 (JIKA DIISI)
     let evalSuffix = '';
     if (!x0Parsed.empty) {
         if (domainCheck) {
@@ -879,7 +962,7 @@ function hitungTurunan() {
     simpanRiwayat('Turunan', `d/dx (${exprCopy})` + (x0Parsed.empty ? '' : ` di x=${x0Parsed.raw}`), hasilTex.replace(/\\/g, ''), 'Valid');
 }
 
-// ==================== KUIS TURUNAN KELOMPOK 4 ====================
+// ==================== KUIS ====================
 const soalKuis = [
     { q: "Turunan pertama dari $f(x) = 4x^3 - 2x + 7$ adalah ...", opts: ["12x² - 2", "12x² + 2", "4x² - 2", "12x - 2"], ans: 0, bahas: "Aturan pangkat: d/dx(4x³) = 12x², d/dx(-2x) = -2, d/dx(7) = 0." },
     { q: "Turunan pertama dari $f(x) = \\cos(x^2 + 1)$ adalah ...", opts: ["-sin(x² + 1)", "-2x sin(x² + 1)", "2x sin(x² + 1)", "-2x cos(x² + 1)"], ans: 1, bahas: "Aturan rantai: -sin(x² + 1) · 2x = -2x sin(x² + 1)." },
